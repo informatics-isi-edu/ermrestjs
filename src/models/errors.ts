@@ -1,5 +1,6 @@
 import { _errorMessage, _errorStatus, _HTTPErrorCodes } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 import { isStringAndNotEmpty } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
+import { escapeHTML } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 
 /**
  * @memberof ERMrest
@@ -291,10 +292,12 @@ export class UnsupportedFilters extends ERMrestError {
     if (discardedFacetMsg.length > 0 || partDiscardedFacetMsg.length > 0) {
       message += '<ul>';
       if (discardedFacetMsg.length > 0) {
-        message += "<li style='list-style-type: disc;'> Discarded facets: " + discardedFacetMsg.join(', ') + '</li>';
+        // the names might come from the url (the sub message reuses them as plain text, so only escape here)
+        message += "<li style='list-style-type: disc;'> Discarded facets: " + discardedFacetMsg.map(escapeHTML).join(', ') + '</li>';
       }
       if (partDiscardedFacetMsg.length > 0) {
-        message += "<li style='list-style-type: disc;'> Facets with some discarded choices: " + partDiscardedFacetMsg.join(', ') + '</li>';
+        message +=
+          "<li style='list-style-type: disc;'> Facets with some discarded choices: " + partDiscardedFacetMsg.map(escapeHTML).join(', ') + '</li>';
       }
       message += '</ul>';
     }

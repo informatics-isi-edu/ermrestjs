@@ -52,7 +52,7 @@ import {
   applyNoSourceConditions,
 } from '@isrd-isi-edu/ermrestjs/src/utils/reference-utils';
 import { isObject, isObjectAndNotNull, isStringAndNotEmpty, verify } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
-import { fixedEncodeURIComponent, simpleDeepCopy } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+import { escapeHTML, fixedEncodeURIComponent, simpleDeepCopy } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 import { buildResultsetLinkedData } from '@isrd-isi-edu/ermrestjs/src/utils/resultset-utils';
 import {
   _annotations,
@@ -1072,7 +1072,7 @@ export class Reference {
       }
     }
 
-    throw new NotFoundError('', 'Column ' + name + ' not found in table ' + this.table.name + '.');
+    throw new NotFoundError('', 'Column ' + escapeHTML(name) + ' not found in table ' + escapeHTML(this.table.name) + '.');
   }
 
   /**

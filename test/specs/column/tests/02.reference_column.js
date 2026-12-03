@@ -905,6 +905,12 @@ exports.execute = function (options) {
                             expect(val).toEqual('<a href="https://example.org/chaise/record/columns_schema:columns_table/col_3=3&col_6=6">3:6</a>');
                         });
 
+                        it('escapes the key values in the caption.', function () {
+                            val = compactBriefRef.columns[0].formatPresentation({"col_3":"<b>", "col_6":"6"}, "compact/brief", {"col_3":"<b>", "col_6":"6"}).value;
+                            expect(val).toContain('>&lt;b&gt;:6</a>', 'caption');
+                            expect(val).not.toContain('<b>', 'raw value');
+                        });
+
                         it('should not add link if the key columns produce a link.', function () {
                             val = compactBriefRef.columns[2].formatPresentation({"columns_schema_outbound_fk_7":"value"}, "compact/brief", {"columns_schema_outbound_fk_7":"value"}).value;
                             expect(val).toEqual('<p><a href="http://example.com" class="external-link-icon external-link">value</a></p>\n');
@@ -935,6 +941,14 @@ exports.execute = function (options) {
                                 val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com?query=1&v=1", "col_filename": "filename"}).value;
                                 //NOTE this is the output but it will be displayed correctly.
                                 expect(val).toEqual('<a href="https://example.com?query=1&amp;v=1" download="" class="external-link-icon external-link">filename</a>', "couldn't handle having query params in the url.");
+                            });
+
+                            it('shows the caption as text and keeps the url as is.', () => {
+                                val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com/a_(1).png", "col_filename": "__init__ & <b>.py"}).value;
+                                expect(val).toEqual('<a href="https://example.com/a_(1).png" download="" class="external-link-icon external-link">__init__ &amp; &lt;b&gt;.py</a>', "special characters");
+
+                                val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com?query=1&amp;v=1", "col_filename": "filename"}).value;
+                                expect(val).toEqual('<a href="https://example.com?query=1&amp;v=1" download="" class="external-link-icon external-link">filename</a>', "entity in the url");
                             });
 
                             it ("if url matches the expected hatrac format, extract the filename and use it as caption.", function () {

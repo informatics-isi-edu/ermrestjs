@@ -101,7 +101,8 @@ export function execute (options) {
         // throw inside a transform; the library only reports it via console.error (the
         // message followed by error.stack). renderMarkdown traps that signal to fall back,
         // and must not let either line leak to the real console.
-        var badInput = '[link]() {.classname}';
+        // the `&` makes sure the fallback is escaped (the result is used as HTML)
+        var badInput = 'a & b [link]() {.classname}';
         var calls = [];
         var spy = function () { calls.push(Array.prototype.slice.call(arguments)); };
         var origError = console.error;
@@ -113,7 +114,7 @@ export function execute (options) {
         } finally {
           console.error = origError;
         }
-        expect(out).toBe(badInput, 'should fall back to the raw value');
+        expect(out).toBe('a &amp; b [link]() {.classname}', 'should fall back to the escaped raw value');
         expect(restored).toBe(spy, 'renderMarkdown should restore console.error after it finishes');
         var leaked = calls.filter(function (args) {
           return typeof args[0] === 'string' && (args[0].indexOf('markdown-it-attrs:') === 0 || /\n\s+at\s/.test(args[0]));
@@ -310,7 +311,7 @@ export function execute (options) {
         var iframeMarkdown =
           '::: iframe [SOME LINK CAPTION](https://example.org/chaise/search){.class-one .class-two fullscreen-target=_blank} \n:::';
         var iframeHTML =
-          '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;"><figcaption class="embed-caption">SOME LINK CAPTION</figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search" target=_blank><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search" class="class-one class-two"></iframe></figure>';
+          '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;"><figcaption class="embed-caption">SOME LINK CAPTION</figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search" target="_blank"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search" class="class-one class-two"></iframe></figure>';
         expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 09');
 
         // 10: Testing for YouTube video with classes
@@ -380,26 +381,91 @@ export function execute (options) {
         //02: Check for proper rendering of video tag with height and width attributes
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){width=800 height=200} \n:::';
         var videoHTML =
-          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width=800 height=200 ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
+          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width="800" height="200" ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
         expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '02');
 
         //03: Check for proper rendering of video tag with height and width attributes and some boolean attributes like loop and muted
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){width=800 height=200 loop muted} \n:::';
         var videoHTML =
-          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width=800 height=200 loop muted ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
+          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width="800" height="200" loop muted ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
         expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '03');
 
         //04: Check for proper rendering of video tag with some invalid attributes
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){loop=5 width=800} \n:::';
         var videoHTML =
-          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width=800 ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
+          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width="800" ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
         expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '04');
 
         //05: check for proper rendering of video tag with class
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){width=400 .class-one .class-two} \n:::';
         var videoHTML =
-          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print class-one class-two" width=400 ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
+          '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print class-one class-two" width="400" ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
         expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '05');
+      });
+
+      describe('escaping untrusted values', function () {
+        it('keeps null and undefined', function () {
+          expect(module.renderMarkdown(null)).toBe(null, 'null');
+          expect(module.renderMarkdown(undefined)).toBe(undefined, 'undefined');
+        });
+
+        it('ignores handler and URL attributes', function () {
+          var out = printMarkdown('[link](https://example.com){onclick=x OnMouseOver=x href=https://example.org data-x=1 val=1 target=_blank}');
+          expect(out).not.toContain('onclick', 'onclick');
+          expect(out).not.toContain('OnMouseOver', 'mixed case handler');
+          expect(out).toContain('href="https://example.com"', 'href must come from the link');
+          expect(out).not.toContain('example.org', 'href override');
+          expect(out).toContain('data-x="1"', 'data attribute');
+          expect(out).toContain('val="1"', 'custom attribute');
+          expect(out).toContain('target="_blank"', 'target');
+        });
+
+        it('escapes :::iframe URLs and attributes', function () {
+          var out = printMarkdown('::: iframe [c](https://example.org/?a=1&b=2){fullscreen-target="x y"} \n:::');
+          expect(out).toContain('<iframe src="https://example.org/?a=1&amp;b=2"', 'iframe src');
+          expect(out).toContain('href="https://example.org/?a=1&amp;b=2" target="x y"', 'fullscreen button');
+        });
+
+        it('validates caption-link and caption-link-attrs', function () {
+          var valid = printMarkdown('::: iframe [c](https://example.org){caption-link="https://example.org/cap" caption-link-attrs="download title=\'a b\' a/x=y"} \n:::');
+          expect(valid).toContain('<a href="https://example.org/cap" download title="a b" a>c</a>', 'valid caption link');
+          expect(valid).not.toContain('x=', 'stop at the malformed part');
+
+          var invalid = printMarkdown('::: iframe [c](https://example.org){caption-link="javascript:void(0)"} \n:::');
+          expect(invalid).toContain('<figcaption class="embed-caption">c</figcaption>', 'caption without the link');
+          expect(invalid).not.toContain('javascript:', 'invalid caption link');
+
+          var dataLink = printMarkdown('::: iframe [c](https://example.org){caption-link="data:image/png;base64,AAAA"} \n:::');
+          expect(dataLink).not.toContain('data:', 'data caption link');
+        });
+
+        it('validates :::image link', function () {
+          var out = printMarkdown('::: image [c](https://example.org/a.png){link="javascript:void(0)"} \n:::');
+          expect(out).not.toContain('javascript:', 'invalid enlarge link');
+          expect(out).toContain('<img src="https://example.org/a.png"', 'image');
+        });
+
+        it('quotes :::video width', function () {
+          var out = printMarkdown('::: video [v](https://example.org/a.mp4){width="1 2"} \n:::');
+          expect(out).toContain('width="1 2"', 'width');
+        });
+
+        it('escapes :::dropdown text', function () {
+          var out = printMarkdown('::: dropdown a &lt;i&gt; b [&lt;b&gt;x](https://example.org/?a=1&b=2) \n:::');
+          expect(out).toContain('>a &lt;i&gt; b</button>', 'caption');
+          expect(out).toContain('<a href="https://example.org/?a=1&amp;b=2" >&lt;b&gt;x</a>', 'link');
+        });
+
+        it('escapes :::geneSequence text', function () {
+          var out = printMarkdown('::: geneSequence ACGT&lt;b&gt; \n:::');
+          expect(out).toContain('<span class="chaise-gene-sequence-chunk">ACGT&lt;b&gt;</span>', 'sequence');
+        });
+
+        it('escapes :::filePreview caption', function () {
+          var out = printMarkdown('::: filePreview [a " b](https://example.org/f.txt?a=1&b=2) \n:::');
+          expect(out).toContain('data-file-url="https://example.org/f.txt?a=1&amp;b=2"', 'file url');
+          expect(out).toContain('data-download-btn-caption="a &quot; b"', 'caption');
+        });
       });
 
       it('should support :::div', function () {

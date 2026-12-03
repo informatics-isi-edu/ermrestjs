@@ -121,6 +121,8 @@ You can attach attributes to any element in your markdown. Generally you can att
 
 
 
+> For security, attributes that run scripts (any attribute starting with `on`, like `onclick`) and attributes that carry a URL or HTML (`href`, `src`, `srcdoc`, `action`, `formaction` and `xlink:*`) are ignored. Use the link syntax (`[caption](link)`) for URLs. Chaise also removes `id` and `name` values that clash with built-in document properties (for example `title` or `links`).
+
 Depending on the markdown element type, different attrbiutes will be acceptable and throughout this document we will mention them. The following are some of the general attributes:
 
 ### Tooltip

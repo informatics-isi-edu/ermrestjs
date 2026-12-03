@@ -6,6 +6,7 @@ import $log from '@isrd-isi-edu/ermrestjs/src/services/logger';
 // utils
 import { _classNames } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 import { markdownDivBlock } from '@isrd-isi-edu/ermrestjs/src/utils/markdown-div-block';
+import { escapeHTML } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 
 // vendor
 import markdownItSub from '@isrd-isi-edu/ermrestjs/vendor/markdown-it-sub.min';
@@ -23,13 +24,20 @@ import markdownItAttrs from 'markdown-it-attrs';
  */
 type ParsedTokenAttrs = [name: string, value: string][];
 
+/**
+ * The attributes that can be attached through `{...}`: any well-formed name except
+ * event handlers and the ones that carry a URL or HTML (URLs must come from the link syntax).
+ * NOTE: chaise mirrors this rule in its sanitizer, keep them in sync.
+ */
+export const ALLOWED_MARKDOWN_ATTRIBUTE = /^(?!on|xlink:|(?:href|src|srcdoc|formaction|action)$)[a-z][\w:.-]*$/i;
+
 let _markdownItDefaultImageRenderer: any = null;
 export const MarkdownIt = markdownit({ typographer: true, breaks: true })
   .use(markdownItSub)
   .use(markdownItSup)
   .use(markdownItSpan)
   .use(markdownItEscape)
-  .use(markdownItAttrs);
+  .use(markdownItAttrs, { allowedAttributes: [ALLOWED_MARKDOWN_ATTRIBUTE] });
 
 _bindCustomMarkdownTags(MarkdownIt);
 
@@ -89,7 +97,8 @@ export function renderMarkdown(value: string, inline?: boolean, throwError?: boo
 
     $log.error(`Couldn't parse the given markdown value: ${value}`);
     $log.error(e);
-    return value;
+    // the caller treats the result as HTML, so the raw value must not carry markup (null/undefined pass through)
+    return typeof value === 'string' ? escapeHTML(value) : value;
   } finally {
     console.error = consoleError;
   }
@@ -121,6 +130,45 @@ export function renderMarkdown(value: string, inline?: boolean, throwError?: boo
 function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
   // Set typography to enable breaks on "\n"
   md.set({ typographer: true });
+
+  /*
+   * The custom tags below build HTML by hand, so every value they interpolate must be escaped.
+   * Values from link tokens are already normalized and validated by markdown-it.
+   */
+  const esc = md.utils.escapeHtml;
+
+  /**
+   * validate a URL given through an attribute (e.g. caption-link) the same way markdown-it validates link destinations.
+   * @returns the escaped URL, or null if it's not allowed
+   */
+  const safeLink = (url: string): string | null => {
+    const normalized = md.normalizeLink(md.utils.unescapeAll(url));
+    // validateLink allows some data: images, but these are anchors
+    if (!md.validateLink(normalized) || /^data:/i.test(normalized.trim())) return null;
+    return esc(normalized);
+  };
+
+  /**
+   * turn the value of caption-link-attrs (e.g. `download`) into an attribute string,
+   * stopping at the first malformed part and dropping names that are not allowed.
+   */
+  const parseLinkAttrs = (str: string): string => {
+    const pairRegex = /^\s*([A-Za-z][\w:.-]*)(?:=("[^"]*"|'[^']*'|[^\s"'=<>`]+))?/;
+    let res = '';
+    let rest = str;
+    let m;
+    while ((m = rest.match(pairRegex))) {
+      rest = rest.slice(m[0].length);
+      if (!ALLOWED_MARKDOWN_ATTRIBUTE.test(m[1])) continue;
+      if (m[2] === undefined) {
+        res += ' ' + m[1];
+      } else {
+        const value = /^["']/.test(m[2]) ? m[2].slice(1, -1) : m[2];
+        res += ' ' + m[1] + '="' + esc(value) + '"';
+      }
+    }
+    return res;
+  };
 
   // Dependent on 'markdown-it-container' and 'markdown-it-attrs' plugins
   // Injects `iframe` tag
@@ -171,7 +219,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                 case 'href':
                   isYTlink = attr[1].match('^(http(s)?://)?((w){3}.)?youtu(be|.be)?(.com)?/.+') != null;
                   iframeSrc = attr[1];
-                  iframeHTML += ' src="' + attr[1] + '"';
+                  iframeHTML += ' src="' + esc(attr[1]) + '"';
                   videoText = 'Note: YouTube video ( ' + attr[1] + ' ) is hidden in print';
                   break;
                 case 'link': // NOTE: link will be deprecated but leaving in conditional for backwards compatibility
@@ -248,7 +296,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                     widthStyles.push(subStrStyle);
                   }
 
-                  iframeHTML += ' ' + attr[0] + '="' + attr[1] + '"';
+                  iframeHTML += ' ' + attr[0] + '="' + esc(attr[1]) + '"';
                   break;
                 }
               }
@@ -261,7 +309,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                * With visibility hidden eventhough the element is invisibile, it will still take up space,
                * and will add extra unnecessary space between the iframe and fullscreen button.
                */
-              html = '<span class="' + _classNames.showInPrintMode + '" style="display:none;">' + videoText + '</span>';
+              html = '<span class="' + _classNames.showInPrintMode + '" style="display:none;">' + esc(videoText) + '</span>';
               iframeClasses.push(_classNames.hideInPrintMode);
             }
 
@@ -270,7 +318,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
 
             // attach the iframe tag classes
             if (iframeClasses.length > 0) {
-              html += ' class="' + iframeClasses.join(' ') + '"';
+              html += ' class="' + esc(iframeClasses.join(' ')) + '"';
             }
             html += '></iframe>';
 
@@ -291,17 +339,16 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
               }
             }
 
-            // If enlarge link is set then add an anchor tag for captionHTML
-            if (captionLink) {
-              // set the fullscreen target string for the fullscreen button
-              if (captionTarget) captionTarget = ' target=' + captionTarget;
-              if (captionLinkAttrs) captionLinkAttrs = ' ' + captionLinkAttrs;
+            // If enlarge link is set (and allowed) then add an anchor tag for captionHTML
+            const captionHref = captionLink ? safeLink(captionLink) : null;
+            if (captionHref) {
+              const captionTargetAttr = captionTarget ? ' target="' + esc(captionTarget) + '"' : '';
               if (!captionHTML.trim().length) captionHTML = 'Enlarge';
-              captionHTML = `<a href="${captionLink}"${captionTarget}${captionLinkAttrs}>${captionHTML}</a>`;
+              captionHTML = `<a href="${captionHref}"${captionTargetAttr}${parseLinkAttrs(captionLinkAttrs)}>${captionHTML}</a>`;
             }
 
             // set the fullscreen target string for the fullscreen button
-            if (fullscreenTarget) fullscreenTarget = ' target=' + fullscreenTarget;
+            if (fullscreenTarget) fullscreenTarget = ' target="' + esc(fullscreenTarget) + '"';
 
             // Checks for a width being defined. If it's defined and not a number, assume it has `px` or `%` appended already and use as is.
             // If no width, default to "100%"
@@ -321,12 +368,12 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
             }
 
             // captionContainerWidth should be "<width-value>; min-width: val; max-width: val"
-            const contentsWidthStyle = 'style="width: ' + captionContainerWidth + '"';
+            const contentsWidthStyle = 'style="width: ' + esc(captionContainerWidth) + '"';
 
             // fullscreen button html that is attached to the top right corner of the iframe
             const buttonHtml =
               '<div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="' +
-              iframeSrc +
+              esc(iframeSrc) +
               '"' +
               fullscreenTarget +
               '><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div>';
@@ -338,9 +385,9 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                 '<div class="figcaption-wrapper" ' +
                 contentsWidthStyle +
                 '><figcaption class="embed-caption' +
-                (captionClass.length ? ' ' + captionClass : '') +
+                (captionClass.length ? ' ' + esc(captionClass) : '') +
                 '"' +
-                (captionStyle.length ? ' style="' + captionStyle + '"' : '') +
+                (captionStyle.length ? ' style="' + esc(captionStyle) + '"' : '') +
                 '>' +
                 captionHTML +
                 '</figcaption>' +
@@ -352,9 +399,9 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                 buttonHtml +
                 html +
                 '<figcaption class="embed-caption' +
-                (captionClass.length ? ' ' + captionClass : '') +
+                (captionClass.length ? ' ' + esc(captionClass) : '') +
                 '"' +
-                (captionStyle.length ? ' style="' + captionStyle + '"' : '') +
+                (captionStyle.length ? ' style="' + esc(captionStyle) + '"' : '') +
                 '>' +
                 captionHTML +
                 '</figcaption>';
@@ -364,9 +411,9 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
             html =
               '<figure class="embed-block ' +
               _classNames.postLoad +
-              (figureClass.length ? ' ' + figureClass : '') +
+              (figureClass.length ? ' ' + esc(figureClass) : '') +
               '"' +
-              (figureStyle.length ? ' style="' + figureStyle + '"' : '') +
+              (figureStyle.length ? ' style="' + esc(figureStyle) + '"' : '') +
               '>' +
               html +
               '</figure>';
@@ -437,7 +484,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                   if (a[0] === 'class') {
                     classes.push(a[1]);
                   } else {
-                    buttonHtml += a[0] + '="' + a[1] + '" ';
+                    buttonHtml += a[0] + '="' + esc(a[1]) + '" ';
                   }
                 });
               }
@@ -451,10 +498,11 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                 classNotParsed = cTokens[1].content;
               }
 
-              buttonHtml += ' class="btn btn-primary ' + classes.join(' ') + '">' + classNotParsed + '</button>';
+              // classNotParsed is the raw source text, so decode entities before escaping it
+              buttonHtml += ' class="btn btn-primary ' + esc(classes.join(' ')) + '">' + esc(md.utils.unescapeAll(classNotParsed)) + '</button>';
               buttonDDHtml +=
                 ' class="btn btn-primary dropdown-toggle ' +
-                classes.join(' ') +
+                esc(classes.join(' ')) +
                 '"><span class="caret"></span><span class="visually-hidden">Toggle Dropdown</span></button>';
 
               // Build unordered list
@@ -469,10 +517,10 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                   const link = linkTokens[0].children[i];
                   let listHTML = '<li><a ';
                   for (let j = 0; j < link.attrs!.length; j++) {
-                    listHTML += link.attrs![j][0] + '="' + link.attrs![j][1] + '" ';
+                    listHTML += link.attrs![j][0] + '="' + esc(String(link.attrs![j][1])) + '" ';
                   }
 
-                  listHTML += '>' + linkTokens[0].children[i + 1].content + '</a></li>';
+                  listHTML += '>' + esc(linkTokens[0].children[i + 1].content) + '</a></li>';
                   lists.push(listHTML);
                   // If the next element in the list is of type text skip it
                   if (linkTokens[0].children[i + 3] && linkTokens[0].children[i + 3].type === 'text') {
@@ -537,7 +585,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                   figureClass = attr[1];
                   break;
                 case 'href':
-                  imageHTML += 'src="' + attr[1] + '" ';
+                  imageHTML += 'src="' + esc(attr[1]) + '" ';
                   break;
                 case 'link':
                   enlargeLink = attr[1];
@@ -549,11 +597,11 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                   imageClass += ' ' + attr[1];
                   break;
                 default:
-                  imageHTML += attr[0] + '="' + attr[1] + '" ';
+                  imageHTML += attr[0] + '="' + esc(attr[1]) + '" ';
               }
             });
 
-            html += imageHTML + 'class="' + imageClass + '" />';
+            html += imageHTML + 'class="' + esc(imageClass) + '" />';
 
             let captionHTML = '';
 
@@ -579,18 +627,19 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
               html = html + '<figcaption class="embed-caption">' + captionHTML + '</figcaption>';
             }
 
-            // If link is specified, then wrap the image and figcaption inside anchor tag
-            if (enlargeLink) {
-              html = '<a href="' + enlargeLink + '" target="_blank">' + html + '</a>';
+            // If link is specified (and allowed), then wrap the image and figcaption inside anchor tag
+            const enlargeHref = enlargeLink ? safeLink(enlargeLink) : null;
+            if (enlargeHref) {
+              html = '<a href="' + enlargeHref + '" target="_blank">' + html + '</a>';
             }
 
             // Encapsulate the iframe inside a paragraph tag
             html =
               '<figure class="embed-block ' +
               _classNames.postLoad +
-              (figureClass.length ? ' ' + figureClass : '') +
+              (figureClass.length ? ' ' + esc(figureClass) : '') +
               '" style="' +
-              (figureStyle.length ? figureStyle : 'display:inline-block;') +
+              (figureStyle.length ? esc(figureStyle) : 'display:inline-block;') +
               '">' +
               html +
               '</figure>';
@@ -648,14 +697,14 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                   return '';
                 }
                 videoText = 'Note: Video ' + '(' + attr[1] + ')' + ' is hidden in print ';
-                srcHTML += '<source src="' + attr[1] + '" type="video/mp4">';
+                srcHTML += '<source src="' + esc(attr[1]) + '" type="video/mp4">';
               } else if ((attr[0] == 'width' || attr[0] == 'height') && attr[1] !== '') {
-                videoAttrs += attr[0] + '=' + attr[1] + ' ';
+                videoAttrs += attr[0] + '="' + esc(attr[1]) + '" ';
               } else if ((attr[0] == 'loop' || attr[0] == 'preload' || attr[0] == 'muted' || attr[0] == 'autoload') && attr[1] == '') {
                 videoAttrs += attr[0] + ' ';
               } else if (attr[0] == 'class' && attr[1] !== '') {
                 // class was defined above to begin with "class=" and a class name
-                videoClass += ' ' + attr[1];
+                videoClass += ' ' + esc(attr[1]);
               } else if (attr[0] == 'pos' && attr[1] !== '') {
                 posTop = attr[1].toLowerCase() == 'bottom' ? false : true;
               }
@@ -667,7 +716,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
              * With visibility hidden eventhough the element is invisibile, it will still take up space,
              * and will add extra unnecessary space between the iframe and fullscreen button.
              */
-            const infoHTML = '<span class="' + _classNames.showInPrintMode + '" style="display:none;">' + videoText + '</span>';
+            const infoHTML = '<span class="' + _classNames.showInPrintMode + '" style="display:none;">' + esc(videoText) + '</span>';
 
             let captionHTML = '';
             // If the next attribute is not a closing link then iterate
@@ -739,7 +788,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                 }
                 break;
               default:
-                containerAttributes += ' ' + attr[0] + '="' + attr[1] + '"';
+                containerAttributes += ' ' + attr[0] + '="' + esc(attr[1]) + '"';
                 break;
             }
           });
@@ -751,11 +800,12 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
         const inc = 10;
         while (sequence.length >= inc) {
           const chunk = sequence.slice(0, inc);
-          sequenceHTML += '<span class="chaise-gene-sequence-chunk">' + chunk + '</span>';
+          // escape after slicing so entities aren't split across chunks
+          sequenceHTML += '<span class="chaise-gene-sequence-chunk">' + esc(chunk) + '</span>';
           sequence = sequence.slice(inc);
         }
-        sequenceHTML += '<span class="chaise-gene-sequence-chunk">' + sequence + '</span>';
-        html += '<div class="' + containerClasses.join(' ') + '" ' + containerAttributes + ' >';
+        sequenceHTML += '<span class="chaise-gene-sequence-chunk">' + esc(sequence) + '</span>';
+        html += '<div class="' + esc(containerClasses.join(' ')) + '" ' + containerAttributes + ' >';
         html += '<div class="chaise-gene-sequence-toolbar">';
         // html += '<div class="chaise-btn chaise-btn-tertiary chaise-btn-chaise-gene-sequence-copy-btn" data-chaise-tooltip="Copy the sequence to clipboard">Copy sequence</div>';
         html += '</div>';
@@ -830,7 +880,7 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
                   downloadBtnClass = attr[1];
                   break;
                 default:
-                  otherAttrs += ' ' + attr[0] + '="' + attr[1] + '"';
+                  otherAttrs += ' ' + attr[0] + '="' + esc(attr[1]) + '"';
                   break;
               }
             });
@@ -852,17 +902,17 @@ function _bindCustomMarkdownTags(md: typeof MarkdownIt) {
             }
 
             const props = [
-              `class="file-preview-placeholder${classAttr ? ' ' + classAttr : ''}"`,
+              `class="file-preview-placeholder${classAttr ? ' ' + esc(classAttr) : ''}"`,
               'data-chaise-file-preview="true"',
-              'data-file-url="' + fileUrl + '"',
-              filename ? 'data-filename="' + filename + '"' : '',
+              'data-file-url="' + esc(fileUrl) + '"',
+              filename ? 'data-filename="' + esc(filename) + '"' : '',
               otherAttrs,
-              previewType ? 'data-preview-type="' + previewType + '"' : '',
+              previewType ? 'data-preview-type="' + esc(previewType) + '"' : '',
               hideDownloadBtn ? 'data-hide-download-btn="true"' : '',
-              downloadBtnClass ? 'data-download-btn-class="' + downloadBtnClass + '"' : '',
-              caption ? 'data-download-btn-caption="' + caption + '"' : '',
-              prefetchBytes ? 'data-prefetch-bytes="' + prefetchBytes + '"' : '',
-              prefetchMaxFileSize ? 'data-prefetch-max-file-size="' + prefetchMaxFileSize + '"' : '',
+              downloadBtnClass ? 'data-download-btn-class="' + esc(downloadBtnClass) + '"' : '',
+              caption ? 'data-download-btn-caption="' + esc(caption) + '"' : '',
+              prefetchBytes ? 'data-prefetch-bytes="' + esc(prefetchBytes) + '"' : '',
+              prefetchMaxFileSize ? 'data-prefetch-max-file-size="' + esc(prefetchMaxFileSize) + '"' : '',
             ].filter(Boolean);
 
             html = `<div ${props.join(' ')}></div>`;

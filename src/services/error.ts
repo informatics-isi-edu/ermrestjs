@@ -22,7 +22,7 @@ import {
   ConflictError,
   SnapshotNotFoundError,
 } from '@isrd-isi-edu/ermrestjs/src/models/errors';
-import { fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+import { escapeHTML, fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 
 // legacy
 
@@ -149,7 +149,8 @@ export default class ErrorService {
         referenceTable = detail.match(/referenced from table "(.*)"(.*)/);
         if (referenceTable && referenceTable.length > 1) {
           refTable = referenceTable[1];
-          referenceTable = refTable;
+          // keep refTable raw for the lookup below, the message will be treated as HTML
+          referenceTable = escapeHTML(refTable);
         }
       }
 
@@ -164,7 +165,7 @@ export default class ErrorService {
         for (let i = 0; i < relatedRef.length; i++) {
           const key = relatedRef[i];
           if (key.origFKR && key.origFKR.constraint_names['0'][1] === fkConstraint && key.origFKR._table.name === refTable) {
-            referenceTable = key.displayname.value;
+            referenceTable = key.displayname.isHTML ? key.displayname.value : escapeHTML(key.displayname.value);
             siteAdminMsg = '';
             break;
           }
@@ -216,12 +217,12 @@ export default class ErrorService {
           // sort the keys because ermrest returns them in a random order every time
           primaryColumns.sort();
           primaryColumns.forEach(function (col, index) {
-            columnString += (index !== 0 ? ', ' : '') + col;
+            columnString += (index !== 0 ? ', ' : '') + escapeHTML(col);
           });
 
           msgTail = 'combination of ' + columnString;
         } else {
-          msgTail = primaryColumns;
+          msgTail = primaryColumns.map(escapeHTML).join(', ');
         }
       }
 

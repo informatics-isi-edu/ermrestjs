@@ -20,6 +20,7 @@ import {
 } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 import { renderMarkdown } from '@isrd-isi-edu/ermrestjs/src/utils/markdown-utils';
 import { isValidColorRGBHex } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
+import { escapeHTML } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 
 // legacy
 import { _escapeMarkdownCharacters } from '@isrd-isi-edu/ermrestjs/js/utils/helpers';
@@ -450,7 +451,7 @@ export function printJSON(value: any, _options?: any): string {
 export function printGeneSeq(value: any, options?: any): string {
   options = typeof options === 'undefined' ? {} : options;
 
-  if (value === null) {
+  if (value === null || value === undefined) {
     return '';
   }
 
@@ -501,7 +502,8 @@ export function printGeneSeq(value: any, options?: any): string {
   } catch (e) {
     $log.error("Couldn't parse the given markdown value: " + value);
     $log.error(e);
-    return value;
+    // the result is used as HTML
+    return escapeHTML(value);
   }
 }
 

@@ -16,6 +16,7 @@ import ErrorService from '@isrd-isi-edu/ermrestjs/src/services/error';
 // utils
 import { contextHeaderName, _annotations, _constraintTypes, _ERMrestFeatures } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 import { isObjectAndNotNull, isStringAndNotEmpty } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
+import { escapeHTML } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 
 // legacy
 import { _determineDisplayName, _processACLAnnotation } from '@isrd-isi-edu/ermrestjs/js/utils/helpers';
@@ -431,12 +432,12 @@ export class Catalog {
           if (!schema) {
             schema = schemas[i];
           } else {
-            throw new MalformedURIError('Ambiguous table name ' + tableName + '. Schema name is required.');
+            throw new MalformedURIError('Ambiguous table name ' + escapeHTML(tableName) + '. Schema name is required.');
           }
         }
       }
       if (!schema) {
-        throw new MalformedURIError('Table ' + tableName + ' not found');
+        throw new MalformedURIError('Table ' + escapeHTML(tableName) + ' not found');
       }
     } else {
       schema = this.schemas.get(schemaName);

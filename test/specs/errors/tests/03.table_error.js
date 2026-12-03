@@ -20,6 +20,11 @@ exports.execute = function (options) {
             done();
         }, "non existing table retreival");
 
+        it('escapes the table name in the message.', function () {
+            expect(function () { schema.tables.get('<b>x</b>'); })
+                .toThrow(new ermRest.NotFoundError('', 'Table &lt;b&gt;x&lt;/b&gt; not found in schema.'));
+        });
+
 
         it("should raise a NotFound error on non existing annotation retreival on a table", function() {
             var annotationName = "non_existing_annotation";
