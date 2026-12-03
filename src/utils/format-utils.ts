@@ -451,7 +451,7 @@ export function printJSON(value: any, _options?: any): string {
 export function printGeneSeq(value: any, options?: any): string {
   options = typeof options === 'undefined' ? {} : options;
 
-  if (value === null) {
+  if (value === null || value === undefined) {
     return '';
   }
 

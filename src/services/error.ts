@@ -222,7 +222,7 @@ export default class ErrorService {
 
           msgTail = 'combination of ' + columnString;
         } else {
-          msgTail = primaryColumns.map(escapeHTML);
+          msgTail = primaryColumns.map(escapeHTML).join(', ');
         }
       }
 

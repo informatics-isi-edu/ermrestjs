@@ -168,7 +168,7 @@ export class Columns {
     if (result.length) {
       return result[0];
     }
-    throw new NotFoundError('', 'Column ' + escapeHTML(name) + ' not found in table ' + this._table.name + '.');
+    throw new NotFoundError('', 'Column ' + escapeHTML(name) + ' not found in table ' + escapeHTML(this._table.name) + '.');
   }
 
   getByPosition(pos: number): Column {

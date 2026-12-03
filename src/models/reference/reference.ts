@@ -1072,7 +1072,7 @@ export class Reference {
       }
     }
 
-    throw new NotFoundError('', 'Column ' + escapeHTML(name) + ' not found in table ' + this.table.name + '.');
+    throw new NotFoundError('', 'Column ' + escapeHTML(name) + ' not found in table ' + escapeHTML(this.table.name) + '.');
   }
 
   /**
