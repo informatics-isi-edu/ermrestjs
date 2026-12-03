@@ -25,7 +25,7 @@ import HistoryService from '@isrd-isi-edu/ermrestjs/src/services/history';
     _systemColumnNames,
   } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
   import { isObjectAndNotNull, isStringAndNotEmpty, verify } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
-  import { fixedEncodeURIComponent, simpleDeepCopy, stripTrailingSlash, trimSlashes } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+  import { escapeHTML, fixedEncodeURIComponent, simpleDeepCopy, stripTrailingSlash, trimSlashes } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
   import { _facetingErrors, _FacetsLogicalOperators, _specialSourceDefinitions, _parserAliases } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 
   // legacy
@@ -1875,7 +1875,7 @@ import HistoryService from '@isrd-isi-edu/ermrestjs/src/services/history';
          var items = part.match(regExp);
 
          if (!items) {
-             throw new InvalidFilterOperatorError("Couldn't parse '" + part + "' in the url.", path, part);
+             throw new InvalidFilterOperatorError("Couldn't parse '" + escapeHTML(part) + "' in the url.", path, part);
          }
 
          // if a single filter
@@ -1940,7 +1940,7 @@ import HistoryService from '@isrd-isi-edu/ermrestjs/src/services/history';
         //check for '=' or '::' to decide what split to use
         var f, filter;
         var throwError = function () {
-            throw new InvalidFilterOperatorError("Couldn't parse '" + filterString + "' filter.", path, filterString);
+            throw new InvalidFilterOperatorError("Couldn't parse '" + escapeHTML(filterString) + "' filter.", path, filterString);
         };
         if (filterString.indexOf("=") !== -1) {
             f = filterString.split('=');
@@ -1999,10 +1999,10 @@ import HistoryService from '@isrd-isi-edu/ermrestjs/src/services/history';
                 type = FILTER_TYPES.DISJUNCTION;
             } else if (type === FILTER_TYPES.CONJUNCTION && filterStrings[i] === ";") {
                 // throw invalid filter error (using combination of ! and &)
-                throw new InvalidFilterOperatorError("Couldn't parse '" + filterStrings + "' filter.", path, filterStrings);
+                throw new InvalidFilterOperatorError("Couldn't parse '" + escapeHTML(filterStrings) + "' filter.", path, filterStrings);
             } else if (type === FILTER_TYPES.DISJUNCTION && filterStrings[i] === "&") {
                 // throw invalid filter error (using combination of ! and &)
-                throw new InvalidFilterOperatorError("Couldn't parse '" + filterStrings + "' filter.", path, filterStrings);
+                throw new InvalidFilterOperatorError("Couldn't parse '" + escapeHTML(filterStrings) + "' filter.", path, filterStrings);
             } else if (filterStrings[i] !== "&" && filterStrings[i] !== ";") {
                 // single filter on the first level
                 var binaryFilter = _processSingleFilterString(filterStrings[i]);

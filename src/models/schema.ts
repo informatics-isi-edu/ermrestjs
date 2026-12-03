@@ -10,6 +10,7 @@ import { Table, Tables } from '@isrd-isi-edu/ermrestjs/src/models/table';
 // utils
 import { _annotations, _contexts } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 import { isEmptyArray } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
+import { escapeHTML } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 
 // legacy
 import {
@@ -71,7 +72,7 @@ export class Schemas {
    */
   get(name: string): Schema {
     if (!(name in this._schemas)) {
-      throw new NotFoundError('', 'Schema ' + name + ' not found in catalog.');
+      throw new NotFoundError('', 'Schema ' + escapeHTML(name) + ' not found in catalog.');
     }
 
     return this._schemas[name];
@@ -107,12 +108,12 @@ export class Schemas {
         if (!schema) {
           schema = schemas[i];
         } else {
-          throw new MalformedURIError('Ambiguous table name ' + tableName + '. Schema name is required.');
+          throw new MalformedURIError('Ambiguous table name ' + escapeHTML(tableName) + '. Schema name is required.');
         }
       }
     }
     if (!schema) {
-      throw new MalformedURIError('Table ' + tableName + ' not found');
+      throw new MalformedURIError('Table ' + escapeHTML(tableName) + ' not found');
     }
 
     return schema.tables.get(tableName);

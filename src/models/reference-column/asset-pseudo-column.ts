@@ -7,7 +7,8 @@ import type { Reference, Tuple, VisibleColumn } from '@isrd-isi-edu/ermrestjs/sr
 import { FilePreviewTypes, isFilePreviewType, USE_EXT_MAPPING } from '@isrd-isi-edu/ermrestjs/src/services/file-preview';
 
 // utils
-import { renderMarkdown } from '@isrd-isi-edu/ermrestjs/src/utils/markdown-utils';
+import markdownit from 'markdown-it';
+import { MarkdownIt } from '@isrd-isi-edu/ermrestjs/src/utils/markdown-utils';
 import { isDefinedAndNotNull, isObjectAndKeyExists, isObjectAndNotNull, isStringAndNotEmpty } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
 import { _annotations, _contexts, _classNames } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 import { getFilename } from '@isrd-isi-edu/ermrestjs/src/utils/file-utils';
@@ -279,7 +280,42 @@ export class AssetPseudoColumn extends ReferenceColumn {
     }
 
     const unformatted = _renderTemplate(template, keyValues, this.table.schema.catalog);
-    return { isHTML: true, value: renderMarkdown(unformatted, true), unformatted: unformatted };
+
+    /*
+     * render from tokens instead of parsing `unformatted`, so the filename and url are not interpreted as markdown.
+     * the renderer rules (e.g. the external link classes) and escaping still apply.
+     */
+    const textToken = (content: string) => {
+      const t = new markdownit.Token('text', '', 0);
+      t.content = content;
+      return t;
+    };
+    const tokens: InstanceType<typeof markdownit.Token>[] = [];
+
+    // same steps markdown applies to a link destination
+    const href = MarkdownIt.normalizeLink(MarkdownIt.utils.unescapeAll(url));
+
+    if (MarkdownIt.validateLink(href)) {
+      const linkOpen = new markdownit.Token('link_open', 'a', 1);
+      const linkAttrs: [string, string][] = [
+        ['href', href],
+        ['download', ''],
+      ];
+      if (sameHost) linkAttrs.push(['class', classNames.assetPermission]);
+      linkOpen.attrs = linkAttrs;
+
+      tokens.push(linkOpen, textToken(caption), new markdownit.Token('link_close', 'a', -1));
+    } else {
+      tokens.push(textToken(caption));
+    }
+
+    if (hostInfo) {
+      const spanOpen = new markdownit.Token('span_open', 'span', 1);
+      spanOpen.attrs = [['class', 'asset-source-description']];
+      tokens.push(spanOpen, textToken('(source: ' + hostInfo + ')'), new markdownit.Token('span_close', 'span', -1));
+    }
+
+    return { isHTML: true, value: MarkdownIt.renderer.renderInline(tokens, MarkdownIt.options, {}), unformatted: unformatted };
   }
 
   /**

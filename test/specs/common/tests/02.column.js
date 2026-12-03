@@ -319,6 +319,13 @@ exports.execute = function (options) {
             expect(formattedValue).toEqual(jasmine.any(String));
             expect(formattedValue).toBe('<code>GATCGATCGC GTATT</code>');
           });
+
+          it('gene_sequence presentation as HTML.', function () {
+            var col = table1_schema2.columns.get('table_1_gene_sequence');
+            var pres = col.formatPresentation({ table_1_gene_sequence: 'GATCGATCGCGTATT' }, 'detailed');
+            expect(pres.isHTML).toBe(true, 'isHTML');
+            expect(pres.value).toBe('<code>GATCGATCGC GTATT</code>', 'value');
+          });
         });
 
         describe('should call printColor() to format,', function () {

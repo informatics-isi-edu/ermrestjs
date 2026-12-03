@@ -30,7 +30,7 @@ import $log from '@isrd-isi-edu/ermrestjs/src/services/logger';
 import ConfigService from '@isrd-isi-edu/ermrestjs/src/services/config';
 
 // utils
-import { fixedEncodeURIComponent, shallowCopyExtras, simpleDeepCopy } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+import { escapeHTML, fixedEncodeURIComponent, shallowCopyExtras, simpleDeepCopy } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 import { isObjectAndNotNull, isStringAndNotEmpty, isInteger } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
 import { createPseudoColumn } from '@isrd-isi-edu/ermrestjs/src/utils/column-utils';
 import {
@@ -237,13 +237,13 @@ export function computeReadPath(
       try {
         col = ref.getColumnByName(sortObject[i].column);
       } catch {
-        throw new InvalidSortCriteria('Given column name `' + sortObject[i].column + '` in sort is not valid.', locationPath);
+        throw new InvalidSortCriteria('Given column name `' + escapeHTML(sortObject[i].column) + '` in sort is not valid.', locationPath);
       }
       // sortObject[i].column = col.name;
 
       // column is not sortable
       if (!col.sortable) {
-        throw new InvalidSortCriteria('Column ' + sortObject[i].column + ' is not sortable.', locationPath);
+        throw new InvalidSortCriteria('Column ' + escapeHTML(sortObject[i].column) + ' is not sortable.', locationPath);
       }
 
       // avoid computing columns twice

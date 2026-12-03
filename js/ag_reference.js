@@ -14,7 +14,7 @@ import ErrorService from '@isrd-isi-edu/ermrestjs/src/services/error';
 // utils
 import { renderMarkdown } from '@isrd-isi-edu/ermrestjs/src/utils/markdown-utils';
 import { isDefinedAndNotNull, isObject, isObjectAndNotNull, isStringAndNotEmpty, verify } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
-import { fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+import { escapeHTML, fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 import {
   contextHeaderName,
   _commentDisplayModes,
@@ -302,7 +302,7 @@ AttributeGroupReference.prototype = {
                      try {
                          col = self.getColumnByName(so.column);
                      } catch(e) {
-                         throw new MalformedURIError("The sort criteria is invalid. Column `" + so.column +"` was not found (Attributegroup Reference).");
+                         throw new MalformedURIError("The sort criteria is invalid. Column `" + escapeHTML(so.column) +"` was not found (Attributegroup Reference).");
                      }
 
                      // don't add duplciates
@@ -530,7 +530,7 @@ AttributeGroupReference.prototype = {
         if (c) {
             return c;
         }
-        throw new NotFoundError("", "Column " + name + " not found.");
+        throw new NotFoundError("", "Column " + escapeHTML(name) + " not found.");
     },
 
     /**

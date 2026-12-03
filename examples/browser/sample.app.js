@@ -79,11 +79,13 @@ if (!uri) {
 ERMrest.resolve(uri, { cid: 'demo' }).then(function (reference) {
   reference = reference.contextualize.compact;
 
+  // these values come from the url, so they must not be rendered as HTML
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   document.querySelector('#parser-output').innerHTML = [
-    `<p><b>Service URL:</b> ${reference.location.service}</p>`,
-    `<p><b>Catalog ID:</b> ${reference.location.catalog}</p>`,
-    `<p><b>Schema name:</b> ${reference.location.schemaName}</p>`,
-    `<p><b>Table name:</b> ${reference.location.tableName}</p>`
+    `<p><b>Service URL:</b> ${esc(reference.location.service)}</p>`,
+    `<p><b>Catalog ID:</b> ${esc(reference.location.catalog)}</p>`,
+    `<p><b>Schema name:</b> ${esc(reference.location.schemaName)}</p>`,
+    `<p><b>Table name:</b> ${esc(reference.location.tableName)}</p>`
   ].join('');
 
   changeDisplay(true, true, false);

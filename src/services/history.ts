@@ -1,3 +1,5 @@
+import { escapeHTML } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+
 export default class HistoryService {
   /**
    * convert ISO datetime string to snapshot version string
@@ -102,7 +104,7 @@ export default class HistoryService {
       }
 
       if (!(char in codeMap)) {
-        throw new Error(`Invalid character in encoded string: ${char}`);
+        throw new Error(`Invalid character in encoded string: ${escapeHTML(char)}`);
       }
 
       result = result * 32n + BigInt(codeMap[char]);

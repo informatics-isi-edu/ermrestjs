@@ -12,7 +12,7 @@ import { Reference } from '@isrd-isi-edu/ermrestjs/src/models/reference';
 
 // legacy
 import { isObject, isObjectAndNotNull, isStringAndNotEmpty } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
-import { fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+import { escapeHTML, fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 import { renderMarkdown } from '@isrd-isi-edu/ermrestjs/src/utils/markdown-utils';
 import { _formatUtils } from '@isrd-isi-edu/ermrestjs/src/utils/format-utils';
 import {
@@ -1055,7 +1055,8 @@ import AuthnService from '@isrd-isi-edu/ermrestjs/src/services/authn';
             for (i = 0; i < cols.length; i++) {
                 try {
                     presentation = cols[i].formatPresentation(data, context, templateVariables);
-                    values.push(presentation.value);
+                    // the caption is used as HTML, so escape the values that are not
+                    values.push(presentation.isHTML || typeof presentation.value !== "string" ? presentation.value : escapeHTML(presentation.value));
                     unformattedValues.push(presentation.unformatted);
                 } catch (exception) {
                     // the value doesn't exist
@@ -1187,7 +1188,7 @@ import AuthnService from '@isrd-isi-edu/ermrestjs/src/services/authn';
             for (i = 0; i < key.colset.columns.length; i++) {
                 col = key.colset.columns[i];
                 pres = col.formatPresentation(data, context, {templateVariables: templateVariables});
-                formattedKeyCols.push(pres.value);
+                formattedKeyCols.push(pres.isHTML || typeof pres.value !== "string" ? pres.value : escapeHTML(pres.value));
                 unformattedKeyCols.push(pres.unformatted);
             }
             caption = formattedKeyCols.join(":");

@@ -168,7 +168,7 @@ export class Columns {
     if (result.length) {
       return result[0];
     }
-    throw new NotFoundError('', 'Column ' + name + ' not found in table ' + this._table.name + '.');
+    throw new NotFoundError('', 'Column ' + escapeHTML(name) + ' not found in table ' + this._table.name + '.');
   }
 
   getByPosition(pos: number): Column {
@@ -577,7 +577,9 @@ export class Column {
      * then return formattedValue as it is
      */
     if (!display.isHTML) {
-      return { isHTML: false, value: formattedValue, unformatted: formattedValue };
+      // gene sequences are rendered as HTML by printGeneSeq (pre_format output is plain text)
+      const isHTML = this.type.name === 'gene_sequence' && !display.isPreformat;
+      return { isHTML, value: formattedValue, unformatted: formattedValue };
     }
 
     // the string with markdown syntax in it and not HTML

@@ -28,7 +28,7 @@ import {
   _systemColumns,
 } from '@isrd-isi-edu/ermrestjs/src/utils/constants';
 import { isDefinedAndNotNull, isObjectAndNotNull, isEmptyArray, isStringAndNotEmpty } from '@isrd-isi-edu/ermrestjs/src/utils/type-utils';
-import { fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
+import { escapeHTML, fixedEncodeURIComponent } from '@isrd-isi-edu/ermrestjs/src/utils/value-utils';
 
 // legacy
 import { parse } from '@isrd-isi-edu/ermrestjs/js/parser';
@@ -156,7 +156,7 @@ export class Tables {
    */
   get(name: string): Table {
     if (!(name in this._tables)) {
-      throw new NotFoundError('', 'Table ' + name + ' not found in schema.');
+      throw new NotFoundError('', 'Table ' + escapeHTML(name) + ' not found in schema.');
     }
 
     return this._tables[name];

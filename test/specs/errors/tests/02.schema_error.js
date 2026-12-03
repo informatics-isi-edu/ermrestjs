@@ -21,6 +21,11 @@ exports.execute = function (options) {
             done();
         }, "non existing schema retreival");
 
+        it('escapes the schema name in the message.', function () {
+            expect(function () { catalog.schemas.get('<b>x</b>'); })
+                .toThrow(new ermRest.NotFoundError('', 'Schema &lt;b&gt;x&lt;/b&gt; not found in catalog.'));
+        });
+
 
         it("should raise a NotFound error on non existing annotation retreival on a schema", function() {
             var annotationName = "non_existing_annotation";
