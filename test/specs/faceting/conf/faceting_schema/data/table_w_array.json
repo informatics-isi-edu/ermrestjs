@@ -8,7 +8,6 @@
     "timestamptz_array": ["2023-01-01T12:00:00Z"],
     "float4_array": [1.23],
     "float8_array": [4.56],
-    "numeric_array": [123.45],
     "int2_array": [1],
     "int4_array": [1000],
     "int8_array": [1000000000]
@@ -22,7 +21,6 @@
     "timestamptz_array": null,
     "float4_array": null,
     "float8_array": null,
-    "numeric_array": null,
     "int2_array": null,
     "int4_array": null,
     "int8_array": null

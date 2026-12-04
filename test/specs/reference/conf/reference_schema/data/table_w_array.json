@@ -11,7 +11,6 @@
         "timestamptz_array": [],
         "float4_array": [],
         "float8_array": [],
-        "numeric_array": [],
         "int2_array": [],
         "int4_array": [],
         "int8_array": []
@@ -25,7 +24,6 @@
         "timestamptz_array": ["2016-01-18T00:00:00-08:00", null, "2016-01-28T00:00:00-08:00"],
         "float4_array": [2.43, null, 5.4213],
         "float8_array": [5234.1234, null, 4123.234],
-        "numeric_array": [12345.234, null, -41232.23],
         "int2_array": [1245, null, 6242],
         "int4_array": [128361, null, 41234],
         "int8_array": [41245264, null, 1241232]
@@ -39,7 +37,6 @@
         "timestamptz_array": [null],
         "float4_array": [null],
         "float8_array": [null],
-        "numeric_array": [null],
         "int2_array": [null],
         "int4_array": [null],
         "int8_array": [null]

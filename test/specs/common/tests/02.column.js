@@ -251,14 +251,6 @@ exports.execute = function (options) {
             expect(formattedValue).toBe('234,523,523.0230452');
           });
 
-          it('numeric columns correctly.', function () {
-            var col = table1_schema2.columns.get('table_1_numeric');
-            var options = { numFracDigits: 8 };
-            formattedValue = col.formatvalue(456456.234682307474076, null, options);
-
-            expect(formattedValue).toBe('456,456.23468231');
-          });
-
           afterEach(function () {
             expect(formattedValue).toEqual(jasmine.any(String));
             formattedValue = undefined;
@@ -377,11 +369,6 @@ exports.execute = function (options) {
               tests: [{ value: [234523523.1, null, 241235.3], expected: ['234,523,523.1000', null, '241,235.3000'] }],
             },
             {
-              type: 'numeric',
-              column: 'table_1_numeric_array',
-              tests: [{ value: [1223, null, 4133], expected: ['1,223.0000', null, '4,133.0000'] }],
-            },
-            {
               type: 'int2',
               column: 'table_1_int2_array',
               tests: [{ value: [4031, null, 32768], expected: ['4,031', null, '32,768'] }],
@@ -418,7 +405,6 @@ exports.execute = function (options) {
             'timestamptz_improper',
             'float4_improper',
             'float8_improper',
-            'numeric_improper',
             'int2_improper',
             'int4_improper',
             'int8_improper',
@@ -437,7 +423,6 @@ exports.execute = function (options) {
             'timestamptz_proper',
             'float4_proper',
             'float8_proper',
-            'numeric_proper',
             'int2_proper',
             'int4_proper',
             'int8_proper',

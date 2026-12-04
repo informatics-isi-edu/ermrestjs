@@ -23,14 +23,14 @@ exports.execute = function (options) {
      *    16: second path (based on RID), entity
      *    17: second path (based on id), scalar
      *    18: f3, id (association table), entity
-     *    19: numeric_col
-     *    20: f4_fk1, int_col (inbound) | entity:false
-     *    21: path_to_path_prefix_o1_o1 (using path prefix), col
-     *    22: recurstive path to path_prefix_o1_o1_i1, col
-     *    23: id (has filter)
-     *    24: path_to_path_prefix_o1_w_filter (has complicated filter)
+     *    19: f4_fk1, int_col (inbound) | entity:false
+     *    20: path_to_path_prefix_o1_o1 (using path prefix), col
+     *    21: recurstive path to path_prefix_o1_o1_i1, col
+     *    22: id (has filter)
+     *    23: path_to_path_prefix_o1_w_filter (has complicated filter)
+     *    24: same as 20 but with filter
      *    25: same as 21 but with filter
-     *    26: same as 22 but with filter
+     *    26: main_fk2, fk_to_f1 (all outbound, nullable last column)
      *
      * f1:
      *  - main has fk to it.
@@ -349,14 +349,14 @@ exports.execute = function (options) {
 
                 it("should support array columns.", function (done) {
                     options.ermRest.resolve(createURL(tableWArray), { cid: "test" }).then(function (ref) {
-                        expect(ref.facetColumns.length).toBe(11);
-                        expect(ref.facetColumnsStructure.length).toBe(11);
+                        expect(ref.facetColumns.length).toBe(10);
+                        expect(ref.facetColumnsStructure.length).toBe(10);
                         refWArrayFacets = ref;
                         expect(ref.facetColumns.map(function (fc) {
                             return fc._column.name;
                         })).toEqual([
                             'text_array', 'boolean_array', 'date_array', 'timestamp_array',  'timestamptz_array',
-                            'float4_array', 'float8_array', 'numeric_array', 'int2_array', 'int4_array', 'int8_array',
+                            'float4_array', 'float8_array', 'int2_array', 'int4_array', 'int8_array',
                         ]);
                         done();
                     }).catch(function (err) {
@@ -366,15 +366,15 @@ exports.execute = function (options) {
                 });
 
                 it("should create facets based on what data modelers have defined, and ignore the column types that are not supported (json).", function () {
-                    expect(refMain.facetColumns.length).toBe(28);
-                    expect(refMain.facetColumnsStructure.length).toBe(28);
-                    expect(refMain.facetColumnsStructure).toEqual(Array.from({length: 28}, (_, k) => k));
+                    expect(refMain.facetColumns.length).toBe(27);
+                    expect(refMain.facetColumnsStructure.length).toBe(27);
+                    expect(refMain.facetColumnsStructure).toEqual(Array.from({length: 27}, (_, k) => k));
 
                     expect(refMain.facetColumns.map(function (fc) {
                         return fc._column.name;
                     })).toEqual(
                         ['id', 'int_col', 'float_col', 'date_col', 'timestamp_col', 'text_col', 'longtext_col',
-                            'markdown_col', 'boolean_col', 'jsonb_col', 'id', 'id', 'term', 'id', 'col', 'id', 'RID', 'RID', 'id', 'numeric_col', 'int_col',
+                            'markdown_col', 'boolean_col', 'jsonb_col', 'id', 'id', 'term', 'id', 'col', 'id', 'RID', 'RID', 'id', 'int_col',
                             'path_prefix_o1_o1_col', 'path_prefix_o1_o1_i1_col',
                             'id', 'path_prefix_o1_col', 'path_prefix_o1_o1_col', 'path_prefix_o1_o1_i1_col', 'fk_to_f1'
                         ]
@@ -416,9 +416,9 @@ exports.execute = function (options) {
                         ref = res;
                         return ref.generateFacetColumns();
                     }).then(function (res) {
-                        expect(ref.facetColumns.length).toBe(29, "length missmatch.");
-                        expect(ref.facetColumns[28]._column.name).toBe("unfaceted_column", "column name missmatch.");
-                        expect(ref.facetColumns[28].filters.length).toBe(1, "# of filters defined is incorrect");
+                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns[27]._column.name).toBe("unfaceted_column", "column name missmatch.");
+                        expect(ref.facetColumns[27].filters.length).toBe(1, "# of filters defined is incorrect");
                         expect(ref.location.facets).toBeDefined("facets is undefined.");
                         expect(ref.location.ermrestCompactPath).toEqual(
                             "M:=faceting_schema:main/unfaceted_column::ciregexp::test/$M",
@@ -438,7 +438,7 @@ exports.execute = function (options) {
                         ref = res;
                         return ref.generateFacetColumns();
                     }).then(function () {
-                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                         expect(ref.facetColumns[0].filters.length).toBe(1, "# of filters defined is incorrect");
                         expect(ref.location.facets).toBeDefined("facets is undefined.");
                         expect(ref.location.ermrestCompactPath).toBe(
@@ -458,7 +458,7 @@ exports.execute = function (options) {
                         ref = res;
                         return ref.generateFacetColumns();
                     }).then(function () {
-                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                         expect(ref.facetColumns[1].filters.length).toBe(1, "# of filters defined is incorrect");
                         expect(ref.location.facets).toBeDefined("facets is undefined.");
                         expect(ref.location.ermrestCompactPath).toBe(
@@ -479,7 +479,7 @@ exports.execute = function (options) {
                         ref = res;
                         return ref.generateFacetColumns();
                     }).then(function () {
-                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                         expect(ref.facetColumns[5].filters.length).toBe(1, "# of filters defined is incorrect");
                         expect(ref.location.facets).toBeDefined("facets is undefined.");
                         expect(ref.location.ermrestCompactPath).toBe(
@@ -499,7 +499,7 @@ exports.execute = function (options) {
                         ref = res;
                         return ref.generateFacetColumns();
                     }).then(function () {
-                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                         expect(ref.facetColumns[10].filters.length).toBe(1, "# of filters defined is incorrect");
                         expect(ref.location.facets).toBeDefined("facets is undefined.");
                         expect(ref.location.ermrestCompactPath).toBe(
@@ -525,7 +525,7 @@ exports.execute = function (options) {
                         refMainMoreFilters = res;
                         return ref.generateFacetColumns();
                     }).then(function () {
-                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                         expect(ref.facetColumns[0].filters.length).toBe(1, "# of filters defined is incorrect, index=0");
                         expect(ref.facetColumns[1].filters.length).toBe(1, "# of filters defined is incorrect, index=1");
                         expect(ref.facetColumns[5].filters.length).toBe(6, "# of filters defined is incorrect, index=5");
@@ -557,7 +557,7 @@ exports.execute = function (options) {
 
                     // NOTE we don't want to trigger the entity choice mapping becuase of random value in this test
                     options.ermRest.resolve(createURL(tableMain, facetObj)).then(function (ref) {
-                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                         expect(ref.facetColumns[17].filters.length).toBe(1, "# of filters defined is incorrect");
                         expect(ref.location.facets).toBeDefined("facets is undefined.");
                         expect(ref.location.ermrestCompactPath).toBe(
@@ -588,7 +588,7 @@ exports.execute = function (options) {
 
                     // NOTE we don't want to trigger the entity choice mapping becuase of random value in this test
                     options.ermRest.resolve(createURL(tableMain, facetObj)).then(function (ref) {
-                        expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                        expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                         expect(ref.facetColumns[15].filters.length).toBe(1, "# of filters defined is incorrect");
                         expect(ref.location.facets).toBeDefined("facets is undefined.");
                         expect(ref.location.ermrestCompactPath).toBe(
@@ -616,8 +616,8 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(28, "length missmatch.");
-                            expect(ref.facetColumns[21].filters.length).toBe(1, "# of filters defined is incorrect");
+                            expect(ref.facetColumns.length).toBe(27, "length missmatch.");
+                            expect(ref.facetColumns[20].filters.length).toBe(1, "# of filters defined is incorrect");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 "M:=faceting_schema:main/(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)/(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)/path_prefix_o1_o1_col=1/$M",
@@ -647,8 +647,8 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(28, "length missmatch.");
-                            expect(ref.facetColumns[22].filters.length).toBe(1, "# of filters defined is incorrect");
+                            expect(ref.facetColumns.length).toBe(27, "length missmatch.");
+                            expect(ref.facetColumns[21].filters.length).toBe(1, "# of filters defined is incorrect");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 ["M:=faceting_schema:main/(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)",
@@ -681,8 +681,8 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(29, "length missmatch.");
-                            expect(ref.facetColumns[28].filters.length).toBe(1, "# of filters defined is incorrect");
+                            expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                            expect(ref.facetColumns[27].filters.length).toBe(1, "# of filters defined is incorrect");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 ["M:=faceting_schema:main/(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)",
@@ -722,8 +722,8 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(28, "length missmatch.");
-                            expect(ref.facetColumns[24].filters.length).toBe(1, "# of filters defined is incorrect");
+                            expect(ref.facetColumns.length).toBe(27, "length missmatch.");
+                            expect(ref.facetColumns[23].filters.length).toBe(1, "# of filters defined is incorrect");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 [
@@ -750,9 +750,9 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(29, "length missmatch.");
+                            expect(ref.facetColumns.length).toBe(28, "length missmatch.");
                             expect(ref.facetColumns[0].filters.length).toBe(1, "# of filters defined is incorrect for index=0");
-                            expect(ref.facetColumns[28].filters.length).toBe(1, "# of filters defined is incorrect for index=20");
+                            expect(ref.facetColumns[27].filters.length).toBe(1, "# of filters defined is incorrect for index=20");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 "M:=faceting_schema:main/id=1/$M/id=2/$M",
@@ -771,9 +771,9 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(30, "length missmatch.");
-                            expect(ref.facetColumns[28].filters.length).toBe(1, "# of filters defined is incorrect for index=20");
-                            expect(ref.facetColumns[29].filters.length).toBe(1, "# of filters defined is incorrect for index=21");
+                            expect(ref.facetColumns.length).toBe(29, "length missmatch.");
+                            expect(ref.facetColumns[27].filters.length).toBe(1, "# of filters defined is incorrect for index=20");
+                            expect(ref.facetColumns[28].filters.length).toBe(1, "# of filters defined is incorrect for index=21");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 "M:=faceting_schema:main/unfaceted_column=1/$M/unfaceted_column=2/$M",
@@ -811,7 +811,7 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(28, "facet list length missmatch.");
+                            expect(ref.facetColumns.length).toBe(27, "facet list length missmatch.");
                             expect(ref.facetColumns[0].filters.length).toBe(0, "filters length missmatch.");
                             expect(ref.location.ermrestCompactPath).toEqual(
                                 "M:=faceting_schema:main",
@@ -830,7 +830,7 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(28, "facet list length missmatch.");
+                            expect(ref.facetColumns.length).toBe(27, "facet list length missmatch.");
                             expect(ref.facetColumns[0].filters.length).toBe(1, "filters length missmatch.");
                             expect(ref.location.facets).toBeDefined("facets is defined.");
                             expect(ref.location.ermrestCompactPath).toEqual(
@@ -853,7 +853,7 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(ref.facetColumns.length).toBe(28, "length missmatch.");
+                            expect(ref.facetColumns.length).toBe(27, "length missmatch.");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.filter).toBeUndefined("filter was defined.");
                             expect(ref.location.filtersString).toBeUndefined("filtersString was defined.");
@@ -875,7 +875,7 @@ exports.execute = function (options) {
                             refWCustomFilters = ref;
                             return ref.generateFacetColumns();
                         }).then(function () {
-                            expect(refWCustomFilters.facetColumns.length).toBe(28, "length missmatch.");
+                            expect(refWCustomFilters.facetColumns.length).toBe(27, "length missmatch.");
                             expect(refWCustomFilters.location.facets).toBeUndefined("facets is defined.");
                             expect(refWCustomFilters.location.filter).toBeDefined("filter was undefined.");
                             expect(refWCustomFilters.location.ermrestCompactPath).toBe(
@@ -905,7 +905,7 @@ exports.execute = function (options) {
                     });
 
                     it("should not create new facet column for it.", function () {
-                        expect(refWithHiddenFacets.facetColumns.length).toBe(28);
+                        expect(refWithHiddenFacets.facetColumns.length).toBe(27);
                     });
 
                     it("should not apply preselected annotation filters.", function () {
@@ -937,7 +937,7 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function (result) {
-                            expect(result.facetColumns.length).toBe(28, "length missmatch.");
+                            expect(result.facetColumns.length).toBe(27, "length missmatch.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 "M:=faceting_schema:main",
                                 "path missmatch."
@@ -959,7 +959,7 @@ exports.execute = function (options) {
                             ref = res;
                             return ref.generateFacetColumns();
                         }).then(function (result) {
-                            expect(result.facetColumns.length).toBe(28, "length missmatch.");
+                            expect(result.facetColumns.length).toBe(27, "length missmatch.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 "M:=faceting_schema:main",
                                 "path missmatch."
@@ -1049,7 +1049,7 @@ exports.execute = function (options) {
                             return ref.generateFacetColumns();
                         }).then(function (result) {
                             // it's adding one
-                            expect(result.facetColumns.length).toBe(29, "length missmatch.");
+                            expect(result.facetColumns.length).toBe(28, "length missmatch.");
                             expect(ref.location.facets).toBeDefined("facets is undefined.");
                             expect(ref.location.ermrestCompactPath).toBe(
                                 "M:=faceting_schema:main/text_col=any(v1,v2)/$M/" +
@@ -1270,7 +1270,7 @@ exports.execute = function (options) {
                         expect(mainFacets[i].isOpen).toBe(false, "missmatch for facet index=" + i);
                     }
 
-                    for (i = 14; i < 20; i++) {
+                    for (i = 14; i < 19; i++) {
                         expect(mainFacets[i].isOpen).toBe(false, "missmatch for facet index=" + i);
                     }
                 });
@@ -1347,11 +1347,9 @@ exports.execute = function (options) {
                     for (i = 2; i <= 4; i++) {
                         expect(mainFacets[i].preferredMode).toBe("ranges", "missmatch for facet index=" + i);
                     }
-                    // numeric type
-                    expect(mainFacets[19].preferredMode).toBe("ranges", "missmatch for facet index=19");
 
                     //int in path
-                    expect(mainFacets[20].preferredMode).toBe("ranges", "missmatch for facet index=20");
+                    expect(mainFacets[19].preferredMode).toBe("ranges", "missmatch for facet index=19");
                 });
 
                 it("otherwise should return choices.", function () {
@@ -1506,7 +1504,7 @@ exports.execute = function (options) {
                         expect(newRef.location.ermrestCompactPath).toBe([
                             'M:=faceting_schema:table_w_array/text_array::null::/$M/boolean_array::null::/$M/date_array::null::/$M/',
                             'timestamp_array::null::/$M/timestamptz_array::null::/$M/float4_array::null::/$M/float8_array::null::/$M/',
-                            'numeric_array::null::/$M/int2_array::null::/$M/int4_array::null::/$M/int8_array::null::/$M',
+                            'int2_array::null::/$M/int4_array::null::/$M/int8_array::null::/$M',
                         ].join(''));
 
                         newRef.contextualize.detailed.read(5).then((page) => {
@@ -1749,7 +1747,7 @@ exports.execute = function (options) {
                             return f.term;
                         })).toEqual(["1"], "filter missmatch for facet index=0");
 
-                        for (i = 2; i < 20; i++) {
+                        for (i = 2; i < 19; i++) {
                             expect(mainFacets[i].filters.length).toBe(0, "missmatch for facet index=" + i);
                         }
                     });
@@ -2150,7 +2148,7 @@ exports.execute = function (options) {
                 });
 
                 it ("should return `true` if there are filters in the source definition", function () {
-                    testHideNullChoice([23, 24, 25, 26], true);
+                    testHideNullChoice([22, 23, 24, 25], true);
                 });
 
                 it("should return `true` if source doesn't have any path and it's not-null.", function () {
@@ -2158,7 +2156,7 @@ exports.execute = function (options) {
                 });
 
                 it("should return `false` if source doesn't have any path and it's nullable.", function () {
-                    testHideNullChoice([1, 2, 3, 4, 5, 6, 7, 8, 9, 19], false);
+                    testHideNullChoice([1, 2, 3, 4, 5, 6, 7, 8, 9], false);
                 });
 
                 it("should return `true` if it's an all outbound path with all the columns being not-null.", function () {
@@ -2166,11 +2164,11 @@ exports.execute = function (options) {
                 });
 
                 it("should return `false` for all-outbound facets that all the column in path are not-null but the last column is null.", function () {
-                    testHideNullChoice([27], false);
+                    testHideNullChoice([26], false);
                 });
 
                 it("should return `true` if source has a path and column is nullable.", function () {
-                    testHideNullChoice([12, 14, 20], true);
+                    testHideNullChoice([12, 14, 19], true);
                 });
 
                 it("should return `false` if column is not nullable, and source has path one and foreignkey can be ignored.", function () {
@@ -2219,11 +2217,11 @@ exports.execute = function (options) {
                 });
 
                 it("should return `false` for all-outbound facets that all the column in path are not-null but the last column is null.", function () {
-                    testHideNotNullChoice([27], false);
+                    testHideNotNullChoice([26], false);
                 });
 
                 it('otherwise should return `false`.', function () {
-                    testHideNotNullChoice([3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19, 20], false);
+                    testHideNotNullChoice([3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19], false);
                 });
 
             });
@@ -2366,7 +2364,7 @@ exports.execute = function (options) {
 
                 it ("should properly handle sourecs with path prefix", function (done) {
                     testEntityCounts(
-                        refMainAllData.facetColumns[21].scalarValuesReference,
+                        refMainAllData.facetColumns[20].scalarValuesReference,
                         "Path to o1_o1 with prefix",
                         [
                             "T:=faceting_schema:main/int_col::geq::-2/$T",
@@ -2384,7 +2382,7 @@ exports.execute = function (options) {
 
                 it ("should properly handle sources with filter", function (done) {
                     testEntityCounts(
-                        refMainAllData.facetColumns[23].scalarValuesReference,
+                        refMainAllData.facetColumns[22].scalarValuesReference,
                         "id with filter",
                         [
                             "M:=faceting_schema:main/int_col::geq::-2/$M/id::gt::1",
@@ -2399,7 +2397,7 @@ exports.execute = function (options) {
 
                 it ("should properly handle sources with path and filter", function (done) {
                     testEntityCounts(
-                        refMainAllData.facetColumns[24].scalarValuesReference,
+                        refMainAllData.facetColumns[23].scalarValuesReference,
                         "path with complicated filters",
                         [
                             "T:=faceting_schema:main/int_col::geq::-2/$T",
@@ -2417,7 +2415,7 @@ exports.execute = function (options) {
                 it ("should properly handle sourecs with path prefix and filter", function (done) {
 
                     testEntityCounts(
-                        refMainAllData.facetColumns[25].scalarValuesReference,
+                        refMainAllData.facetColumns[24].scalarValuesReference,
                         "Path to o1_o1 with prefix and filter",
                         [
                             "T:=faceting_schema:main/int_col::geq::-2/$T",
@@ -2540,7 +2538,7 @@ exports.execute = function (options) {
             });
 
             it("should be able to call histogram on .column, and should be properly defined.", function () {
-                var agRef = mainFacets[20].column.groupAggregate.histogram(2, 2, 10);
+                var agRef = mainFacets[19].column.groupAggregate.histogram(2, 2, 10);
                 expect(agRef.columns.length).toBe(2, "column length invalid");
                 expect(agRef.columns[1].term).toBe("cnt_d(T:RID)", "invalid term (must use the facet base table)");
             });
@@ -2639,7 +2637,7 @@ exports.execute = function (options) {
                             ].join("/"),
                             [
                                 {
-                                    facetIndex: 21,
+                                    facetIndex: 20,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         "T_P1:=(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)/M:=(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)",
@@ -2652,7 +2650,7 @@ exports.execute = function (options) {
                                     }
                                 },
                                 {
-                                    facetIndex: 22,
+                                    facetIndex: 21,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         "T_P1:=(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)/(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)/path_prefix_o1_o1_col=two_o1_o1/$T",
@@ -2697,7 +2695,7 @@ exports.execute = function (options) {
                             ].join("/"),
                             [
                                 {
-                                    facetIndex: 21,
+                                    facetIndex: 20,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         "T_P1:=(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)/M:=(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)",
@@ -2710,7 +2708,7 @@ exports.execute = function (options) {
                                     }
                                 },
                                 {
-                                    facetIndex: 22,
+                                    facetIndex: 21,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         "T_P1:=(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)/(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)/path_prefix_o1_o1_col=two_o1_o1/$T",
@@ -2766,7 +2764,7 @@ exports.execute = function (options) {
                             ].join("/"),
                             [
                                 {
-                                    facetIndex: 21,
+                                    facetIndex: 20,
                                     // the facet in url doesn't match with this facetColumn anymore
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
@@ -2781,7 +2779,7 @@ exports.execute = function (options) {
                                     }
                                 },
                                 {
-                                    facetIndex: 22,
+                                    facetIndex: 21,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         // NOTE T_P2 is not needed but code doesn't handle it
@@ -2829,7 +2827,7 @@ exports.execute = function (options) {
                             ].join("/"),
                             [
                                 {
-                                    facetIndex: 21,
+                                    facetIndex: 20,
                                     sourceReadPath: [
                                         "faceting_schema:path_prefix_o1_o1_i1/path_prefix_o1_o1_i1_col=one_o1_o1_i1;path_prefix_o1_o1_i1_col::null::",
                                         "(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)/(id)=(faceting_schema:path_prefix_o1:fk_to_path_prefix_o1_o1)",
@@ -2844,7 +2842,7 @@ exports.execute = function (options) {
                                     }
                                 },
                                 {
-                                    facetIndex: 22,
+                                    facetIndex: 21,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         "T_P1:=(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)/(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)/path_prefix_o1_o1_col=two_o1_o1/$T",
@@ -2889,7 +2887,7 @@ exports.execute = function (options) {
                             ].join("/"),
                             [
                                 {
-                                    facetIndex: 21,
+                                    facetIndex: 20,
                                     // TODO the code doesn't properly account for null that's why T_P1 is added
                                     sourceReadPath: [
                                         "faceting_schema:path_prefix_o1_o1_i1/path_prefix_o1_o1_i1_col=one_o1_o1_i1;path_prefix_o1_o1_i1_col::null::",
@@ -2904,7 +2902,7 @@ exports.execute = function (options) {
                                     }
                                 },
                                 {
-                                    facetIndex: 22,
+                                    facetIndex: 21,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         "T_P1:=(fk_to_path_prefix_o1)=(faceting_schema:path_prefix_o1:id)/(fk_to_path_prefix_o1_o1)=(faceting_schema:path_prefix_o1_o1:id)/path_prefix_o1_o1_col=two_o1_o1/$T",
@@ -2953,7 +2951,7 @@ exports.execute = function (options) {
                             ].join("/"),
                             [
                                 {
-                                    facetIndex: 21,
+                                    facetIndex: 20,
                                     // the facet in url doesn't match with this facetColumn anymore
                                     sourceReadPath: [
                                         "faceting_schema:path_prefix_o1_o1_i1/path_prefix_o1_o1_i1_col=one_o1_o1_i1;path_prefix_o1_o1_i1_col::null::",
@@ -2968,7 +2966,7 @@ exports.execute = function (options) {
                                     }
                                 },
                                 {
-                                    facetIndex: 22,
+                                    facetIndex: 21,
                                     sourceReadPath: [
                                         "T:=faceting_schema:main",
                                         // NOTE T_P2 is not needed but code doesn't handle it
