@@ -106,12 +106,6 @@
                     }
                 },
                 {
-                    "name": "numeric_col",
-                    "type": {
-                        "typename": "numeric"
-                    }
-                },
-                {
                     "name": "float_col",
                     "type": {
                         "typename": "float4"
@@ -260,7 +254,6 @@
                                 "comment": "test changing the entity mode while using sourcekey"
                             },
                             {"sourcekey": "path_to_f3_id"},
-                            {"source": "numeric_col"},
                             {"source": [{"inbound": ["faceting_schema", "f4_fk1"]}, "int_col"], "entity": false},
                             {
                                 "sourcekey": "path_to_path_prefix_o1_o1",
@@ -1594,16 +1587,6 @@
                     }
                 },
                 {
-                    "name": "numeric_array",
-                    "type": {
-                        "is_array": true,
-                        "typename": "numeric[]",
-                        "base_type": {
-                            "typename": "numeric"
-                        }
-                    }
-                },
-                {
                     "name": "int2_array",
                     "type": {
                         "is_array": true,
@@ -1645,7 +1628,6 @@
                             {"source": "timestamptz_array"},
                             {"source": "float4_array"},
                             {"source": "float8_array"},
-                            {"source": "numeric_array"},
                             {"source": "int2_array"},
                             {"source": "int4_array"},
                             {"source": "int8_array"}

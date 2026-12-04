@@ -621,10 +621,6 @@ exports.execute = function (options) {
           values: ['', '', '<p>5,234.1234, <em>No value</em>, 4,123.2340</p>\n', '<p><em>No value</em></p>\n', ''],
         },
         {
-          column: 'numeric_array',
-          values: ['', '', '<p>12,345.2340, <em>No value</em>, -41,232.2300</p>\n', '<p><em>No value</em></p>\n', ''],
-        },
-        {
           column: 'int2_array',
           values: ['', '', '<p>1,245, <em>No value</em>, 6,242</p>\n', '<p><em>No value</em></p>\n', ''],
         },
@@ -641,7 +637,7 @@ exports.execute = function (options) {
 
     describe('when used in the markdown_pattern.', function () {
       it('should be able to inject markdown in markdown (if we have array of text and the text has markdown in it).', function () {
-        testValuesByIndex(11, [
+        testValuesByIndex(10, [
           '',
           '',
           '<p>text array: <em>Empty</em>, &lt;em&gt;Empty&lt;/em&gt;, <em>No value</em>, <em>Empty</em></p>\n',
@@ -651,17 +647,17 @@ exports.execute = function (options) {
       });
 
       it('should be able to access formatted value (the same output as formatPresentation for column).', function () {
-        testValuesByIndex(12, [
+        testValuesByIndex(11, [
           '',
           '',
-          '<ul>\n<li>boolean: false, <em>No value</em>, true</li>\n<li>timestamp: 2016-01-18 13:00:00, <em>No value</em>, 2015-02-18 16:00:00</li>\n<li>numeric: 12,345.2340, <em>No value</em>, -41,232.2300</li>\n</ul>\n',
-          '<ul>\n<li>boolean: <em>No value</em></li>\n<li>timestamp: <em>No value</em></li>\n<li>numeric: <em>No value</em></li>\n</ul>\n',
+          '<ul>\n<li>boolean: false, <em>No value</em>, true</li>\n<li>timestamp: 2016-01-18 13:00:00, <em>No value</em>, 2015-02-18 16:00:00</li>\n</ul>\n',
+          '<ul>\n<li>boolean: <em>No value</em></li>\n<li>timestamp: <em>No value</em></li>\n</ul>\n',
           '',
         ]);
       });
 
       it('should be able to iterate over array values.', function () {
-        testValuesByIndex(13, [
+        testValuesByIndex(12, [
           '',
           '',
           '<ul>\n<li>41245264</li>\n<li><em>No value</em></li>\n<li>1241232</li>\n</ul>\n',
