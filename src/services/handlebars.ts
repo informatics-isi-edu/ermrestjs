@@ -28,6 +28,8 @@ export default class HandlebarsService {
   private static _handlebarsHelpersHash: Record<string, boolean> = {};
   // Cache to store all the handlebar templates to reduce compute time
   private static _handlebarsCompiledTemplates: Record<string, HandlebarsTemplateDelegate> = {};
+  // same as above for templates compiled with noEscape
+  private static _handlebarsCompiledNoEscapeTemplates: Record<string, HandlebarsTemplateDelegate> = {};
 
   static get handlebars() {
     if (!HandlebarsService._setupDone) {
@@ -69,17 +71,21 @@ export default class HandlebarsService {
     }
 
     try {
+      // the compiled output depends on noEscape, so each mode has its own cache
+      const cache = options.noEscape ? HandlebarsService._handlebarsCompiledNoEscapeTemplates : HandlebarsService._handlebarsCompiledTemplates;
+
       // Read template from cache
-      _compiledTemplate = HandlebarsService._handlebarsCompiledTemplates[template];
+      _compiledTemplate = cache[template];
 
       // If template not found then add it to cache
       if (!_compiledTemplate) {
         const compileOptions = {
           knownHelpersOnly: true,
           knownHelpers: HandlebarsService._handlebarsHelpersHash,
+          noEscape: !!options.noEscape,
         };
 
-        HandlebarsService._handlebarsCompiledTemplates[template] = _compiledTemplate = HandlebarsService.handlebars.compile(template, compileOptions);
+        cache[template] = _compiledTemplate = HandlebarsService.handlebars.compile(template, compileOptions);
       }
 
       // Generate content from the template

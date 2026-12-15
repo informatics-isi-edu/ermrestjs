@@ -89,7 +89,7 @@ exports.execute = function (options) {
         var citation = reference.citation.compute(tuple);
         expect(citation.journal).toBe('Journal of ISRD Test Data', 'Journal does not match for tuple[0]');
         expect(citation.author).toBe('John Doe', 'Author does not match for tuple[0]');
-        expect(citation.title).toBe('The First Data Row', 'Title does not match for tuple[0]');
+        expect(citation.title).toBe('The First & Only Data Row', 'Title does not match for tuple[0]');
         expect(citation.year).toBe('2018', 'Year does not match for tuple[0]');
         expect(citation.url).toBe(
           'https://example.org/chaise/record/citation_schema:citation_w_mustache/RID=' +
@@ -162,7 +162,7 @@ exports.execute = function (options) {
         var citation = reference.citation.compute(tuple);
         expect(citation.journal).toBe('Journal of ISRD Test Data', 'Journal does not match for tuple[0]');
         expect(citation.author).toBe('John Doe', 'Author does not match for tuple[0]');
-        expect(citation.title).toBe('The First Data Row', 'Title does not match for tuple[0]');
+        expect(citation.title).toBe('The First & Only Data Row', 'Title does not match for tuple[0]');
         expect(citation.year).toBe(year, 'Year does not match for tuple[0]');
         expect(citation.url).toBe(
           'https://example.org/chaise/record/citation_schema:citation_w_handlebars/RID=' +

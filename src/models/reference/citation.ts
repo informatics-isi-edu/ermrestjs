@@ -85,6 +85,8 @@ export class Citation {
     (['author', 'title', 'journal', 'year', 'url', 'id'] as const).forEach((key) => {
       citation[key] = _renderTemplate(citationAnno[`${key}_pattern`]!, keyValues, table.schema.catalog, {
         templateEngine: citationAnno.template_engine,
+        // citation values are plain text, so `{{x}}` shouldn't produce HTML entities
+        noEscape: true,
       });
     });
 
