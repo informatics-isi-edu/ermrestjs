@@ -60,7 +60,7 @@
                     "template_engine": "mustache",
                     "journal_pattern": "{{{journal}}}",
                     "author_pattern":  "{{#$fkeys.citation_schema.citation_w_mustache_author_fkey}}{{{values.first_name}}} {{{values.last_name}}}{{/$fkeys.citation_schema.citation_w_mustache_author_fkey}}",
-                    "title_pattern":   "{{#title}}{{{title}}}{{/title}}{{^title}}No title{{/title}}",
+                    "title_pattern":   "{{#title}}{{title}}{{/title}}{{^title}}No title{{/title}}",
                     "year_pattern":    "2018",
                     "url_pattern":     "{{{$self.uri.detailed}}}",
                     "id_pattern":      "{{{id}}}"
@@ -126,7 +126,7 @@
                     "template_engine": "handlebars",
                     "journal_pattern": "{{{journal}}}",
                     "author_pattern":  "{{#with $fkeys.citation_schema.citation_w_handlebars_author_fkey}}{{{values.first_name}}} {{values.last_name}}{{/with}}",
-                    "title_pattern":   "{{#if title}}{{{title}}}{{else}}No title{{/if}}",
+                    "title_pattern":   "{{#if title}}{{title}}{{else}}No title{{/if}}",
                     "year_pattern":    "{{formatDate RCT 'YYYY'}}",
                     "url_pattern":     "{{{$self.uri.detailed}}}",
                     "id_pattern":      "{{{$self.rowName}}}"

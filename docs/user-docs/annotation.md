@@ -901,11 +901,13 @@ Default heuristics:
 - `uri.detailed`: a uri to the row in `detailed` context.
 - `journal_pattern`, `year_pattern`, and `url_pattern` MUST be specified for citation. If any of the 3 are not specified or if one of them produces a null value, citation will be disabled.
 - If any of the other values are not present or produce a null value, it is up to the client to decide how to display the citation.
+- Citation values are plain text, so patterns are rendered without HTML escaping. `{{x}}` and `{{{x}}}` produce the same result.
 
 At present, the Chaise implementation of the citation annotation has the following limitations:
 
 1. If `journal_pattern`, `year_pattern`, or `url_pattern` is not available, Chaise will not show a Citation list option in the Share dialog.
 2. Chaise will try to show the 3 non-required fields if they are present and their templates don't produce a null value.
+3. Chaise uses the same computed values in the citation text shown in the Share dialog and in the downloadable BibTeX file. In the BibTeX file, LaTeX special characters and braces in the author, title, journal, and year are escaped, and braces and spaces in the URL are percent-encoded. For the BibTeX file to list authors correctly, separate them in `author_pattern` with ` and `. For example, with `"template_engine": "handlebars"`: `{{#each authors}}{{{this.rowName}}}{{#unless @last}} and {{/unless}}{{/each}}`. BibTeX reads a comma within an author entry as "Last, First", so a comma-separated list is treated as a single author.
 
 ### Tag: 2018 Required
 

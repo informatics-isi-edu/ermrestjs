@@ -1637,7 +1637,8 @@ import AuthnService from '@isrd-isi-edu/ermrestjs/src/services/authn';
         }
 
         try {
-            content = mustache.render(template, obj);
+            // with noEscape, values are inserted as-is instead of HTML-escaped
+            content = mustache.render(template, obj, undefined, options.noEscape ? { escape: String } : undefined);
         } catch(e) {
             $log.error(e);
             content = null;
@@ -1732,6 +1733,8 @@ import AuthnService from '@isrd-isi-edu/ermrestjs/src/services/authn';
      * - avoidValidation: to avoid validation of the template
      * - allowObject: if the returned string is a parsable object, return it as object
      *                instead of string.
+     * - noEscape: don't HTML-escape values in `{{x}}`. Only for output that is
+     *             treated as plain text, never for markdown or HTML.
      *
      * @param  {string} template - template to be rendered
      * @param  {object} keyValues - formatted key value pairs needed for the template
