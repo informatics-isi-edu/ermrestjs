@@ -37,8 +37,6 @@ export default defineConfig({
     globals: true,
     // a watch rerun would import the schemas again into the same catalog
     watch: false,
-    // `make test-single` runs test/support/single.spec.ts instead (see test/support/single.spec.ts.sample)
-    include: process.env.ERMRESTJS_TEST_SINGLE ? ['test/support/single.spec.ts'] : SPEC_ORDER.map((name) => `test/specs/${name}/spec.ts`),
     fileParallelism: false,
     // the default 'forks' pool crashed at random on Node 24.11 while loading the larger specs
     pool: 'threads',
@@ -46,8 +44,7 @@ export default defineConfig({
     hookTimeout: 180_000,
     teardownTimeout: 60_000,
     allowOnly: false,
-    setupFiles: ['test/setup/errors.ts', 'test/setup/matchers.ts', 'test/setup/jasmine-to-vitest.ts'],
-    globalSetup: ['test/setup/global-setup.ts'],
+    setupFiles: ['test/setup/errors.ts', 'test/setup/matchers.ts', 'test/setup/jasmine-to-vitest.ts', 'test/setup/parity.ts'],
     sequence: { sequencer: SpecOrderSequencer },
     // console output only for failing tests (and suites with a failure), so passing runs stay short
     silent: 'passed-only',
@@ -56,5 +53,19 @@ export default defineConfig({
      * printed once the spec is done). github-actions is only on by default when no reporter is configured.
      */
     reporters: process.env.GITHUB_ACTIONS ? ['tree', 'github-actions'] : ['verbose'],
+    projects: [
+      // tests of the test setup itself (e.g. matcher parity), no server needed: npx vitest run --project setup
+      ...(process.env.ERMRESTJS_TEST_SINGLE ? [] : [{ extends: true, test: { name: 'setup', include: ['test/setup/**/*.test.ts'] } }]),
+      {
+        extends: true,
+        test: {
+          name: 'specs',
+          // `make test-single` runs test/support/single.spec.ts instead (see test/support/single.spec.ts.sample)
+          include: process.env.ERMRESTJS_TEST_SINGLE ? ['test/support/single.spec.ts'] : SPEC_ORDER.map((name) => `test/specs/${name}/spec.ts`),
+          // creates the catalog that all specs import their schemas into
+          globalSetup: ['test/setup/global-setup.ts'],
+        },
+      },
+    ],
   },
 });

@@ -6,5 +6,5 @@
     "checkJs": false,
     "types": ["node", "vitest/globals"]
   },
-  "include": ["./**/*.ts", "../vitest.config.mts"]
+  "include": ["./**/*.ts", "./**/*.mts", "./**/*.cts", "../vitest.config.mts"]
 }

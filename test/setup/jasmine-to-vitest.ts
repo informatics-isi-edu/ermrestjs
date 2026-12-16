@@ -27,7 +27,10 @@ const hasDoneParam = (fn: AnyFn): boolean => {
   );
 };
 
-let inHook = false;
+type HookKind = 'all' | 'each';
+let inHook: HookKind | false = false;
+// which kind of hook is running, if any (parity.ts counts beforeEach/afterEach assertions toward the test, like jasmine)
+export const currentHook = (): HookKind | false => inHook;
 
 // jasmine failed a test when done.fail or a throw came after done(); here the test already passed, so it's reported as an unhandled error, which fails the run
 const reportAfterDone = (err: unknown) => {
@@ -38,7 +41,7 @@ const reportAfterDone = (err: unknown) => {
   });
 };
 
-const asPromise = (fn: AnyFn, hook: boolean) =>
+const asPromise = (fn: AnyFn, hook: HookKind | false) =>
   function (this: unknown) {
     return new Promise<void>((resolve, reject) => {
       let settled = false;
@@ -54,7 +57,7 @@ const asPromise = (fn: AnyFn, hook: boolean) =>
       };
       const done: any = (err?: unknown) => finish(err);
       done.fail = (err?: unknown) => finish(err instanceof Error ? err : new Error(err === undefined ? 'done.fail()' : formatForOutput(err)));
-      if (hook) inHook = true;
+      if (hook) inHook = hook;
       try {
         fn.call(this, done);
       } catch (e) {
@@ -64,11 +67,11 @@ const asPromise = (fn: AnyFn, hook: boolean) =>
   };
 
 // the wrappers declare no parameters, because Vitest parses them as fixtures
-const wrapHook = (fn: unknown) => {
+const wrapHook = (fn: unknown, kind: HookKind) => {
   if (typeof fn !== 'function') return fn;
-  if (USES_DONE.test(fn.toString())) return asPromise(fn as AnyFn, true);
+  if (USES_DONE.test(fn.toString())) return asPromise(fn as AnyFn, kind);
   return async function (this: unknown) {
-    inHook = true;
+    inHook = kind;
     try {
       return await (fn as AnyFn).call(this);
     } catch (err) {
@@ -115,7 +118,8 @@ rawBeforeEach(() => {
 });
 for (const hook of ['beforeAll', 'afterAll', 'beforeEach', 'afterEach']) {
   const orig = g[hook];
-  g[hook] = (fn: unknown, timeout?: number) => orig(wrapHook(fn), timeout);
+  const kind: HookKind = hook.endsWith('Each') ? 'each' : 'all';
+  g[hook] = (fn: unknown, timeout?: number) => orig(wrapHook(fn, kind), timeout);
 }
 
 g.expect = Object.assign(
