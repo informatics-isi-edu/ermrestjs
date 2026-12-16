@@ -1,3 +1,5 @@
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var refMainFilterOnFK, refWithMinMaxExc, refWithMinExcMaxExc, uri;
 exports.execute = function (options) {
     /*
      * The tables that are used in this test spec:
@@ -1135,7 +1137,7 @@ exports.execute = function (options) {
                 it("otherwise, if facet is based on an alternative table, we should discard it.", function (done) {
                     // facet path ends up in an alternative table, but for compact/select we should go to another table
                     // we're not handling this now.
-                    acetObj = { "and": [{ "source": [{ "inbound": ["faceting_schema", "f7_fk1"] }, { "outbound": ["faceting_schema", "f7_detailed_alt_fk1"] }, "id_f8_1"], "choices": ["1"] }] };
+                    facetObj = { "and": [{ "source": [{ "inbound": ["faceting_schema", "f7_fk1"] }, { "outbound": ["faceting_schema", "f7_detailed_alt_fk1"] }, "id_f8_1"], "choices": ["1"] }] };
                     options.ermRest.resolve(createURL(tableWFacetAlt, facetObj)).then(function (ref) {
                         ref = ref.contextualize.compact;
                         expect(ref.facetColumns.length).toBe(2);

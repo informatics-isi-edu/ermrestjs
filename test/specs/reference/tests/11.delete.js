@@ -1,5 +1,7 @@
 var utils = require("../../../utils/utilities.js");
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var newTuples, leafReference;
 exports.execute = function (options) {
 
     describe("deleting reference objects, ", function () {
@@ -80,7 +82,7 @@ exports.execute = function (options) {
                     // the context shouldn't matter
                     usedReference = response.contextualize.entryEdit;
                     done();
-                }).catch((err) => done.fail(error));
+                }).catch((err) => done.fail(err));
             })
 
             it ('should properly delete the tuple if there are no issues', (done) => {

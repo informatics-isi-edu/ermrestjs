@@ -1,3 +1,5 @@
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var decodedID;
 exports.execute = function (options) {
 
     describe("Regarding Attributegroup Reference APIs, ", function () {
@@ -461,7 +463,7 @@ exports.execute = function (options) {
                         expect(response[0]).toBe(14);
                         done();
                     }).catch(function (err) {
-                        consoel.log(err);
+                        console.log(err);
                         done.fail();
                     });
                 });
@@ -480,7 +482,7 @@ exports.execute = function (options) {
                         expect(pageColumnOrder).toBeDefined("page with order was not defined.");
                         done();
                     }).catch(function (err) {
-                        consoel.log(err);
+                        console.log(err);
                         done.fail();
                     });
                 });
@@ -578,7 +580,7 @@ exports.execute = function (options) {
                                     expect(page.tuples[6].uniqueId).toBe(null, "uniqueId missmatch.");
                                     done();
                                 }).catch(function (err) {
-                                    consoel.log(err);
+                                    console.log(err);
                                     done.fail();
                                 });
                             });
@@ -655,7 +657,7 @@ exports.execute = function (options) {
                         expect(page.tuples[0].values).toEqual(["4", "val test 4"], "value missmatch.");
                         done();
                     }).catch(function (err) {
-                        consoel.log(err);
+                        console.log(err);
                         done.fail();
                     });
                 });
@@ -667,7 +669,7 @@ exports.execute = function (options) {
                             expect(response[0]).toBe(2);
                             done();
                         }).catch(function (err) {
-                            consoel.log(err);
+                            console.log(err);
                             done.fail();
                         });
                     });

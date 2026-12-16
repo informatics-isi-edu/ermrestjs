@@ -1,5 +1,7 @@
 var nock = require('nock');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var catalogId;
 exports.execute = function (options) {
 
     describe('For determining http retry behaviour, ', function () {

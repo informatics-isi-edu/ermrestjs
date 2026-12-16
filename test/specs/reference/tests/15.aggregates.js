@@ -1,5 +1,7 @@
 const moment = require('moment-timezone');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var decodedID, facetColumns, submission, maxAfter;
 exports.execute = function (options) {
   // Test Cases:
   describe('for testing aggregate functions on tables and columns,', function () {

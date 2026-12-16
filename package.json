@@ -89,6 +89,7 @@
     "prettier": "^3.9.9",
     "require-reload": "^0.2.2",
     "rollup-plugin-visualizer": "^6.0.3",
-    "typescript-eslint": "^8.71.0"
+    "typescript-eslint": "^8.71.0",
+    "vitest": "^5.1.2"
   }
 }

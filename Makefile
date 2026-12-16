@@ -89,12 +89,12 @@ distclean: clean
 # Rule to run the unit tests
 .PHONY: test
 test:
-	node test/jasmine-runner.js
+	npx --no-install vitest run
 
-# Rule to run the unit tests
-.PHONY: testsingle
+# Rule to run the test cases listed in test/support/single.spec.ts
+.PHONY: test-single
 test-single:
-	node test/single-test-runner.js
+	ERMRESTJS_TEST_SINGLE=1 npx --no-install vitest run
 
 # Rule to lint the source (terminate build on errors)
 .PHONY: lint

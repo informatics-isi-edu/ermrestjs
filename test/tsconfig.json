@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    // JS test cases are imported as-is until each one is converted to TypeScript
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["./**/*.ts", "../vitest.config.mts"]
+}

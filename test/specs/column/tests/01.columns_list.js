@@ -3,6 +3,8 @@
  */
 var utils = require('./../../../utils/utilities.js');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var detailedRef, assetRefDetailed, assetRefDetailedCols;
 exports.execute = function (options) {
   describe('Regarding column list heuristics and logics, ', function () {
     var catalog_id = process.env.DEFAULT_CATALOG,

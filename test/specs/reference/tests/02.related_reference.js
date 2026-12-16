@@ -1,5 +1,7 @@
 var utils = require('./../../../utils/utilities.js');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var content;
 exports.execute = function(options) {
     describe('.related, ', function() {
         var catalog_id = process.env.DEFAULT_CATALOG,

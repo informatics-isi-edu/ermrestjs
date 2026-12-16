@@ -1,3 +1,5 @@
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var tuples;
 exports.execute = function (options) {
 
     describe("For determining sort,", function () {

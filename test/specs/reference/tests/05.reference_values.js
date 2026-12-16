@@ -1,5 +1,7 @@
 var moment = require('moment-timezone');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var url;
 exports.execute = function (options) {
   describe("For determining 'tag:isrd.isi.edu,2016:column-display' presentation,", function () {
     var catalog_id = process.env.DEFAULT_CATALOG,
@@ -393,14 +395,13 @@ exports.execute = function (options) {
         }
       };
 
-      var i = 0;
-      for (var key in testObjects) {
+      // forEach gives each describe its own key and i: vitest runs describe bodies after this loop has finished
+      Object.keys(testObjects).forEach(function (key, i) {
         var rowValue = testObjects[key].rowValue;
         describe('Testing for tuple ' + i + ' with row values {' + rowValue + '}', function () {
           testTupleValidity(i, key);
         });
-        i++;
-      }
+      });
     });
   });
 

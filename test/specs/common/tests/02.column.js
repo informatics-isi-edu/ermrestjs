@@ -1,5 +1,7 @@
 const moment = require('moment-timezone');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var formattedValue;
 exports.execute = function (options) {
   describe('About the Column class, ', function () {
     var schemaName2 = 'common_schema_2',
@@ -130,7 +132,7 @@ exports.execute = function (options) {
           });
 
           function runShowNullTestCases(column, testCases) {
-            for (key in testCases) {
+            for (var key in testCases) {
               expect(column.formatvalue(null, key)).toBe(testCases[key], 'missmatch for context=' + key);
             }
           }

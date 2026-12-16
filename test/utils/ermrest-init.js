@@ -9,12 +9,13 @@ exports.init = function (options) {
 
 	var ermRest = requireReload(process.env.PWD + "/dist/ermrest.js");
 
-	ermRest.setUserCookie(authCookie);
-
 	/**
 	 * we have to configure http otherwise nock won't work.
 	 */
 	ermRest.configure(require('axios'), require('q'));
+
+	// after configure: setUserCookie sets the cookie on the http client that configure installs
+	ermRest.setUserCookie(authCookie);
 
 	return {
 		ermrestUtils: require('@isrd-isi-edu/ermrest-data-utils'),

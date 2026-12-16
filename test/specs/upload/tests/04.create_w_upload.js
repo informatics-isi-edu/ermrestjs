@@ -9,7 +9,7 @@ exports.execute = function (options) {
             schemaName = "upload";
 
         describe("for creating asset columns, ", function() {
-            var reference, file1_column, file2_column,
+            var reference, file1_column, file2_column, file3_column,
                 file1_columnName = "file1_uri",
                 file2_columnName = "file2_uri",
                 file3_columnName = "file3_uri",
@@ -50,7 +50,7 @@ exports.execute = function (options) {
                     var file = files[i];
                     var filePath = "test/specs/upload/files/" + file.name;
 
-                    exec("perl -e 'print \"\1\" x " + file.size + "' > " + filePath);
+                    exec("perl -e 'print \"\\x01\" x " + file.size + "' > " + filePath);
 
                     file.file = uploadUtils.createMockFile(filePath);
                 }
