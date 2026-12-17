@@ -70,7 +70,7 @@ exports.execute = function (options) {
           ind_key1: 777,
         };
 
-        return reference
+        reference
           .read(1)
           .then(function (response) {
             var data = response.tuples[0].data;

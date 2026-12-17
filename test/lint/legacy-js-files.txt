@@ -1,5 +1,5 @@
 # JavaScript files under test/ that predate the TypeScript tests. This list only shrinks: new test code is TypeScript.
-# Remove a file from here when you convert it (checked by test/lint/check-legacy-js.mts in make lint).
+# Remove a file from here when you convert it (checked by test/lint/check-test-files.mts in make lint).
 test/specs/ag_reference/tests/01.ag_reference.js
 test/specs/annotation/tests/01.displayname.js
 test/specs/annotation/tests/03.table_display.js
@@ -71,7 +71,6 @@ test/specs/upload/tests/04.create_w_upload.js
 test/specs/upload/tests/05.pause_cancel.js
 test/specs/upload/tests/06.existing_file.js
 test/specs/upload/utils.js
-test/support/single.spec.js
 test/utils/ermrest-import.js
 test/utils/ermrest-init.js
 test/utils/require-reload.js

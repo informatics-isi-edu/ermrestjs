@@ -6,6 +6,12 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 
 // test cases (and their helpers) that are still JavaScript: only checked for what would break them under vitest, not for style
 const LEGACY_TEST_JS = ['test/**/*.js'];
+// `expect(x)` without a matcher checks nothing, but still counts as an assertion
+const NO_BARE_EXPECT = [
+  'error',
+  { selector: "ExpressionStatement > CallExpression[callee.name='expect']", message: 'expect() needs a matcher, e.g. expect(x).toBe(y).' },
+  { selector: "ExpressionStatement > MemberExpression[object.callee.name='expect']", message: 'Call the matcher, e.g. expect(x).toBeDefined().' },
+];
 
 export default defineConfig([
   { ignores: ['dist', 'docs', 'examples', 'scripts', 'vendor'] },
@@ -40,6 +46,7 @@ export default defineConfig([
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/await-thenable': 'error',
       '@typescript-eslint/no-misused-promises': 'error',
+      'no-restricted-syntax': NO_BARE_EXPECT,
       'no-restricted-imports': [
         'error',
         {
@@ -68,6 +75,7 @@ export default defineConfig([
       'no-undef': 'error',
       // a describe inside a loop runs after the loop has finished, so it would read the loop's last values
       'no-loop-func': 'error',
+      'no-restricted-syntax': NO_BARE_EXPECT,
     },
   },
 ]);

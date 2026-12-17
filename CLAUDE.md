@@ -20,7 +20,7 @@ Avoid `npm install` directly unless directed to run it. Use `make deps` or `make
 
 ## Running Tests
 
-Tests use Vitest (Node-based, no browser required). They load the built `dist/ermrest.js` (`make dist`) and need a running ERMrest backend.
+Tests use Vitest (Node-based, no browser required). They load the built `dist/ermrest.js` (`make deps-test`, then `make dist-wo-deps`) and need a running ERMrest backend.
 
 ```bash
 make test                                    # Run all specs

@@ -3,7 +3,8 @@
  * Remove when the last JS case is converted to TypeScript.
  *
  * - `done` / `done.fail` callbacks on plain `it()` and hooks become a Promise.
- *   Any other test API given a `done` callback throws at load instead of silently passing.
+ *   Any other test API given a `done` callback throws at load instead of silently passing. Calling done twice, or taking
+ *   done and also returning a promise, fails the run.
  * - Inside tests, `expect` records a failure and continues (like jasmine), so a failing check
  *   inside `.then(success, fail)` fails the test right away instead of hanging until the timeout.
  *   Hooks use the throwing `expect`, since `expect.soft` only works inside a test.
@@ -47,7 +48,7 @@ const asPromise = (fn: AnyFn, hook: HookKind | false) =>
       let settled = false;
       const finish = (err?: unknown) => {
         if (settled) {
-          if (err !== undefined) reportAfterDone(err);
+          reportAfterDone(err === undefined ? new Error('done() was called more than once') : err);
           return;
         }
         settled = true;
@@ -59,7 +60,11 @@ const asPromise = (fn: AnyFn, hook: HookKind | false) =>
       done.fail = (err?: unknown) => finish(err instanceof Error ? err : new Error(err === undefined ? 'done.fail()' : formatForOutput(err)));
       if (hook) inHook = hook;
       try {
-        fn.call(this, done);
+        const result = fn.call(this, done);
+        // the returned promise could fail after done() already passed the test
+        if (result && typeof result.then === 'function') {
+          finish(new Error('a test or hook that takes done must not also return a promise: use one or the other'));
+        }
       } catch (e) {
         finish(e);
       }

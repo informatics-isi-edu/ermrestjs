@@ -114,16 +114,27 @@ jobs:
           cd ermrestjs-base
           make dist
           make deps-test
-          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-base make test || echo "::warning::the base suite had failures"
+          status=0
+          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-base make test || status=$?
+          echo "base_status=$status" >> "$GITHUB_ENV"
       - name: Run the branch suite
         run: |
           cd ermrestjs
           make deps-test
-          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-branch make test || echo "::warning::the branch suite had failures"
+          status=0
+          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-branch make test || status=$?
+          echo "branch_status=$status" >> "$GITHUB_ENV"
       - name: Compare
         run: |
           set -o pipefail
-          node ermrestjs/test/parity/compare.mts "$RUNNER_TEMP/parity-base" "$RUNNER_TEMP/parity-branch" | tee comparison.txt
-          status=$?
-          { echo '### Test parity with the merge base'; echo '```'; cat comparison.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          node ermrestjs/test/parity/compare.mts "$RUNNER_TEMP/parity-base" "$RUNNER_TEMP/parity-branch" | tee comparison.txt || status=$?
+          {
+            echo '### Test parity with the merge base'
+            echo "base suite exit code: $base_status, branch suite exit code: $branch_status"
+            echo '```'; cat comparison.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # the comparison is published either way; any failed run fails the job
+          if [ "$base_status" != 0 ]; then echo "::error::the base suite failed (exit code $base_status)"; status=1; fi
+          if [ "$branch_status" != 0 ]; then echo "::error::the branch suite failed (exit code $branch_status)"; status=1; fi
           exit $status

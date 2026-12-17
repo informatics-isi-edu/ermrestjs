@@ -102,7 +102,7 @@ lint:
 	$(info - running linter)
 	@npm run lint
 	@npx --no-install tsc -p test/tsconfig.json --noEmit
-	@node --experimental-strip-types --no-warnings=ExperimentalWarning test/lint/check-legacy-js.mts
+	@node --experimental-strip-types --no-warnings=ExperimentalWarning test/lint/check-test-files.mts
 
 .PHONY: lint-w-warn
 lint-w-warn:

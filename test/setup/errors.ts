@@ -2,6 +2,7 @@
  * Keeps axios errors readable in the test output, and keeps cookies out of it:
  * - console.log/dir/info/warn/error print an axios error as one line: method, URL, status and the start of the response body.
  * - Every webauthn cookie value in console output is replaced with <hidden> (ermrest-data-utils logs the cookie it's given).
+ *   The main process also redacts everything written to stdout and stderr, which covers the reporters' failure messages and diffs.
  * - A test that fails with an axios error reports the method, URL and status in its message.
  *   Hooks and done.fail don't go through onTestFailed, so run-spec.ts and jasmine-to-vitest.ts call readableError themselves.
  */
@@ -108,6 +109,24 @@ export const installConsoleFilter = (): void => {
   }
   const log = console.log.bind(console);
   console.dir = (value: unknown, options?: object) => log(inspect(describeForConsole(value), options));
+};
+
+let outputFilterInstalled = false;
+/**
+ * Redacts cookies in everything written to stdout and stderr. Installed by the global setup in vitest's main process,
+ * where the reporters print failure messages, diffs and stacks, and the workers' console output.
+ */
+export const installOutputFilter = (): void => {
+  if (outputFilterInstalled) return;
+  outputFilterInstalled = true;
+  for (const stream of [process.stdout, process.stderr]) {
+    const write = stream.write.bind(stream) as (chunk: unknown, ...rest: unknown[]) => boolean;
+    stream.write = ((chunk: unknown, ...rest: unknown[]) => {
+      if (typeof chunk === 'string') return write(redactCookies(chunk), ...rest);
+      if (Buffer.isBuffer(chunk)) return write(redactCookies(chunk.toString('utf8')), ...rest);
+      return write(chunk, ...rest);
+    }) as typeof stream.write;
+  }
 };
 
 /**

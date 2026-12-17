@@ -115,6 +115,24 @@ const CASES: Case[] = [
     jasmine: 'pass',
   },
   { id: 'toThrow err msg', matcher: 'toThrow', actual: () => err('m'), args: () => [new Error('m')], jasmine: 'pass' },
+  {
+    id: 'toThrow object code extra undefined',
+    matcher: 'toThrow',
+    actual: () => () => {
+      throw Object.assign(new Error('m'), { code: { name: 'code' } });
+    },
+    args: () => [{ code: { name: 'code', required: undefined } }],
+    jasmine: 'fail',
+  },
+  {
+    id: 'toThrow object code equal',
+    matcher: 'toThrow',
+    actual: () => () => {
+      throw Object.assign(new Error('m'), { code: { name: 'code' } });
+    },
+    args: () => [{ code: { name: 'code' } }],
+    jasmine: 'pass',
+  },
   { id: 'toThrow no throw', matcher: 'toThrow', actual: () => () => 1, args: () => [], jasmine: 'fail' },
   { id: 'not toThrow', matcher: 'toThrow', actual: () => () => 1, args: () => [], not: true, jasmine: 'pass' },
   { id: 'toThrow two args', matcher: 'toThrow', actual: () => err('a'), args: () => ['a', 'msg'], jasmine: 'pass' },

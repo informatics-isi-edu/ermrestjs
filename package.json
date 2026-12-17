@@ -19,7 +19,7 @@
   "scripts": {
     "build": "tsc && vite build",
     "watch": "tsc --watch && vite build --watch",
-    "pretest": "make deps-test && make dist-w-deps",
+    "pretest": "make deps-test && make dist-wo-deps",
     "deploy": "make deploy",
     "test": "make test",
     "lint": "eslint src js test --quiet",

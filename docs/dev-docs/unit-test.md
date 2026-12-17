@@ -16,11 +16,11 @@ This page covers running the tests. To write them, see [Writing unit tests](unit
 
 ## Setup
 
-1. Install the test dependencies and build the library. The tests load `dist/ermrest.js`, so rebuild after changing `src`.
+1. Install the test dependencies and build the library. The tests load `dist/ermrest.js`, so rebuild after changing `src`. Use `make dist-wo-deps` here, since `make dist` reinstalls the dependencies first.
 
    ```sh
    make deps-test
-   make dist
+   make dist-wo-deps
    ```
 
 2. Set the environment variables:
@@ -59,13 +59,13 @@ npx vitest run --project setup                  # tests of the test setup, no se
 3. Each `spec.ts` calls `runSpec` (`test/utils/run-spec.ts`). Its `beforeAll` imports the spec's schemas, reads the catalog and the session, and then the test cases run in order.
 4. The teardown deletes the catalog. Ctrl+C deletes it too, even when pressed twice.
 
-The `setup` project (`test/setup/**/*.test.ts`) has no global setup and doesn't need a server. It holds the matcher parity spec, which checks that our matchers behave like jasmine's did.
+The `setup` project (`test/setup/**/*.test.ts`) has no global setup and doesn't need a server. It holds the matcher parity spec, which checks our matchers against the results jasmine gave before the migration.
 
 ## Output
 
-- Locally, the `verbose` reporter prints each test as soon as it finishes. CI uses `tree`, which prints each spec's tests nested once the spec is done, plus `github-actions` for annotations. Use `--reporter=tree` or `--reporter=default` to pick another one locally.
+- The `tree` reporter prints each spec's tests nested, once the spec is done. CI adds `github-actions` for annotations. Use `--reporter=verbose` to see each test as soon as it finishes, or `--reporter=default` for one line per spec.
 - Console output is shown only for failing tests (`silent: 'passed-only'`). The progress of each spec's schema import is always shown.
-- Cookies are replaced with `<hidden>` in all output, and axios errors are printed as one line (method, URL, status and the start of the response body) instead of the whole error object.
+- Cookies are replaced with `<hidden>` in all output, including failure messages and diffs, and axios errors are printed as one line (method, URL, status and the start of the response body) instead of the whole error object.
 
 ## File structure
 
@@ -98,13 +98,13 @@ test/
 |-- support
 |   `-- single.spec.ts.sample
 |-- parity                              # the parity check scripts
-`-- lint                                # the check that blocks new JS test files
+`-- lint                                # checks that every test file runs and new ones are TypeScript
 ```
 
 ## CI
 
 - `unit-test.yml` runs on every push: a lint job (`make lint`, which includes the type check of `test/`) and the tests on Node 22.12.0, 24.x and 26.x against a fresh ERMrest server.
-- `unit-test-parity.yml` runs when the commit message contains `[parity]`, or manually. It runs the suite at the branch's merge base and at the branch on the same server, then compares every test's result and assertion count. Use it for changes that shouldn't change what the tests do, like converting a test file to TypeScript. Locally, setting `ERMRESTJS_PARITY_OUT=<dir>` writes the same per-spec results.
+- `unit-test-parity.yml` runs when the commit message contains `[parity]`, or manually. It runs the suite at the branch's merge base and at the branch on the same server, then compares every test's result and assertion count. It fails if either run fails or any test differs. Use it for changes that shouldn't change what the tests do, like converting a test file to TypeScript. Locally, setting `ERMRESTJS_PARITY_OUT=<dir>` writes the same per-spec results.
 
 ## Debugging
 

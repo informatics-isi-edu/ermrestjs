@@ -61,10 +61,11 @@ Even though this command will not deploy the package, during build we will injec
 
 ## Unit Testing
 
-Install the test dependencies (`make dist` only installs the ones needed for the build), set `ERMREST_URL`, `AUTH_COOKIE` and `RESTRICTED_AUTH_COOKIE`, and run the tests:
+Install the test dependencies and build without reinstalling them, set `ERMREST_URL`, `AUTH_COOKIE` and `RESTRICTED_AUTH_COOKIE`, and run the tests:
 
 ```sh
 make deps-test
+make dist-wo-deps
 make test
 ```
 

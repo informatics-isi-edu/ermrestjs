@@ -1,6 +1,6 @@
 # Writing Unit Tests
 
-New test cases are TypeScript and use `async`/`await`. Each spec imports its own schemas into the shared test catalog, and its test cases get everything they need (the ERMrestJS instance, the server, the catalog) through the `options` passed to `execute`. Our matchers keep a few jasmine behaviors where they differ from Vitest's defaults, listed under [Assertions](#assertions).
+New test cases are TypeScript and use `async`/`await`. Each spec imports its own schemas into the shared test catalog, and its test cases get everything they need (the ERMrestJS instance, the server, the catalog) through the `options` passed to `execute`. A few of our matchers are stricter than Vitest's defaults, listed under [Assertions](#assertions).
 
 To run the tests, see [Unit testing](unit-test.md).
 
@@ -14,8 +14,8 @@ To run the tests, see [Unit testing](unit-test.md).
   - [Assertions](#assertions)
   - [Private members](#private-members)
   - [Mocking requests](#mocking-requests)
-- [JavaScript test cases](#javascript-test-cases)
 - [Common issues/errors](#common-issueserrors)
+- [Legacy JavaScript test cases (temporary)](#legacy-javascript-test-cases-temporary)
 
 ## Test idioms
 
@@ -25,19 +25,19 @@ To run the tests, see [Unit testing](unit-test.md).
 - Use names that describe the situation you are recreating. If you are testing annotation `x`, name the table `table_w_x`, so it's easy to see which cases a schema covers.
 - Don't rely on heuristics for the parts of the code you are not testing; define the annotations. Heuristics change more often than annotations do.
 - If your test fits an existing spec and can share its schema, extend that schema and add your test case to that spec. Otherwise prefer your own schema over changing one that other tests depend on.
-- A schema configuration (`conf/SCHEMA_NAME.conf.json`) looks like this. See `test/specs/comment/conf` for a complete example.
+- A schema configuration (`conf/SCHEMA_NAME.conf.json`) looks like this. Leave out `entities` if the tables need no rows. See `test/specs/ag_reference/conf` for a complete example.
 
   ```jsonc
   {
     "schema": {
       "name": "product",
       "createNew": true,
-      "path": "schema/product.json" // relative to the conf folder
+      "path": "test/specs/SPEC_NAME/conf/product/schema.json" // relative to the repository root
     },
     "tables": { "createNew": true },
     "entities": {
       "createNew": true,
-      "path": "data/product" // folder with one TABLE_NAME.json per table
+      "path": "test/specs/SPEC_NAME/conf/product/data" // folder with one TABLE_NAME.json per table
     }
   }
   ```
@@ -58,7 +58,7 @@ To run the tests, see [Unit testing](unit-test.md).
    });
    ```
 
-3. Add `SPEC_NAME` to `SPEC_ORDER` in `vitest.config.mts`. Specs not listed there don't run.
+3. Add `SPEC_NAME` to `SPEC_ORDER` in `vitest.config.mts`. `make lint` fails if a spec folder is missing from `SPEC_ORDER`, or a file in `tests/` isn't imported by its `spec.ts`, since neither would ever run.
 
 ### Test cases
 
@@ -78,13 +78,13 @@ export const execute = (options: TestOptions) => {
       reference = await options.ermRest.resolve(uri, { cid: 'test' });
     });
 
-    it('has the table name', () => {
-      expect(reference.table.name, 'table name mismatch').toBe('table_with_comment');
+    it('has the table comment', () => {
+      expect(reference.table.comment, 'comment mismatch').toMatchObject({ unformatted: 'table with a comment' });
     });
 
-    it('reads the rows', async () => {
+    it('reads an empty table', async () => {
       const page = await reference.read(5);
-      expect(page.tuples.length, 'row count mismatch').toBe(2);
+      expect(page.tuples, 'the comment schema has no rows').toHaveLength(0);
     });
   });
 };
@@ -92,7 +92,7 @@ export const execute = (options: TestOptions) => {
 
 - `options` (`TestOptions` in `test/utils/run-spec.ts`) has `ermRest`, `url`, `authCookie` and `importUtils` right away, and `server`, `catalogId`, `catalog`, `entities` and `session` once the spec's `beforeAll` has run. Read the latter inside hooks and tests, not in the `describe` body.
 - `options.ermRest` is the built `dist/ermrest.js`, typed with the `src` types.
-- The shared helpers in `test/utils` are still JavaScript. Load them with `require`, like the JS test cases do, so every file shares one instance:
+- The shared helpers in `test/utils` are still JavaScript. Load them with `require`, so every test file shares one instance:
 
   ```ts
   import { createRequire } from 'node:module';
@@ -113,7 +113,7 @@ export const execute = (options: TestOptions) => {
 
 ### Async code
 
-- Use `async`/`await`. `done` callbacks are only supported in the old JS test cases.
+- Use `async`/`await`.
 - Await or return every promise. A test that doesn't wait passes before its assertions run. The `no-floating-promises` lint rule catches most of these.
 - Vitest collects a nested `describe` after the surrounding code has finished. In a loop, use `forEach` or `for...of` with `const`, never a `var` loop, or every iteration sees the last value. The `no-loop-func` lint rule catches this.
 
@@ -127,7 +127,7 @@ export const execute = (options: TestOptions) => {
 
 - Use the global `expect`, not `import { expect } from 'vitest'`. The parity check counts assertions through the global one, and lint blocks the import.
 - Give the message as the second argument: `expect(value, 'row count mismatch').toBe(3)`.
-- While JS test cases remain, `expect` inside a test records a failure and keeps going, like jasmine did, and in hooks it throws.
+- Every test must make at least one assertion (`requireAssertions`). Assertions in `beforeEach` and in helpers count, but not ones in `afterEach` or `beforeAll`. Always call a matcher: lint rejects a bare `expect(x)`, which checks nothing.
 - Where our matchers differ from Vitest's defaults (`test/setup/matchers.ts`):
   - `toEqual` is strict: an extra `undefined` property or a class instance compared to a plain object fails.
   - `toBeLessThan`, `toBeGreaterThan` and their `OrEqual` versions also compare strings.
@@ -174,22 +174,15 @@ it('returns a 409 as a conflict error', async () => {
 });
 ```
 
-## JavaScript test cases
-
-Most test cases are still JavaScript written for jasmine. `test/setup/jasmine-to-vitest.ts` runs them unchanged: `done` and `done.fail`, `xit`, and `jasmine.any`, `jasmine.objectContaining` and `jasmine.arrayContaining`. It's removed once the last one is converted.
-
-- New test files must be TypeScript. `make lint` fails on a JS file under `test/` that isn't in `test/lint/legacy-js-files.txt`.
-- When you change a JS test case, convert it in the same PR:
-  1. Rename it to `.ts`, turn `exports.execute = function (options)` into `export const execute = (options: TestOptions) =>`, and load helpers with `require` as shown in [Test cases](#test-cases).
-  2. Replace every `done` callback with `async`/`await`.
-  3. Update the import in `spec.ts` and remove the file from `test/lint/legacy-js-files.txt`.
-  4. Push with `[parity]` in the commit message. The [parity check](unit-test.md#ci) must show the same results and assertion counts as before.
-
 ## Common issues/errors
 
 ### `Test timed out in 180000ms`
 
-A promise never settles, or in a JS test case, `done` is never called (for example when the error path throws before reaching `done.fail`).
+A promise never settles.
+
+### `expected any number of assertion, but got none`
+
+The test made no assertion: a loop that never ran, a check inside a promise that wasn't awaited, or checks that only happen in `afterEach`. Fix the test rather than adding a placeholder assertion.
 
 ### `importing the schemas failed: ...`
 
@@ -199,14 +192,55 @@ The spec's `beforeAll` failed while importing its schemas. The message includes 
 
 See [Setup](unit-test.md#setup).
 
-### `...(): done callbacks are only supported on plain it()`
-
-A `done` callback was given to `it.each`, `describe` or another API the compatibility layer doesn't wrap. Use `async`/`await`.
-
-### `after done() was called: ...`
-
-An assertion failed or an error was thrown after the test had called `done()`, so the test had already passed. Move `done()` to the end of the chain, or switch to `async`/`await`.
-
 ### Errors after a spec's last test are lost
 
 Each spec runs in its own worker, which ends with its last test. Anything still running then, like an unawaited promise, can't fail the run. Await everything.
+
+## Legacy JavaScript test cases (temporary)
+
+This section describes the compatibility layer for the test cases that were written for jasmine. It goes away with `test/setup/jasmine-to-vitest.ts`, once the last JavaScript test case is converted.
+
+### What the compatibility layer supports
+
+- `done` and `done.fail` callbacks on `it` and the hooks. Calling `done` twice, or taking `done` and also returning a promise, fails the run.
+- `xit`, which maps to `it.skip`.
+- `jasmine.any`, `jasmine.objectContaining` and `jasmine.arrayContaining`, which map to the strict helpers under [Assertions](#assertions).
+- Inside these tests a failed `expect` records the failure and the test keeps going, and in hooks it throws. This applies to the TypeScript tests too while the layer exists.
+
+### Converting a file
+
+New test files must be TypeScript: `make lint` fails on a JavaScript file under `test/` that isn't in `test/lint/legacy-js-files.txt`. When you change a JavaScript test case, convert it in the same PR:
+
+1. Rename it to `.ts`, turn `exports.execute = function (options)` into `export const execute = (options: TestOptions) =>`, and load helpers with `require` as shown in [Test cases](#test-cases).
+2. Replace every `done` callback with `async`/`await`:
+
+   ```js
+   // before
+   it('reads the rows', function (done) {
+     reference.read(5).then(function (page) {
+       expect(page.tuples.length).toBe(2);
+       done();
+     }).catch(function (err) {
+       done.fail(err);
+     });
+   });
+   ```
+
+   ```ts
+   // after
+   it('reads the rows', async () => {
+     const page = await reference.read(5);
+     expect(page.tuples.length).toBe(2);
+   });
+   ```
+
+3. Replace `jasmine.any(Object)` with `expect.anyNonNullObject()`, and `jasmine.objectContaining`/`jasmine.arrayContaining` with `expect.strictObjectContaining`/`expect.strictArrayContaining`. Move a matcher message argument to `expect`: `toBe(x, 'msg')` becomes `expect(value, 'msg').toBe(x)`.
+4. Update the import in `spec.ts` and remove the file from `test/lint/legacy-js-files.txt`.
+5. Push with `[parity]` in the commit message. The [parity check](unit-test.md#ci) must show the same results and assertion counts as before.
+
+### Common issues/errors
+
+- `Test timed out in 180000ms`: `done` was never called, for example because the error path threw before reaching `done.fail`.
+- `...(): done callbacks are only supported on plain it()`: a `done` callback was given to `it.each`, `describe` or another API the layer doesn't wrap. Use `async`/`await`.
+- `after done() was called: ...`: an assertion failed or an error was thrown after the test called `done()`, so the test had already passed. Move `done()` to the end of the chain, or switch to `async`/`await`.
+- `done() was called more than once` or `a test or hook that takes done must not also return a promise`: use either `done` or a returned promise, once.

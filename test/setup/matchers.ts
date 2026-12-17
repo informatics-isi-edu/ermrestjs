@@ -106,7 +106,8 @@ expect.extend({
     }
     // like the jasmine custom matcher: throwing undefined, null, '' or 0 doesn't count
     const threw = !!exception;
-    const pass = threw && (expected === undefined || this.equals(errorKey(exception), errorKey(expected)));
+    // strict, like jasmine's equality: an object-valued code with an extra undefined property doesn't match
+    const pass = threw && (expected === undefined || this.equals(errorKey(exception), errorKey(expected), [], true));
     return {
       pass,
       message: () => {
