@@ -33,16 +33,12 @@ exports.execute = (options) =>{
         expect(reference.columns.length).toBe(5);
       });
 
-      it("should throw an error trying to access bulkCreateForeignKeyObject before computing it'", () => {
-        try {
-          // try to access bulk create object
-          var prefillAPIs = reference.bulkCreateForeignKeyObject;
-        } catch (e) {
-          expect(e.message).toBe("Call \"computeBulkCreateForeignKeyObject\" with the prefill object first");
-        }
+      it("should return null for bulkCreateForeignKeyObject before computing it", () => {
+        expect(reference.bulkCreateForeignKeyObject).toBeNull();
       });
 
       it("should return null when there is no prefill object when calling 'computeBulkCreateForeignKeyObject'", () => {
+        reference._bulkCreateForeignKeyObject = undefined;
         reference.computeBulkCreateForeignKeyObject(null);
         expect(reference.bulkCreateForeignKeyObject).toBeNull();
       });

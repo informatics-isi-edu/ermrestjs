@@ -588,7 +588,7 @@ exports.execute = function (options) {
 
       describe('when visible-columns annotation is not present for the context, ', function () {
         describe('PseudoColumn for key, ', function () {
-          // TODO: Update this testcase because of changes related to system columns
+          // skipped: fails since system columns were added, and running it needs a change in ermrest-data-utils
           xit('if key is simple and its constituent columns are part of simple foreign key, should not be added (instead it should apply the PseudoColumn for foreignkey logic.)', function (done) {
             options.ermRest.resolve(singleEnitityUriSimpleKeyFK, { cid: 'test' }).then(
               function (ref) {
@@ -629,7 +629,7 @@ exports.execute = function (options) {
               expect(compactColumns[0]._constraintName).toEqual(['columns_schema', 'ref_table_outbound_fks_key'].join('_'));
             });
 
-            // TODO: Update this testcase because of changes related to system columns
+            // skipped: fails since system columns were added, and running it needs a change in ermrest-data-utils
             xit('if table has several keys with same size, should pick the one with most text columns.', function (done) {
               options.ermRest.resolve(singleEnitityUriCompositeKey3, { cid: 'test' }).then(
                 function (ref) {
@@ -828,13 +828,9 @@ exports.execute = function (options) {
           });
 
           describe('if column has asset annotation, but `no url_pattern`', function () {
-            it('in edit context it should be removed from the visible-columns.', function () {
-              //TODO
-            });
+            it.todo('in edit context it should be removed from the visible-columns.');
 
-            it('in other contexts it should be treated as a normal column.', function () {
-              //TODO
-            });
+            it.todo('in other contexts it should be treated as a normal column.');
           });
 
           it('if column type is not `text`, should ignore the asset annotation.', function () {

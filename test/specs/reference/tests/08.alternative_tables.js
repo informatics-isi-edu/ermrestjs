@@ -1579,7 +1579,7 @@ exports.execute = function (options) {
         expect(tuple._data.value).toBe(12);
       });
 
-      // TODO update with changes related to system columns
+      // skipped: fails since system columns were added, and running it needs a change in ermrest-data-utils
       xit('7.A.3 tuple reference should be on the base table with correct filter', function () {
         expect(tuple.reference).toBeDefined();
         expect(tuple.reference._table.name).toBe(baseTable2);
@@ -2420,7 +2420,7 @@ exports.execute = function (options) {
         expect(tuple._data.value).toBe(12);
       });
 
-      // TODO update with changes related to system columns
+      // skipped: fails since system columns were added, and running it needs a change in ermrest-data-utils
       xit('11.A.3 tuple reference should be on the base table with correct filter', function () {
         expect(tuple.reference).toBeDefined();
         expect(tuple.reference._table.name).toBe(baseTable2);

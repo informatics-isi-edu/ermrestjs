@@ -93,7 +93,7 @@ exports.execute = function (options) {
         });
 
 
-        //TODO Update this testcase for changes in system columns
+        // skipped: fails since system columns were added, and running it needs a change in ermrest-data-utils
         xit('this key with a comment should have a non-null .comment property.', function () {
             var key = schema.tables.get('table_with_comment').keys.all()[0];
             expect(key.hasOwnProperty('comment')).toBe(true);

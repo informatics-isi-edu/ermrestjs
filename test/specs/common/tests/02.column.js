@@ -77,21 +77,18 @@ exports.execute = function (options) {
         });
 
         describe('in a create context, ', function () {
-          var result = null;
-
-          afterEach(function () {
+          var expectDisabledMessage = function (result) {
             expect(typeof result).toEqual('object');
             expect(result.hasOwnProperty('message')).toBe(true);
             expect(result.message).toBe('Automatically generated');
-            result = null;
-          });
+          };
 
           it('should return an object with a message if the column is generated', function () {
-            result = generatedCol.getInputDisabled('entry/create');
+            expectDisabledMessage(generatedCol.getInputDisabled('entry/create'));
           });
 
           it("should return an object with a message if the column's type is serial", function () {
-            result = serialCol.getInputDisabled('entry/create');
+            expectDisabledMessage(serialCol.getInputDisabled('entry/create'));
           });
         });
 

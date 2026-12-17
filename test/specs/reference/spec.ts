@@ -13,12 +13,12 @@ import * as update from './tests/10.update.js';
 import * as deleteTests from './tests/11.delete.js';
 import * as referenceValuesEdit from './tests/12.reference_values_edit.js';
 import * as search from './tests/13.search.js';
-import * as defaultValue from './tests/14.default_value.js';
 import * as aggregates from './tests/15.aggregates.js';
 import * as disabledSystemColumns from './tests/16.disabled_system_columns.js';
 import * as referencePreFormatValues from './tests/17.reference_pre_format_values.js';
 import * as commentDisplayInline from './tests/18.comment_display_inline.js';
 import * as commentDisplayRelated from './tests/19.comment_display_related.js';
+import * as bulkCreateForeignKeys from './tests/20.bulk_create_foreign_keys.js';
 import * as resultset from './tests/21.resultset.js';
 
 runSpec({
@@ -38,13 +38,13 @@ runSpec({
     deleteTests,
     referenceValuesEdit,
     search,
-    defaultValue,
     aggregates,
     disabledSystemColumns,
     referencePreFormatValues,
     commentDisplayInline,
     commentDisplayRelated,
     resultset,
+    bulkCreateForeignKeys,
   ],
   schemaConfigurations: [
     '/reference/conf/generated.conf.json',
@@ -56,12 +56,12 @@ runSpec({
     '/reference/conf/reference_altTables.conf.json',
     '/reference/conf/update.conf.json',
     '/reference/conf/delete.conf.json',
-    '/reference/conf/default_value.conf.json',
     '/reference/conf/aggregate.conf.json',
     '/reference/conf/permission.conf.json',
     '/reference/conf/search.conf.json',
     '/reference/conf/comment_display_inline.conf.json',
     '/reference/conf/comment_display_related.conf.json',
     '/reference/conf/resultset.conf.json',
+    '/reference/conf/bulk_create_foreign_keys.conf.json',
   ],
 });

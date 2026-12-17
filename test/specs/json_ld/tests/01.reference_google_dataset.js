@@ -62,12 +62,12 @@ exports.execute = function (options) {
                 expect(ref.contextualize.detailed.googleDatasetMetadata).toBeNull();
             };
 
-            expectNull('missing_google_metadata');
-            expectNull('invalid_google_metadata_1');
-            expectNull('invalid_google_metadata_2');
-            expectNull('invalid_google_metadata_3');
-            expectNull('invalid_google_metadata_4');
-            expectNull('invalid_google_metadata_5');
+            await expectNull('missing_google_metadata');
+            await expectNull('invalid_google_metadata_1');
+            await expectNull('invalid_google_metadata_2');
+            await expectNull('invalid_google_metadata_3');
+            await expectNull('invalid_google_metadata_4');
+            await expectNull('invalid_google_metadata_5');
         });
 
         describe("with handlebar templating", function () {

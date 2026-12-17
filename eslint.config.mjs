@@ -8,8 +8,7 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 const LEGACY_TEST_JS = ['test/**/*.js'];
 
 export default defineConfig([
-  // the sample spec is evaluated in the last task of the vitest migration's step 1
-  { ignores: ['dist', 'docs', 'examples', 'scripts', 'vendor', 'test/specs/sample'] },
+  { ignores: ['dist', 'docs', 'examples', 'scripts', 'vendor'] },
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
     ignores: LEGACY_TEST_JS,

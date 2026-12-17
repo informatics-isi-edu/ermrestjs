@@ -107,11 +107,7 @@ const g = globalThis as any;
 const origIt = g.it;
 g.it = guard(origIt, 'it');
 g.test = g.it;
-// `.pend()` is a jasmine spec method that a few skipped tests chain on
-g.xit = (name: string, fn?: AnyFn) => {
-  origIt.skip(name, fn);
-  return { pend() {} };
-};
+g.xit = (name: string, fn?: AnyFn) => origIt.skip(name, fn);
 // a hook that timed out could leave inHook set, and then the next tests would get the throwing expect
 rawBeforeEach(() => {
   inHook = false;

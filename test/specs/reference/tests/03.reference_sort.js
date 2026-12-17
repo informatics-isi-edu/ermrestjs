@@ -177,8 +177,9 @@ exports.execute = function (options) {
 
             it('tuples should be sorted by order specified in the schema. ', function() {
                 tuples = page.tuples;
-                for(var i = 0; i > tuples.length-1; i++) {
-                    expect(tuples[i]._data.name).toBeLessThan(tuples[i+1]._data.name);
+                // the table's row_order sorts by row_order_col (ascending), whose values are unique
+                for(var i = 0; i < tuples.length-1; i++) {
+                    expect(tuples[i]._data.row_order_col).toBeLessThan(tuples[i+1]._data.row_order_col);
                 }
             });
 

@@ -1,5 +1,4 @@
 import moment from 'moment-timezone';
-import { run } from 'node:test';
 
 const ISRD_TESTERS_GROUP_ID = 'https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d';
 
@@ -1824,11 +1823,7 @@ export function execute (options) {
       });
 
       it('suppressed default helper log', function () {
-        try {
-          module.renderHandlebarsTemplate("{{log 'Hello World'}}", {});
-        } catch (err) {
-          expect(err.message).toBe('You specified knownHelpersOnly, but used the unknown helper log - 1:0');
-        }
+        expect(module.renderHandlebarsTemplate("{{log 'Hello World'}}", {})).toBeNull();
       });
 
       it('injecting $moment obj', function () {
