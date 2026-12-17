@@ -17,7 +17,6 @@ updates:
     open-pull-requests-limit: 10
     ignore:
       - dependency-name: "moment*"
-      - dependency-name: "jasmine*"
     groups:
       eslint:
         patterns:

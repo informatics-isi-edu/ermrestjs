@@ -20,16 +20,16 @@ Avoid `npm install` directly unless directed to run it. Use `make deps` or `make
 
 ## Running Tests
 
-Tests use Jasmine (unit tests, Node-based, no browser required). They require a built dist (`make dist-w-deps`) and a running ERMrest backend.
+Tests use Vitest (Node-based, no browser required). They load the built `dist/ermrest.js` (`make dist`) and need a running ERMrest backend.
 
 ```bash
-make test               # Run all unit tests via jasmine-runner.js
-make test-single        # Run a single test via single-test-runner.js
+make test                                    # Run all specs
+make test-single                             # Run test/support/single.spec.ts (copy single.spec.ts.sample, gitignored)
+npx vitest run test/specs/reference/spec.ts  # Run one spec
+npx vitest run --project setup               # Tests of the test setup, no server needed
 ```
 
-To run a single spec, copy `test/support/single.spec.js.sample` to `test/support/single.spec.js` and edit it to point at the desired test cases and schema configs. `single.spec.js` is gitignored.
-
-Test specs live in `test/specs/` organized by domain (e.g., `reference/`, `faceting/`, `column/`, `annotation/`).
+Test specs live in `test/specs/` organized by domain (e.g., `reference/`, `faceting/`, `column/`, `annotation/`). See `docs/dev-docs/unit-test.md` and `docs/dev-docs/unit-test-writing.md`.
 
 ## Architecture
 

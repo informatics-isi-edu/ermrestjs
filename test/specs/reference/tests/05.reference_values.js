@@ -387,6 +387,7 @@ exports.execute = function (options) {
           (function (columnIndex) {
             // NOTE: There was no index 10 in checkValueAndIsHTML functions defined before
             if (columnIndex !== 10) {
+              // eslint-disable-next-line no-loop-func -- the test reads tuples when it runs, after it was set
               it("should check value and isHTML for '" + columnNames[columnIndex] + "' column", function () {
                 checkValueAndIsHTML(tuples[tupleIndex], columnIndex, key);
               });

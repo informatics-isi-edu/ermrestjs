@@ -39,7 +39,7 @@ const step = async <T>(name: string, run: () => Promise<T>): Promise<T> => {
       throw error;
     }
     // ermrest-data-utils rejects with plain objects
-    throw new Error(`${name} failed: ${formatForOutput(error)}`);
+    throw new Error(`${name} failed: ${formatForOutput(error)}`, { cause: err });
   }
 };
 
@@ -103,10 +103,8 @@ export const runSpec = ({ description, testCases, schemaConfigurations }: SpecOp
       testOptions.ermRest.AuthnService.setClientSession(response.data);
     });
 
-    afterAll(() => {
-      // remove the client-config that may have been set by any of the test cases
-      testOptions.ermRest.setClientConfig({});
-    });
+    // remove the client-config that may have been set by any of the test cases
+    afterAll(() => testOptions.ermRest.setClientConfig({}));
 
     testCases.forEach((testCase) => testCase.execute(testOptions));
   });

@@ -438,6 +438,7 @@ exports.execute = function (options) {
 
         for (var i = 0; i < nullColumns.length; i++) {
           (function (columnName) {
+            // eslint-disable-next-line no-loop-func -- the test reads table when it runs, after beforeAll set it
             it('for column `' + columnName + '`, default should be null', function (done) {
               var column = table.columns.get(columnName);
               expect(column.default).toBeNull('default is not set properly');
@@ -448,6 +449,7 @@ exports.execute = function (options) {
 
         for (var i = 0; i < notNullColumns.length; i++) {
           (function (columnName) {
+            // eslint-disable-next-line no-loop-func -- the test reads table when it runs, after beforeAll set it
             it('for column `' + columnName + '`, default should not be null', function (done) {
               var column = table.columns.get(columnName);
               expect(column.default).not.toBeNull('default is not set properly');

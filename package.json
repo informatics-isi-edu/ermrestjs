@@ -22,8 +22,8 @@
     "pretest": "make deps-test && make dist-w-deps",
     "deploy": "make deploy",
     "test": "make test",
-    "lint": "eslint src js --quiet",
-    "lint-w-warn": "eslint src js",
+    "lint": "eslint src js test --quiet",
+    "lint-w-warn": "eslint src js test",
     "format": "prettier --write src",
     "prepare": "node .husky/install.mjs"
   },
@@ -82,12 +82,8 @@
     "eslint-plugin-prettier": "^5.5.4",
     "globals": "^17.12.0",
     "husky": "^9.1.7",
-    "jasmine": "3.99.0",
-    "jasmine-expect": "3.7.1",
-    "jasmine-spec-reporter": "2.5.0",
     "nock": "13.5.4",
     "prettier": "^3.9.9",
-    "require-reload": "^0.2.2",
     "rollup-plugin-visualizer": "^6.0.3",
     "typescript-eslint": "^8.71.0",
     "vitest": "^5.1.2"

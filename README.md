@@ -32,7 +32,7 @@ When developing new code for ERMrestJS, please make sure you're following these 
 1. create a new branch and make your updates to the code in the branch (follow DO NOT change `master` branch directly and ensure your commit messages follow [the convetions described here](docs/dev-docs/dev-guide.md#commit-message-conventions));
 2. do your own quality assurance;
 3. update all relevant documentation (Please refer to [this page](docs/dev-docs/update-docs.md) for more information);
-4. update the unit tests (if applicable);
+4. update the unit tests (if applicable, see [Writing unit tests](docs/dev-docs/unit-test-writing.md));
 5. make sure there are no warnings or errors from static analysis programs (`make all` should be free of warnings and errors);
 6. make sure you can deploy your code without any issues (`make dist && make deploy` should not fail);
 7. make sure that all tests are passing before submitting the request (`make test` should be free of errors);

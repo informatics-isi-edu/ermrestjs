@@ -59,7 +59,7 @@ exports.importSchemas = function (configFilePaths, catalogId) {
   //     if we want to add a default acl, it should be added here.
   // honoring the catalog object now, anything defined in it will be passed to ErmrestDataUtils
   // NOTE: the catalog is not created here, so we will continue to ignore the catalog object.
-  //     Default ACLs are being set in jasmine-runner-utils.js
+  //     Default ACLs are being set in test/setup/global-setup.ts
   settings.setup = { catalog: catalog, schemas: schemas };
   if (catalogId) {
     settings.setup.catalog.id = catalogId;

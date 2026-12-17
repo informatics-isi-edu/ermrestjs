@@ -485,6 +485,7 @@ exports.execute = function (options) {
             var expectedS = expectedSources[key];
             expect(s.column.name).toBe(expectedS.columnName, 'key `' + key + '`: columnName missmatch.');
             // expect(s.column.table.name).toBe(expectedS.tableName, "key `" + key + "`: tableName missmatch.")
+            // eslint-disable-next-line no-loop-func -- the callback runs right away, inside this iteration
             ['name', 'isHash', 'hasPath', 'hasInbound', 'isEntityMode', 'foreignKeyPathLength', 'isFiltered'].forEach(function (attr) {
               if (!(attr in expectedS)) return;
               expect(s[attr]).toBe(expectedS[attr], 'key `' + key + '`: ' + attr + ' missmatch.');
@@ -532,6 +533,7 @@ exports.execute = function (options) {
             expect(key in tableMainMapping).toBe(true, 'key `' + key + '`: missing from source mapping.');
             expect(tableMainMapping[key].length).toBe(expectedSourceMapping[key].length, 'key `' + key + '`: length missmatch.');
 
+            // eslint-disable-next-line no-loop-func -- the callback runs right away, inside this iteration
             expectedSourceMapping[key].forEach(function (val, index) {
               expect(tableMainMapping[key].indexOf(val)).not.toBe(-1, 'key `' + key + '`: name `' + val + "` doesn't exist.");
             });

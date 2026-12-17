@@ -91,7 +91,6 @@ expect.extend({
 
   toThrow(received: unknown, expected?: unknown): MatcherResult {
     let exception: unknown;
-    let threw: boolean;
     if (this.promise === 'rejects') {
       // expect(promise).rejects.toThrow(...): received is already the rejection value
       exception = received;
@@ -106,7 +105,7 @@ expect.extend({
       }
     }
     // like the jasmine custom matcher: throwing undefined, null, '' or 0 doesn't count
-    threw = !!exception;
+    const threw = !!exception;
     const pass = threw && (expected === undefined || this.equals(errorKey(exception), errorKey(expected)));
     return {
       pass,
