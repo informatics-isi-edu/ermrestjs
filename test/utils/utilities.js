@@ -21,9 +21,8 @@ exports.checkPageValues = function (pageData, tuples, sortBy) {
     var responseData = pageData[i];
     for (var j = 0; j < columns.length; j++) {
       var columnName = columns[j];
-      expect(responseData[columnName]).toBe(
-        tupleData[columnName],
-        'Value ' + responseData[columnName] + ' for column ' + columnName + ' does not match tuple data value',
+      expect(responseData[columnName], 'Value ' + responseData[columnName] + ' for column ' + columnName + ' does not match tuple data value').toBe(
+        tupleData[columnName]
       );
     }
   }
@@ -40,8 +39,8 @@ exports.checkColumnList = function (columns, expectedColNames, message) {
         return col._constraintName;
       }
       return col.name;
-    }),
-  ).toEqual(expectedColNames, message);
+    }), message,
+  ).toEqual(expectedColNames);
 };
 
 exports.setCatalogAcls = function (ERMrest, done, uri, catalogId, acls, cb, userCookie) {

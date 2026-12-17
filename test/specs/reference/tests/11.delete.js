@@ -314,11 +314,11 @@ exports.execute = function (options) {
             });
 
             it("should get back defined references and expected set of rows", function (done) {
-                expect(mainTuple).toBeDefined("the tuple for main_table is not defined");
-                expect(relatedLeafTuples.length).toBe(7, "the tuples related to main for leaf_table are not what is expected");
-                expect(filteredLeafReference).toBeDefined("leaf reference from a leaf tuple is not defined");
-                expect(leafTuples.length).toBe(8, "the tuples for leaf_table are not what is expected");
-                expect(assocTuples.length).toBe(10, "the tuples for association_table are not what is expected");
+                expect(mainTuple, "the tuple for main_table is not defined").toBeDefined();
+                expect(relatedLeafTuples.length, "the tuples related to main for leaf_table are not what is expected").toBe(7);
+                expect(filteredLeafReference, "leaf reference from a leaf tuple is not defined").toBeDefined();
+                expect(leafTuples.length, "the tuples for leaf_table are not what is expected").toBe(8);
+                expect(assocTuples.length, "the tuples for association_table are not what is expected").toBe(10);
                 done();
             });
 
@@ -332,16 +332,16 @@ exports.execute = function (options) {
                 //   - a filtered reference representing a single row from the leaf table
                 filteredLeafReference.deleteBatchAssociationTuples(mainTuple, relatedLeafTuples).then(function (res) {
                     expect(res.message).toBe("All of the 3 chosen records successfully unlinked.")
-                    expect(res.successTupleData.length).toBe(3, "success count for batch delete is incorrect");
+                    expect(res.successTupleData.length, "success count for batch delete is incorrect").toBe(3);
 
                     return relatedLeafReference.read(7);
                 }).then(function (page) {
-                    expect(page.tuples.length).toBe(4, "# of tuples after batch delete is incorrect");
+                    expect(page.tuples.length, "# of tuples after batch delete is incorrect").toBe(4);
 
                     expect(page.tuples.map(function (t) {
                         // data should be (4, 44), (5, 55), (6, 66), (7, 77)
                         return t.data.int_col;
-                    })).toEqual([44, 55, 66, 77], "int_col values mismatch");
+                    }), "int_col values mismatch").toEqual([44, 55, 66, 77]);
 
                     done();
                 }).catch(function (error) {
@@ -352,7 +352,7 @@ exports.execute = function (options) {
 
             it("should verify association table rows were removed during deletion", function (done) {
                 assocReference.read(10).then(function (page) {
-                    expect(page.tuples.length).toBe(7, "leaf table rows length mismatch");
+                    expect(page.tuples.length, "leaf table rows length mismatch").toBe(7);
 
                     done();
                 }).catch(function (error) {
@@ -363,7 +363,7 @@ exports.execute = function (options) {
 
             it("should verify leaf table rows were not removed during deletion", function (done) {
                 leafReference.read(8).then(function (page) {
-                    expect(page.tuples.length).toBe(8, "leaf table rows length mismatch");
+                    expect(page.tuples.length, "leaf table rows length mismatch").toBe(8);
 
                     done();
                 }).catch(function (error) {
@@ -463,18 +463,18 @@ exports.execute = function (options) {
 
             it("should return tuples with proper canUnlink values", function (done) {
                 mainReference.read(1).then(function (page) {
-                    expect(page.tuples.length).toBe(1, "main page tuples length mismatch");
+                    expect(page.tuples.length, "main page tuples length mismatch").toBe(1);
                     mainTuple = page.tuples[0];
 
                     // will generate the related reference
                     var relatedList = mainReference.generateRelatedList(page.tuples[0]);
 
-                    expect(mainReference.related.length).toBe(1, "related length mismatch");
+                    expect(mainReference.related.length, "related length mismatch").toBe(1);
                     relatedLeafReference = mainReference.related[0];
 
                     return relatedLeafReference.read(5, null, false, false, true, false, true);
                 }).then(function (page) {
-                    expect(page.tuples.length).toBe(4, "related page tuples length mismatch");
+                    expect(page.tuples.length, "related page tuples length mismatch").toBe(4);
                     relatedLeafTuples = page.tuples;
                     filteredLeafReferenceWAcls = relatedLeafTuples[0].reference;
 
@@ -482,7 +482,7 @@ exports.execute = function (options) {
                         // data should be (4, 44), (5, 55), (6, 66), (7, 77)
                         // user can unlink (4, 44) and (6, 66)
                         return t.canUnlink;
-                    })).toEqual([true, false, true, false], "canUnlink mismatch");
+                    }), "canUnlink mismatch").toEqual([true, false, true, false]);
 
                     done();
                 }).catch(function (err) {
@@ -498,20 +498,20 @@ exports.execute = function (options) {
                 // trying to delete rows (5, 55), (6, 66), (7, 77)
                 // user can only unlink (6, 66)
                 filteredLeafReferenceWAcls.deleteBatchAssociationTuples(mainTuple, relatedLeafTuples).then(function (res) {
-                    expect(res.status).toBe("Batch Unlink Summary", "error status for batch delete is incorrect");
-                    expect(res.message).toBe(`None of the 3 chosen records could be unlinked. ${checkDetailsMessage}`, "error message for batch delete is incorrect");
-                    expect(res.subMessage).toContain('delete access on one or more matching rows in table :delete_schema:association_table', "error sub message for batch delete is incorrect");
-                    expect(res.successTupleData.length).toBe(0, "success count for batch delete is incorrect");
-                    expect(res.failedTupleData.length).toBe(3, "failed count for batch delete is incorrect");
+                    expect(res.status, "error status for batch delete is incorrect").toBe("Batch Unlink Summary");
+                    expect(res.message, "error message for batch delete is incorrect").toBe(`None of the 3 chosen records could be unlinked. ${checkDetailsMessage}`);
+                    expect(res.subMessage, "error sub message for batch delete is incorrect").toContain('delete access on one or more matching rows in table :delete_schema:association_table');
+                    expect(res.successTupleData.length, "success count for batch delete is incorrect").toBe(0);
+                    expect(res.failedTupleData.length, "failed count for batch delete is incorrect").toBe(3);
 
                     return relatedLeafReference.read(5);
                 }).then(function (page) {
-                    expect(page.tuples.length).toBe(4, "# of tuples after batch delete is incorrect");
+                    expect(page.tuples.length, "# of tuples after batch delete is incorrect").toBe(4);
 
                     expect(page.tuples.map(function (t) {
                         // data should be (4, 44), (5, 55), (6, 66), and (7, 77)
                         return t.data.int_col;
-                    })).toEqual([44, 55, 66, 77], "int_col values mismatch");
+                    }), "int_col values mismatch").toEqual([44, 55, 66, 77]);
 
                     done();
                 }).catch(function (err) {
@@ -528,7 +528,7 @@ exports.execute = function (options) {
 
                     return response.read(8);
                 }).then(function (page) {
-                    expect(page.tuples.length).toBe(8, "leaf table rows length mismatch");
+                    expect(page.tuples.length, "leaf table rows length mismatch").toBe(8);
 
                     done();
                 }).catch(function (error) {
@@ -628,21 +628,21 @@ exports.execute = function (options) {
 
             it("should get back defined references and expected set of rows", function (done) {
                 // NOTE: should only be the reference that was based off projections
-                expect(mainReference.related.length).toBe(1, "number of related references is incorrect")
+                expect(mainReference.related.length, "number of related references is incorrect").toBe(1)
                 relatedLeafReference = mainReference.related[0];
 
                 mainReference.read(1).then(function (page) {
                     mainTuple = page.tuples[0];
 
-                    expect(mainTuple).toBeDefined("the tuple for main_table is not defined");
+                    expect(mainTuple, "the tuple for main_table is not defined").toBeDefined();
 
                     return relatedLeafReference.read(100);
                 }).then(function (page) {
                     relatedLeafTuples = page.tuples;
-                    expect(relatedLeafTuples.length).toBe(85, "the tuples related to main for leaf_table_long_ids are not what is expected");
+                    expect(relatedLeafTuples.length, "the tuples related to main for leaf_table_long_ids are not what is expected").toBe(85);
 
                     filteredLeafReference = relatedLeafTuples[0].reference;
-                    expect(filteredLeafReference).toBeDefined("leaf reference from a leaf tuple is not defined");
+                    expect(filteredLeafReference, "leaf reference from a leaf tuple is not defined").toBeDefined();
 
                     return options.ermRest.resolve(assocUri, {cid: "test"});
                 }).then(function (response) {
@@ -651,7 +651,7 @@ exports.execute = function (options) {
                     return assocReference.read(100);
                 }).then(function (page) {
                     assocTuples = page.tuples;
-                    expect(assocTuples.length).toBe(91, "the tuples for association_table_long_ids are not what is expected");
+                    expect(assocTuples.length, "the tuples for association_table_long_ids are not what is expected").toBe(91);
 
                     return options.ermRest.resolve(leafUri, {cid: "test"});
                 }).then(function (response) {
@@ -660,7 +660,7 @@ exports.execute = function (options) {
                     return leafReference.read(100);
                 }).then(function (page) {
                     leafTuples = page.tuples;
-                    expect(leafTuples.length).toBe(88, "the tuples for leaf_table_long_ids are not what is expected");
+                    expect(leafTuples.length, "the tuples for leaf_table_long_ids are not what is expected").toBe(88);
 
                     done();
                 }).catch(function (error) {
@@ -677,7 +677,7 @@ exports.execute = function (options) {
                 //   - a filtered reference representing a single row from the leaf table
                 filteredLeafReference.deleteBatchAssociationTuples(mainTuple, relatedLeafTuples).then(function (res) {
                     expect(res.message).toBe(`None of the 81 chosen records could be unlinked. ${checkDetailsMessage}`);
-                    expect(res.successTupleData.length).toBe(0, "success count for batch delete is incorrect");
+                    expect(res.successTupleData.length, "success count for batch delete is incorrect").toBe(0);
 
                     done();
                 }).catch(function (error) {
@@ -694,11 +694,11 @@ exports.execute = function (options) {
                 //   - a filtered reference representing a single row from the leaf table
                 filteredLeafReference.deleteBatchAssociationTuples(mainTuple, relatedLeafTuples).then(function (res) {
                     expect(res.message).toBe(`1 record successfully unlinked. 79 records could not be unlinked. ${checkDetailsMessage}`)
-                    expect(res.successTupleData.length).toBe(1, "success count for batch delete is incorrect");
+                    expect(res.successTupleData.length, "success count for batch delete is incorrect").toBe(1);
 
                     return relatedLeafReference.read(100);
                 }).then(function (page) {
-                    expect(page.tuples.length).toBe(84, "# of tuples after batch delete is incorrect");
+                    expect(page.tuples.length, "# of tuples after batch delete is incorrect").toBe(84);
 
                     done();
                 }).catch(function (error) {
@@ -709,7 +709,7 @@ exports.execute = function (options) {
 
             it("should verify association table rows were removed during deletion", function (done) {
                 assocReference.read(100).then(function (page) {
-                    expect(page.tuples.length).toBe(90, "leaf table rows length mismatch");
+                    expect(page.tuples.length, "leaf table rows length mismatch").toBe(90);
 
                     done();
                 }).catch(function (error) {
@@ -720,7 +720,7 @@ exports.execute = function (options) {
 
             it("should verify leaf table rows were not removed during deletion", function (done) {
                 leafReference.read(100).then(function (page) {
-                    expect(page.tuples.length).toBe(88, "leaf table rows length mismatch");
+                    expect(page.tuples.length, "leaf table rows length mismatch").toBe(88);
 
                     done();
                 }).catch(function (error) {
@@ -814,11 +814,11 @@ exports.execute = function (options) {
             });
 
             it("should get back defined references and expected set of rows", function (done) {
-                expect(mainTuple).toBeDefined("the tuple for main_table is not defined");
-                expect(relatedLeafTuples.length).toBe(84, "the tuples related to main for leaf_table_long_ids are not what is expected");
-                expect(filteredLeafReference).toBeDefined("leaf reference from a leaf tuple is not defined");
-                expect(leafTuples.length).toBe(88, "the tuples for leaf_table_long_ids are not what is expected");
-                expect(assocTuples.length).toBe(90, "the tuples for association_table_long_ids are not what is expected");
+                expect(mainTuple, "the tuple for main_table is not defined").toBeDefined();
+                expect(relatedLeafTuples.length, "the tuples related to main for leaf_table_long_ids are not what is expected").toBe(84);
+                expect(filteredLeafReference, "leaf reference from a leaf tuple is not defined").toBeDefined();
+                expect(leafTuples.length, "the tuples for leaf_table_long_ids are not what is expected").toBe(88);
+                expect(assocTuples.length, "the tuples for association_table_long_ids are not what is expected").toBe(90);
                 done();
             });
 
@@ -830,11 +830,11 @@ exports.execute = function (options) {
                 //   - a filtered reference representing a single row from the leaf table
                 filteredLeafReference.deleteBatchAssociationTuples(mainTuple, relatedLeafTuples).then(function (res) {
                     expect(res.message).toBe("All of the 82 chosen records successfully unlinked.")
-                    expect(res.successTupleData.length).toBe(82, "success count for batch delete is incorrect");
+                    expect(res.successTupleData.length, "success count for batch delete is incorrect").toBe(82);
 
                     return relatedLeafReference.read(100);
                 }).then(function (page) {
-                    expect(page.tuples.length).toBe(2, "# of tuples after batch delete is incorrect");
+                    expect(page.tuples.length, "# of tuples after batch delete is incorrect").toBe(2);
 
                     done();
                 }).catch(function (error) {
@@ -845,7 +845,7 @@ exports.execute = function (options) {
 
             it("should verify association table rows were removed during deletion", function (done) {
                 assocReference.read(100).then(function (page) {
-                    expect(page.tuples.length).toBe(8, "leaf table rows length mismatch");
+                    expect(page.tuples.length, "leaf table rows length mismatch").toBe(8);
 
                     done();
                 }).catch(function (error) {
@@ -856,7 +856,7 @@ exports.execute = function (options) {
 
             it("should verify leaf table rows were not removed during deletion", function (done) {
                 leafReference.read(100).then(function (page) {
-                    expect(page.tuples.length).toBe(88, "leaf table rows length mismatch");
+                    expect(page.tuples.length, "leaf table rows length mismatch").toBe(88);
 
                     done();
                 }).catch(function (error) {

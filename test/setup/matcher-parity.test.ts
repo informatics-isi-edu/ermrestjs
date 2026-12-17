@@ -265,8 +265,12 @@ const CASES: Case[] = [
   { id: 'toMatch number expected', matcher: 'toMatch', actual: () => '1', args: () => [1], jasmine: 'fail' },
 ];
 
-// the jasmine.* helpers that test/setup/jasmine-to-vitest.ts provides
-const jasmine = (globalThis as unknown as { jasmine: Jasmine }).jasmine;
+// what the jasmine.* helpers became in the test cases
+const jasmine: Jasmine = {
+  any: (ctor: unknown) => (ctor === Object ? hardExpect.anyNonNullObject() : hardExpect.any(ctor)),
+  objectContaining: (sample: Record<string, unknown>) => hardExpect.strictObjectContaining(sample),
+  arrayContaining: (sample: unknown[]) => hardExpect.strictArrayContaining(sample),
+};
 
 const outcome = (c: Case): Outcome => {
   try {

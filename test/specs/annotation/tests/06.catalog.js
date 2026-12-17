@@ -18,10 +18,10 @@ exports.execute = function (options) {
         // Test Cases:
         it("should have chaise config defined based on annotation in config.json document", function (done) {
             const catalog = options.catalog;
-            expect(catalog.chaiseConfig).toBeDefined("chaiseConfig undefiend");
-            expect(catalog.chaiseConfig).toEqual(jasmine.any(Object), "chaise config is not an object");
-            expect(catalog.chaiseConfig.navbarBrandText).toBe("override test123", "navbarBrandText is not set properly");
-            expect(catalog.chaiseConfig.navbarBrandImage).toBe("../images/logo.png", "navbarBrandImage is not set properly");
+            expect(catalog.chaiseConfig, "chaiseConfig undefiend").toBeDefined();
+            expect(catalog.chaiseConfig, "chaise config is not an object").toEqual(expect.anyNonNullObject());
+            expect(catalog.chaiseConfig.navbarBrandText, "navbarBrandText is not set properly").toBe("override test123");
+            expect(catalog.chaiseConfig.navbarBrandImage, "navbarBrandImage is not set properly").toBe("../images/logo.png");
             done();
         });
 

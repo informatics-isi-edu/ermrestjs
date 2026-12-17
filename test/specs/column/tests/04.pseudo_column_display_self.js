@@ -101,12 +101,12 @@ exports.execute = function (options) {
         it("Tuple.values should return the expected values.", function (done) {
             mainRefDetailed.read(pageLen).then(function (response) {
                 mainPageDetailed = response;
-                expect(mainPageDetailed.tuples[0].values.length).toEqual(detailedExpectedValues.length, "length missmatch");
+                expect(mainPageDetailed.tuples[0].values.length, "length missmatch").toEqual(detailedExpectedValues.length);
                 mainPageDetailed.tuples[0].values.forEach(function (v, i) {
                     if (detailedExpectedValues[i] == null) {
-                        expect(v).toEqual(null, "value missmatch for index=" + i);
+                        expect(v, "value missmatch for index=" + i).toEqual(null);
                     } else {
-                        expect(v).toEqual(detailedExpectedValues[i].value, "value missmatch for index=" + i + " (" + detailedExpectedValues[i].title + ")");
+                        expect(v, "value missmatch for index=" + i + " (" + detailedExpectedValues[i].title + ")").toEqual(detailedExpectedValues[i].value);
                     }
                 })
                 done();
@@ -116,10 +116,10 @@ exports.execute = function (options) {
         describe ("column.getAggregatedValue, ", function () {
             var testGetAggregatedValue = function (col, expected, testTemplateVariablesCB, done) {
                 col.getAggregatedValue(mainPageDetailed).then(function (val) {
-                    expect(val.length).toBe(expected.length, "length missmatch.");
+                    expect(val.length, "length missmatch.").toBe(expected.length);
                     val.forEach(function (v, i) {
-                        expect(v.isHTML).toEqual(expected[i].isHTML, "isHTML missmatch for index=" + i);
-                        expect(v.value).toEqual(expected[i].value, "value missmatch for index=" + i);
+                        expect(v.isHTML, "isHTML missmatch for index=" + i).toEqual(expected[i].isHTML);
+                        expect(v.value, "value missmatch for index=" + i).toEqual(expected[i].value);
                         if (testTemplateVariablesCB) {
                           testTemplateVariablesCB(v, i);
                         }
@@ -150,17 +150,17 @@ exports.execute = function (options) {
                     [{isHTML: true, value: expectedValue},{ isHTML: false, value: ""}],
                     function (value, index) {
                         if (index === 0) {
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index=" + index);
-                            expect(value.templateVariables.$self.length).toBe(rowValues.length, "$self was not defined for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index=" + index).toBeDefined();
+                            expect(value.templateVariables.$self.length, "$self was not defined for index=" + index).toBe(rowValues.length);
                             value.templateVariables.$self.forEach(function (tv, tvIndex) {
-                                expect(tv.rowName).toEqual(rowValues[tvIndex].rowName, "templateVariables, rowName missmatch in index"+ tvIndex+ " for index=" + index);
-                                expect(tv.uri.detailed).toEqual(getRecordURL('inbound1', 'inbound1_id', rowValues[tvIndex].id), "templateVariables, uri missmatch in index"+ tvIndex+ " for index=" + index);
-                                expect(tv.values.int_col).toEqual(rowValues[tvIndex].int_col, "templateVariables, int_col missmatch in index"+ tvIndex+ " for index=" + index);
-                                expect(tv.values._int_col).toEqual(rowValues[tvIndex]._int_col, "templateVariables, _int_col missmatch in index"+ tvIndex+ " for index=" + index);
+                                expect(tv.rowName, "templateVariables, rowName missmatch in index"+ tvIndex+ " for index=" + index).toEqual(rowValues[tvIndex].rowName);
+                                expect(tv.uri.detailed, "templateVariables, uri missmatch in index"+ tvIndex+ " for index=" + index).toEqual(getRecordURL('inbound1', 'inbound1_id', rowValues[tvIndex].id));
+                                expect(tv.values.int_col, "templateVariables, int_col missmatch in index"+ tvIndex+ " for index=" + index).toEqual(rowValues[tvIndex].int_col);
+                                expect(tv.values._int_col, "templateVariables, _int_col missmatch in index"+ tvIndex+ " for index=" + index).toEqual(rowValues[tvIndex]._int_col);
                             });
                         } else {
                             // the null value
-                            expect(value.templateVariables).toEqual({}, "templateVariables was defined for index=1");
+                            expect(value.templateVariables, "templateVariables was defined for index=1").toEqual({});
                         }
                     },
                     done
@@ -174,16 +174,16 @@ exports.execute = function (options) {
                     [{isHTML: true, value: expectedValue},{ isHTML: false, value: ""}],
                     function(value, index) {
                         if (index === 0) {
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index=" + index);
-                            expect(value.templateVariables.$self).toEqual("1,234,521, 1,234,522, 1,234,523, 1,234,524, 1,234,525", "$self missmatch for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index=" + index).toBeDefined();
+                            expect(value.templateVariables.$self, "$self missmatch for index=" + index).toEqual("1,234,521, 1,234,522, 1,234,523, 1,234,524, 1,234,525");
                             var expected_self = [1234521, 1234522, 1234523, 1234524, 1234525];
-                            expect(value.templateVariables.$_self.length).toBe(expected_self.length, "$_self length missmatch for index=" + index);
+                            expect(value.templateVariables.$_self.length, "$_self length missmatch for index=" + index).toBe(expected_self.length);
                             value.templateVariables.$_self.forEach(function (_selfVal, selfIndex) {
-                                expect(_selfVal).toBe(expected_self[selfIndex], "$_self missmatch value in index= " + selfIndex + " for index=" + index);
+                                expect(_selfVal, "$_self missmatch value in index= " + selfIndex + " for index=" + index).toBe(expected_self[selfIndex]);
                             })
                         } else {
                             // the null value
-                            expect(value.templateVariables).toEqual({}, "templateVariables was defined for index=1");
+                            expect(value.templateVariables, "templateVariables was defined for index=1").toEqual({});
                         }
                     },
                     done
@@ -196,14 +196,14 @@ exports.execute = function (options) {
                     [{isHTML: true, value: "<p>cnt: 5, 5</p>\n"},{ isHTML: false, value: "0"}],
                     function (value, index) {
                         if (index === 0) {
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index=" + index);
-                            expect(value.templateVariables.$self).toEqual("5", "$self missmatch for index=" + index);
-                            expect(value.templateVariables.$_self).toEqual(5, "$self missmatch for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index=" + index).toBeDefined();
+                            expect(value.templateVariables.$self, "$self missmatch for index=" + index).toEqual("5");
+                            expect(value.templateVariables.$_self, "$self missmatch for index=" + index).toEqual(5);
                         } else {
                             // the null value
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index" + index);
-                            expect(value.templateVariables.$self).toEqual("0", "$self missmatch for index=" + index);
-                            expect(value.templateVariables.$_self).toEqual(0, "$self missmatch for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index" + index).toBeDefined();
+                            expect(value.templateVariables.$self, "$self missmatch for index=" + index).toEqual("0");
+                            expect(value.templateVariables.$_self, "$self missmatch for index=" + index).toEqual(0);
                         }
                     },
                     done
@@ -216,14 +216,14 @@ exports.execute = function (options) {
                     [{isHTML: true, value: "<p>cnt_d: 5, 5</p>\n"},{ isHTML: false, value: "0"}],
                     function (value, index) {
                         if (index === 0) {
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index=" + index);
-                            expect(value.templateVariables.$self).toEqual("5", "$self missmatch for index=" + index);
-                            expect(value.templateVariables.$_self).toEqual(5, "$self missmatch for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index=" + index).toBeDefined();
+                            expect(value.templateVariables.$self, "$self missmatch for index=" + index).toEqual("5");
+                            expect(value.templateVariables.$_self, "$self missmatch for index=" + index).toEqual(5);
                         } else {
                             // the empty value
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index" + index);
-                            expect(value.templateVariables.$self).toEqual("0", "$self missmatch for index=" + index);
-                            expect(value.templateVariables.$_self).toEqual(0, "$self missmatch for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index" + index).toBeDefined();
+                            expect(value.templateVariables.$self, "$self missmatch for index=" + index).toEqual("0");
+                            expect(value.templateVariables.$_self, "$self missmatch for index=" + index).toEqual(0);
                         }
                     },
                     done
@@ -236,12 +236,12 @@ exports.execute = function (options) {
                     [{isHTML: true, value: "<p>min: 1,234,521, 1234521</p>\n"},{ isHTML: false, value: ""}],
                     function (value, index) {
                         if (index === 0) {
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index=" + index);
-                            expect(value.templateVariables.$self).toEqual("1,234,521", "$self missmatch for index=" + index);
-                            expect(value.templateVariables.$_self).toEqual(1234521, "$self missmatch for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index=" + index).toBeDefined();
+                            expect(value.templateVariables.$self, "$self missmatch for index=" + index).toEqual("1,234,521");
+                            expect(value.templateVariables.$_self, "$self missmatch for index=" + index).toEqual(1234521);
                         } else {
                             // the null value
-                            expect(value.templateVariables).toEqual({}, "templateVariables was defined for index=1");
+                            expect(value.templateVariables, "templateVariables was defined for index=1").toEqual({});
                         }
                     },
                     done
@@ -254,12 +254,12 @@ exports.execute = function (options) {
                     [{isHTML: true, value: "<p>max: 1,234,525, 1234525</p>\n"},{ isHTML: false, value: ""}],
                     function (value, index) {
                         if (index === 0) {
-                            expect(value.templateVariables).toBeDefined("templateVariables was not defined for index=" + index);
-                            expect(value.templateVariables.$self).toEqual("1,234,525", "$self missmatch for index=" + index);
-                            expect(value.templateVariables.$_self).toEqual(1234525, "$self missmatch for index=" + index);
+                            expect(value.templateVariables, "templateVariables was not defined for index=" + index).toBeDefined();
+                            expect(value.templateVariables.$self, "$self missmatch for index=" + index).toEqual("1,234,525");
+                            expect(value.templateVariables.$_self, "$self missmatch for index=" + index).toEqual(1234525);
                         } else {
                             // the null value
-                            expect(value.templateVariables).toEqual({}, "templateVariables was defined for index=1");
+                            expect(value.templateVariables, "templateVariables was defined for index=1").toEqual({});
                         }
                     },
                     done
@@ -270,7 +270,7 @@ exports.execute = function (options) {
         describe("page.content, ", function () {
             it ("page.content for related entity with $self", function (done) {
                 var related = mainRefDetailed.related;
-                expect(related.length).toEqual(1, "related length missmatch");
+                expect(related.length, "related length missmatch").toEqual(1);
 
                 var content = "<p>";
                 var rowValues = [

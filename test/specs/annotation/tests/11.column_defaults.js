@@ -364,10 +364,10 @@ exports.execute = function (options) {
             const columnAnnots = expectedAnnotations[tableName][columnName];
             const message = `table=${tableName}, col=${columnName}`;
 
-            expect(annots.length()).toEqual(Object.keys(columnAnnots).length, `length missmatch. ${message}`);
+            expect(annots.length(), `length missmatch. ${message}`).toEqual(Object.keys(columnAnnots).length);
             annots.names().forEach((k) => {
-              expect(k in columnAnnots).toEqual(true, `annotation missing. ${message}, key='${k}'`);
-              expect(annots.get(k).content).toEqual(columnAnnots[k], `annotation value missmatch. ${message}, key='${k}'`);
+              expect(k in columnAnnots, `annotation missing. ${message}, key='${k}'`).toEqual(true);
+              expect(annots.get(k).content, `annotation value missmatch. ${message}, key='${k}'`).toEqual(columnAnnots[k]);
             });
           });
         });

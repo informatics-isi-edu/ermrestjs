@@ -118,8 +118,8 @@ exports.execute = function (options) {
 
         it("if it's an integrity error, we should generate a more readable message.", function (done) {
           reference1.delete().then(null, function (err) {
-              expect(err.status).toBe("Conflict", "invalid error status message");
-              expect(err.message).toBe(integrityErrorMappedMessage, "invalid error message");
+              expect(err.status, "invalid error status message").toBe("Conflict");
+              expect(err.message, "invalid error message").toBe(integrityErrorMappedMessage);
               done();
           }).catch(function(err) {
               console.log(err);
@@ -131,8 +131,8 @@ exports.execute = function (options) {
 
         it("if it's an integrity error and no displayName was found then use table name passed by ermrest", function (done) {
           reference2.delete().then(null, function (err) {
-              expect(err.status).toBe("Conflict", "invalid error status message");
-              expect(err.message).toBe(integrityErrorMappedMessageWithoutDisplay, "invalid error message");
+              expect(err.status, "invalid error status message").toBe("Conflict");
+              expect(err.message, "invalid error message").toBe(integrityErrorMappedMessageWithoutDisplay);
               done();
           }).catch(function(err) {
               console.log(err);
@@ -142,8 +142,8 @@ exports.execute = function (options) {
 
         it("if it's an integrity error and pure and binary association then to_name should be displayed", function (done) {
           reference3.delete().then(null, function (err) {
-              expect(err.status).toBe("Conflict", "invalid error status message");
-              expect(err.message).toBe(integrityErrorMappedPureBinaryMessage, "invalid error message");
+              expect(err.status, "invalid error status message").toBe("Conflict");
+              expect(err.message, "invalid error message").toBe(integrityErrorMappedPureBinaryMessage);
               done();
           }).catch(function(err) {
               console.log(err);
@@ -153,8 +153,8 @@ exports.execute = function (options) {
 
         it("if it's an integrity error and related table then from_name should be displayed", function (done) {
           reference4.delete().then(null, function (err) {
-              expect(err.status).toBe("Conflict", "invalid error status message");
-              expect(err.message).toBe(integrityErrorMappedFromnameMessage, "invalid error message");
+              expect(err.status, "invalid error status message").toBe("Conflict");
+              expect(err.message, "invalid error message").toBe(integrityErrorMappedFromnameMessage);
               done();
           }).catch(function(err) {
               console.log(err);
@@ -176,8 +176,8 @@ exports.execute = function (options) {
                     .persist();
 
                 reference2.delete().then(null, (err) => {
-                    expect(err.status).toBe("Conflict", "invalid error status message");
-                    expect(err.message).toBe(integrityErrorMappedSiteAdminMessage, "invalid error message");
+                    expect(err.status, "invalid error status message").toBe("Conflict");
+                    expect(err.message, "invalid error message").toBe(integrityErrorMappedSiteAdminMessage);
                     done();
                 }).catch((err) => {
                     console.log(err);
@@ -193,9 +193,9 @@ exports.execute = function (options) {
                .persist();
 
            server.catalogs.get("1234").then(null, function(err) {
-               expect(err.code).toBe(409, "invalid error code");
-               expect(err.status).toBe("Conflict", "invalid error status message");
-               expect(err.message).toBe(integrityErrorWithoutDelMessage, "invalid error message");
+               expect(err.code, "invalid error code").toBe(409);
+               expect(err.status, "invalid error status message").toBe("Conflict");
+               expect(err.message, "invalid error message").toBe(integrityErrorWithoutDelMessage);
                done();
            }).catch(function(err) {
                console.log(err);
@@ -205,13 +205,13 @@ exports.execute = function (options) {
 
         it("on create, if it's a duplicate key error, we should generate a more readable message.", function (done) {
             duplicateReference.create([{"duplicate id": 1}]).then(null, function (err) {
-                expect(err.code).toBe(409, "invalid error code");
-                expect(err.status).toBe("Conflict", "invalid error status message");
-                expect(err.message).toBe(duplicateErrorMappedMessage, "invalid error message");
+                expect(err.code, "invalid error code").toBe(409);
+                expect(err.status, "invalid error status message").toBe("Conflict");
+                expect(err.message, "invalid error message").toBe(duplicateErrorMappedMessage);
 
                 var referencePath = schemaName + ":" + duplicate_key_table + "/duplicate%20id=1";
                 expect(err.duplicateReference).toBeDefined();
-                expect(err.duplicateReference.location.compactPath).toBe(referencePath, "path for duplicate reference is incorrect");
+                expect(err.duplicateReference.location.compactPath, "path for duplicate reference is incorrect").toBe(referencePath);
                 done();
             }).catch(function(err) {
                 done.fail(err);
@@ -227,13 +227,13 @@ exports.execute = function (options) {
 
                 return duplicateReferenceUpdate.update(response.tuples);
             }).then(null, function (err) {
-                expect(err.code).toBe(409, "invalid error code");
-                expect(err.status).toBe("Conflict", "invalid error status message");
-                expect(err.message).toBe(duplicateErrorMappedMessage, "invalid error message");
+                expect(err.code, "invalid error code").toBe(409);
+                expect(err.status, "invalid error status message").toBe("Conflict");
+                expect(err.message, "invalid error message").toBe(duplicateErrorMappedMessage);
 
                 var referencePath = schemaName + ":" + duplicate_key_table + "/duplicate%20id=2";
                 expect(err.duplicateReference).toBeDefined();
-                expect(err.duplicateReference.location.compactPath).toBe(referencePath, "path for duplicate reference is incorrect");
+                expect(err.duplicateReference.location.compactPath, "path for duplicate reference is incorrect").toBe(referencePath);
                 done();
             }).catch(function(err) {
                 console.log(err);
@@ -243,13 +243,13 @@ exports.execute = function (options) {
 
         it("on create, if it's a duplicate composite key error, we should generate a more readable message.", function (done) {
             duplicateCompositeKeyReference.create([{duplicate_id: 1, another_id: 2}]).then(null, function (err) {
-                expect(err.code).toBe(409, "invalid error code");
-                expect(err.status).toBe("Conflict", "invalid error status message");
-                expect(err.message).toBe(duplicateCompositeKeyErrorMappedMessage, "invalid error message");
+                expect(err.code, "invalid error code").toBe(409);
+                expect(err.status, "invalid error status message").toBe("Conflict");
+                expect(err.message, "invalid error message").toBe(duplicateCompositeKeyErrorMappedMessage);
 
                 var referencePath = schemaName + ":" + duplicate_composite_key_table + "/another_id=2&duplicate_id=1";
                 expect(err.duplicateReference).toBeDefined();
-                expect(err.duplicateReference.location.compactPath).toBe(referencePath, "path for duplicate reference is incorrect");
+                expect(err.duplicateReference.location.compactPath, "path for duplicate reference is incorrect").toBe(referencePath);
                 done();
             }).catch(function(err) {
                 console.log(err);
@@ -264,9 +264,9 @@ exports.execute = function (options) {
                 .persist();
 
             server.catalogs.get("1236").then(null, function(err) {
-                expect(err.code).toBe(409, "invalid error code");
-                expect(err.status).toBe("Conflict", "invalid error status message");
-                expect(err.message).toBe(generalConflictMappedMessage, "invalid error message");
+                expect(err.code, "invalid error code").toBe(409);
+                expect(err.status, "invalid error status message").toBe("Conflict");
+                expect(err.message, "invalid error message").toBe(generalConflictMappedMessage);
                 done();
             }).catch(function(err) {
                 console.log(err);

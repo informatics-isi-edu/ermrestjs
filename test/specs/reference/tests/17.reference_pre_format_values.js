@@ -19,12 +19,12 @@ exports.execute = function (options) {
             // Fetch the entities beforehand
             options.ermRest.resolve(multipleEntityUri, {cid: "test"}).then(function (response) {
                 reference = response;
-                expect(reference).toEqual(jasmine.any(Object));
+                expect(reference).toEqual(expect.anyNonNullObject());
                 return reference.read(limit);
             }).then(function (response) {
                 page = response;
 
-                expect(page).toEqual(jasmine.any(Object));
+                expect(page).toEqual(expect.anyNonNullObject());
                 expect(page._data.length).toBe(limit);
 
                 expect(page.tuples).toBeDefined();

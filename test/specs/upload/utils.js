@@ -70,31 +70,31 @@ exports.createMockFile = createMockFile;
  **/
 exports.uploadFileForTests = function (file, fileNumber, validRow, uploadURL, uploadObj, options) {
   return new Promise((resolve, reject) => {
-    expect(uploadObj instanceof options.ermRest.Upload).toBe(true, "Upload object is not of type 'ermrest.Upload'");
+    expect(uploadObj instanceof options.ermRest.Upload, "Upload object is not of type 'ermrest.Upload'").toBe(true);
 
     uploadObj
       .calculateChecksum(validRow)
       .then(function (url) {
-        expect(url).toBe(uploadURL, 'File generated url is not the same after calculating the checksum');
+        expect(url, 'File generated url is not the same after calculating the checksum').toBe(uploadURL);
 
-        expect(validRow['file' + fileNumber + '_name']).toBe(file.name, 'file.name is not the same');
-        expect(validRow['file' + fileNumber + '_bytes']).toBe(file.size, 'file.size is not the same');
-        expect(validRow['file' + fileNumber + '_MD5']).toBe(file.hash, 'file.hash is not the same');
+        expect(validRow['file' + fileNumber + '_name'], 'file.name is not the same').toBe(file.name);
+        expect(validRow['file' + fileNumber + '_bytes'], 'file.size is not the same').toBe(file.size);
+        expect(validRow['file' + fileNumber + '_MD5'], 'file.hash is not the same').toBe(file.hash);
 
         return uploadObj.createUploadJob();
       })
       .then(function (url) {
-        expect(url).toBeDefined('Chunk url not returned');
+        expect(url, 'Chunk url not returned').toBeDefined();
 
         return uploadObj.start();
       })
       .then(function (url) {
-        expect(url).toBe(uploadURL, 'File url is not the same during upload');
+        expect(url, 'File url is not the same during upload').toBe(uploadURL);
 
         return uploadObj.completeUpload();
       })
       .then(function (url) {
-        expect(url).toContain(uploadURL, 'File url is not the same after upload has completed');
+        expect(url, 'File url is not the same after upload has completed').toContain(uploadURL);
 
         resolve({ url: url, validRow: validRow });
       })

@@ -88,7 +88,7 @@ exports.execute = function (options) {
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -114,7 +114,7 @@ exports.execute = function (options) {
                 options.ermRest.resolve(multipleEntityUri + "@sort(id::desc::)", {cid: "test"}).then(function (response) {
                     reference = response;
 
-                    expect(reference).toEqual(jasmine.any(Object));
+                    expect(reference).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -127,7 +127,7 @@ exports.execute = function (options) {
                 reference.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -153,7 +153,7 @@ exports.execute = function (options) {
                 options.ermRest.resolve(multipleEntityUri, {cid: "test"}).then(function (response) {
                     reference = response;
 
-                    expect(reference).toEqual(jasmine.any(Object));
+                    expect(reference).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -166,7 +166,7 @@ exports.execute = function (options) {
                 reference.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -335,7 +335,7 @@ exports.execute = function (options) {
             var val;
             var ref = outboundRef.sort(sortColumns);
             if (readPath) {
-                expect(ref.readPath).toBe(readPath, "read path missmatch");
+                expect(ref.readPath, "read path missmatch").toBe(readPath);
             }
             ref.read(1).then(function (response) {
                 expect(response.tuples[0].values[0]).toEqual(ExpectedFirstId);

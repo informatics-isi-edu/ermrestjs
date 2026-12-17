@@ -55,13 +55,13 @@ exports.execute = function (options) {
             // Fetch the entities beforehand
             options.ermRest.resolve(multipleEntityUri, {cid: "test"}).then(function (response) {
                 reference = response;
-                expect(reference).toEqual(jasmine.any(Object));
+                expect(reference).toEqual(expect.anyNonNullObject());
                 reference = reference.contextualize.entryEdit;
                 return reference.read(limit);
             }).then(function (response) {
                 page = response;
 
-                expect(page).toEqual(jasmine.any(Object));
+                expect(page).toEqual(expect.anyNonNullObject());
                 expect(page._data.length).toBe(limit);
 
                 expect(page.tuples).toBeDefined();
@@ -97,7 +97,7 @@ exports.execute = function (options) {
                 var expectedValue = expectedValues[valueIndex];
 
                 // Check value is same as expected
-                expect(value).toBe(expectedValue, columnName+" column value is "+ value+ " expected it to be "+expectedValue);
+                expect(value, columnName+" column value is "+ value+ " expected it to be "+expectedValue).toBe(expectedValue);
             });
 
 
@@ -107,7 +107,7 @@ exports.execute = function (options) {
 
                 // Check isHTML is same as expected; either true or false
                 // none of the values should be presented as html values, so isHTML is false for all
-                expect(isHTML).toBe(false, columnName + " column isHTML should be set to false but was found to be true" );
+                expect(isHTML, columnName + " column isHTML should be set to false but was found to be true").toBe(false );
             });
 
         };
@@ -219,13 +219,13 @@ exports.execute = function (options) {
                 // Fetch the entities beforehand
                 options.ermRest.resolve(multipleEntityUri).then(function (response) {
                     reference = response;
-                    expect(reference).toEqual(jasmine.any(Object));
+                    expect(reference).toEqual(expect.anyNonNullObject());
                     reference = reference.contextualize.entryEdit;
                     return reference.read(limit);
                 }).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
                     expect(page._data.length).toBe(limit);
 
                     expect(page.tuples).toBeDefined();
@@ -248,9 +248,9 @@ exports.execute = function (options) {
                     var values=tuples[i].values;
                     var json=JSON.stringify(expectedValues[i].json_col,undefined,2);
                     var jsonb=JSON.stringify(expectedValues[i].jsonb_col,undefined,2);
-                    expect(values[0]).toBe(json, "Mismatch in tuple with index = "+ i +", column= json_col");
-                    expect(values[1]).toBe(jsonb, "Mismatch in tuple with index = "+ i +", column= jsonb_col");
-                    expect(values[2]).toBe(expectedValues[i].json_col_with_markdownpattern, "Mismatch in tuple with index = "+ i +", column= json_col_with_markdownpattern");
+                    expect(values[0], "Mismatch in tuple with index = "+ i +", column= json_col").toBe(json);
+                    expect(values[1], "Mismatch in tuple with index = "+ i +", column= jsonb_col").toBe(jsonb);
+                    expect(values[2], "Mismatch in tuple with index = "+ i +", column= json_col_with_markdownpattern").toBe(expectedValues[i].json_col_with_markdownpattern);
                 }
             });
         });

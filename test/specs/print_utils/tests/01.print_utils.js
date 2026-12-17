@@ -88,7 +88,7 @@ export function execute (options) {
     describe('printMarkdown(), ', function () {
       var printMarkdown = formatUtils.printMarkdown;
       var testPrintMarkdown = function (input, expected, inline, error) {
-        expect(printMarkdown(input, { inline: inline })).toBe(expected, error);
+        expect(printMarkdown(input, { inline: inline }), error).toBe(expected);
       };
 
       it("should return the input if it's invalid format.", function () {
@@ -113,18 +113,18 @@ export function execute (options) {
         } finally {
           console.error = origError;
         }
-        expect(out).toBe('a &amp; b [link]() {.classname}', 'should fall back to the escaped raw value');
-        expect(restored).toBe(spy, 'renderMarkdown should restore console.error after it finishes');
+        expect(out, 'should fall back to the escaped raw value').toBe('a &amp; b [link]() {.classname}');
+        expect(restored, 'renderMarkdown should restore console.error after it finishes').toBe(spy);
         var leaked = calls.filter(function (args) {
           return typeof args[0] === 'string' && (args[0].indexOf('markdown-it-attrs:') === 0 || /\n\s+at\s/.test(args[0]));
         });
-        expect(leaked.length).toBe(0, 'markdown-it-attrs message/stack leaked to console.error: ' + JSON.stringify(leaked));
+        expect(leaked.length, 'markdown-it-attrs message/stack leaked to console.error: ' + JSON.stringify(leaked)).toBe(0);
       });
 
       describe('should support default markdown tags.', function () {
         var testMarkdown = function (markdown, expected, message) {
           if (message) {
-            expect(printMarkdown(markdown)).toBe(expected, message);
+            expect(printMarkdown(markdown), message).toBe(expected);
           } else {
             expect(printMarkdown(markdown)).toBe(expected);
           }
@@ -219,37 +219,33 @@ export function execute (options) {
 
       it('should support elements with attributes.', function () {
         // Check for link tag with download attribute
-        expect(printMarkdown('[Link With Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary}')).toBe(
-          '<p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary">Link With Download</a></p>\n',
-          'invalid link with tag',
+        expect(printMarkdown('[Link With Download](https://code.jquery.com/jquery-3.1.0.js){download .btn .btn-primary}'), 'invalid link with tag').toBe(
+          '<p><a href="https://code.jquery.com/jquery-3.1.0.js" download="" class="btn btn-primary">Link With Download</a></p>\n'
         );
 
         // Check for image tag with size
         expect(
           printMarkdown(
             '**Image With Size** \n ![ImageWithSize](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=800 height=300}',
-          ),
+          ), 'invalid image with tag',
         ).toBe(
-          '<p><strong>Image With Size</strong><br>\n<img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300" class="-chaise-post-load chaise-image-fallback"></p>\n',
-          'invalid image with tag',
+          '<p><strong>Image With Size</strong><br>\n<img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="ImageWithSize" width="800" height="300" class="-chaise-post-load chaise-image-fallback"></p>\n'
         );
 
         // Check for thumbnail with link to original image
         expect(
           printMarkdown(
             '[![Image](http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg){width=500 height=400}](https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg){target=_blank}',
-          ),
+          ), 'invalid thumbnail with tag',
         ).toBe(
-          '<p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400" class="-chaise-post-load chaise-image-fallback"></a></p>\n',
-          'invalid thumbnail with tag',
+          '<p><a href="https://static.pexels.com/photos/2324/skyline-buildings-new-york-skyscrapers.jpg" target="_blank"><img src="http://assets.barcroftmedia.com.s3-website-eu-west-1.amazonaws.com/assets/images/recent-images-11.jpg" alt="Image" width="500" height="400" class="-chaise-post-load chaise-image-fallback"></a></p>\n'
         );
       });
 
       it('should support :::iframe.', function () {
         // 01: Check for iframe with height and width
-        expect(printMarkdown('::: iframe [Chaise](https://example.org/chaise/search){width=800 height=300} \n:::')).toBe(
-          '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 800px;"><figcaption class="embed-caption">Chaise</figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search" width="800" height="300"></iframe></figure>',
-          'case 01',
+        expect(printMarkdown('::: iframe [Chaise](https://example.org/chaise/search){width=800 height=300} \n:::'), 'case 01').toBe(
+          '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 800px;"><figcaption class="embed-caption">Chaise</figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search" width="800" height="300"></iframe></figure>'
         );
 
         // 02: Check for iframe tag with a link and caption
@@ -257,84 +253,84 @@ export function execute (options) {
           '::: iframe [SOME LINK CAPTION](https://example.org/chaise/search){height=400 link=https://example.org/chaise/search} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;"><figcaption class="embed-caption"><a href="https://example.org/chaise/search">SOME LINK CAPTION</a></figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search" height="400"></iframe></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 02');
+        expect(printMarkdown(iframeMarkdown), 'case 02').toBe(iframeHTML);
 
         // 03: Check for iframe tag with a link and caption at the bottom with no figure-style and figure-class
         var iframeMarkdown = '::: iframe [CAPTION](https://example.org/chaise/search){link="https://example.org/chaise/search" pos="bottom"} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div><iframe src="https://example.org/chaise/search"></iframe><figcaption class="embed-caption"><a href="https://example.org/chaise/search">CAPTION</a></figcaption></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 03');
+        expect(printMarkdown(iframeMarkdown), 'case 03').toBe(iframeHTML);
 
         // 04: Check for iframe tag with a link and caption at the bottom with figure-style and figure-class
         var iframeMarkdown =
           '::: iframe [CAPTION](https://example.org/chaise/search){link="https://example.org/chaise/search" pos="bottom" figure-class="iclass" figure-style="border:1px solid;"} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load iclass" style="border:1px solid;"><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div><iframe src="https://example.org/chaise/search"></iframe><figcaption class="embed-caption"><a href="https://example.org/chaise/search">CAPTION</a></figcaption></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 04');
+        expect(printMarkdown(iframeMarkdown), 'case 04').toBe(iframeHTML);
 
         // 05: Check for iframe tag with a caption at the bottom with caption-style and caption-class
         var iframeMarkdown =
           '::: iframe [CAPTION](https://example.org/chaise/search){pos="bottom" caption-class="cclass" caption-style="font-weight:500;"} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div><iframe src="https://example.org/chaise/search"></iframe><figcaption class="embed-caption cclass" style="font-weight:500;">CAPTION</figcaption></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 05');
+        expect(printMarkdown(iframeMarkdown), 'case 05').toBe(iframeHTML);
 
         // 05.1: Check for iframe tag with min/max width applied to the iframe and the container for the caption and fullscreen button
         var iframeMarkdown = '::: iframe [CAPTION](https://example.org/chaise/search){style="min-width:400px; max-width:900px;"} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;min-width:400px;max-width:900px"><figcaption class="embed-caption">CAPTION</figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search" style="min-width:400px; max-width:900px;"></iframe></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 05.1');
+        expect(printMarkdown(iframeMarkdown), 'case 05.1').toBe(iframeHTML);
 
         // 06: Check for iframe tag with a caption at the bottom with figure-style and caption-class
         var iframeMarkdown =
           '::: iframe [CAPTION](https://example.org/chaise/search){pos="bottom" caption-class="cclass" figure-style="font-weight:500;"} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load" style="font-weight:500;"><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div><iframe src="https://example.org/chaise/search"></iframe><figcaption class="embed-caption cclass">CAPTION</figcaption></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 06');
+        expect(printMarkdown(iframeMarkdown), 'case 06').toBe(iframeHTML);
 
         // 07: iframe with caption-link
         var iframeMarkdown =
           '::: iframe [Value](https://example.org/chaise/search){caption-link="https://example.org/chaise/caption"} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;"><figcaption class="embed-caption"><a href="https://example.org/chaise/caption">Value</a></figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search"></iframe></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 07');
+        expect(printMarkdown(iframeMarkdown), 'case 07').toBe(iframeHTML);
 
         // 08: iframe with caption-link and caption-link-attrs
         var iframeMarkdown =
           '::: iframe [Value](https://example.org/chaise/search){caption-link="https://example.org/chaise/caption2" caption-link-attrs=download} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;"><figcaption class="embed-caption"><a href="https://example.org/chaise/caption2" download>Value</a></figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search"></iframe></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 08');
+        expect(printMarkdown(iframeMarkdown), 'case 08').toBe(iframeHTML);
 
         // 09: check for iframe tag with classes and target=_blank for fullscreen button
         var iframeMarkdown =
           '::: iframe [SOME LINK CAPTION](https://example.org/chaise/search){.class-one .class-two fullscreen-target=_blank} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;"><figcaption class="embed-caption">SOME LINK CAPTION</figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://example.org/chaise/search" target="_blank"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><iframe src="https://example.org/chaise/search" class="class-one class-two"></iframe></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 09');
+        expect(printMarkdown(iframeMarkdown), 'case 09').toBe(iframeHTML);
 
         // 10: Testing for YouTube video with classes
         var iframeMarkdown = '::: iframe [SOME LINK CAPTION](https://www.youtube.com/embed/op1-Cw_l1Ow){.class-one .class-two} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 100%;"><figcaption class="embed-caption">SOME LINK CAPTION</figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://www.youtube.com/embed/op1-Cw_l1Ow"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><span class="video-info-in-print" style="display:none;">Note: YouTube video ( https://www.youtube.com/embed/op1-Cw_l1Ow ) is hidden in print</span><iframe src="https://www.youtube.com/embed/op1-Cw_l1Ow" class="class-one class-two hide-in-print"></iframe></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 10');
+        expect(printMarkdown(iframeMarkdown), 'case 10').toBe(iframeHTML);
 
         // 11: Testing for YouTube video
         var iframeMarkdown =
           '::: iframe [SOME LINK CAPTION](https://www.youtube.com/embed/op1-Cw_l1Ow){width=640 height=480 link=https://www.youtube.com/embed/op1-Cw_l1Ow} \n:::';
         var iframeHTML =
           '<figure class="embed-block -chaise-post-load"><div class="figcaption-wrapper" style="width: 640px;"><figcaption class="embed-caption"><a href="https://www.youtube.com/embed/op1-Cw_l1Ow">SOME LINK CAPTION</a></figcaption><div class="iframe-btn-container"><a class="chaise-btn chaise-btn-secondary chaise-btn-iframe" href="https://www.youtube.com/embed/op1-Cw_l1Ow"><span class="chaise-btn-icon fullscreen-icon"></span><span>Full screen</span></a></div></div><span class="video-info-in-print" style="display:none;">Note: YouTube video ( https://www.youtube.com/embed/op1-Cw_l1Ow ) is hidden in print</span><iframe src="https://www.youtube.com/embed/op1-Cw_l1Ow" width="640" height="480" class="hide-in-print"></iframe></figure>';
-        expect(printMarkdown(iframeMarkdown)).toBe(iframeHTML, 'case 11');
+        expect(printMarkdown(iframeMarkdown), 'case 11').toBe(iframeHTML);
 
         // 12: Check for dropdown tag
         var dropdownMarkdown =
           '::: dropdown MYCAPTION{.btn-lg} [CAPTION1](https://example.org/chaise/search){.btn .btn-danger} [CAPTION2](https://example.org/chaise/search) [CAPTION3](https://example.org/chaise/search) \n:::';
         var dropdownHTML =
           '<div class="btn-group markdown-dropdown"><button type="button"  class="btn btn-primary btn-lg">MYCAPTION</button><button type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  class="btn btn-primary dropdown-toggle btn-lg"><span class="caret"></span><span class="visually-hidden">Toggle Dropdown</span></button><ul class="dropdown-menu"><li><a href="https://example.org/chaise/search" class="btn btn-danger" >CAPTION1</a></li><li><a href="https://example.org/chaise/search" >CAPTION2</a></li><li><a href="https://example.org/chaise/search" >CAPTION3</a></li></ul></div>';
-        expect(printMarkdown(dropdownMarkdown)).toBe(dropdownHTML, 'case 12');
+        expect(printMarkdown(dropdownMarkdown), 'case 12').toBe(dropdownHTML);
 
         // 13: Check for iframe followed by a dropdown using markdown for both
-        expect(printMarkdown(iframeMarkdown + '\n' + dropdownMarkdown)).toBe(iframeHTML + dropdownHTML, 'case 13');
+        expect(printMarkdown(iframeMarkdown + '\n' + dropdownMarkdown), 'case 13').toBe(iframeHTML + dropdownHTML);
       });
 
       describe('should support :::image.', function () {
@@ -375,95 +371,95 @@ export function execute (options) {
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){} \n:::';
         var videoHTML =
           '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
-        expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '01');
+        expect(printMarkdown(videoMarkDown), '01').toBe(videoHTML);
 
         //02: Check for proper rendering of video tag with height and width attributes
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){width=800 height=200} \n:::';
         var videoHTML =
           '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width="800" height="200" ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
-        expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '02');
+        expect(printMarkdown(videoMarkDown), '02').toBe(videoHTML);
 
         //03: Check for proper rendering of video tag with height and width attributes and some boolean attributes like loop and muted
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){width=800 height=200 loop muted} \n:::';
         var videoHTML =
           '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width="800" height="200" loop muted ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
-        expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '03');
+        expect(printMarkdown(videoMarkDown), '03').toBe(videoHTML);
 
         //04: Check for proper rendering of video tag with some invalid attributes
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){loop=5 width=800} \n:::';
         var videoHTML =
           '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print" width="800" ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
-        expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '04');
+        expect(printMarkdown(videoMarkDown), '04').toBe(videoHTML);
 
         //05: check for proper rendering of video tag with class
         var videoMarkDown = '::: video [caption](http://techslides.com/demos/sample-videos/small.mp4){width=400 .class-one .class-two} \n:::';
         var videoHTML =
           '<figure><figcaption>caption</figcaption><span class="video-info-in-print" style="display:none;">Note: Video (http://techslides.com/demos/sample-videos/small.mp4) is hidden in print </span><video controls class="-chaise-post-load hide-in-print class-one class-two" width="400" ><source src="http://techslides.com/demos/sample-videos/small.mp4" type="video/mp4"></video></figure>';
-        expect(printMarkdown(videoMarkDown)).toBe(videoHTML, '05');
+        expect(printMarkdown(videoMarkDown), '05').toBe(videoHTML);
       });
 
       describe('escaping untrusted values', function () {
         it('keeps null and undefined', function () {
-          expect(module.renderMarkdown(null)).toBe(null, 'null');
-          expect(module.renderMarkdown(undefined)).toBe(undefined, 'undefined');
+          expect(module.renderMarkdown(null), 'null').toBe(null);
+          expect(module.renderMarkdown(undefined), 'undefined').toBe(undefined);
         });
 
         it('ignores handler and URL attributes', function () {
           var out = printMarkdown('[link](https://example.com){onclick=x OnMouseOver=x href=https://example.org data-x=1 val=1 target=_blank}');
-          expect(out).not.toContain('onclick', 'onclick');
-          expect(out).not.toContain('OnMouseOver', 'mixed case handler');
-          expect(out).toContain('href="https://example.com"', 'href must come from the link');
-          expect(out).not.toContain('example.org', 'href override');
-          expect(out).toContain('data-x="1"', 'data attribute');
-          expect(out).toContain('val="1"', 'custom attribute');
-          expect(out).toContain('target="_blank"', 'target');
+          expect(out, 'onclick').not.toContain('onclick');
+          expect(out, 'mixed case handler').not.toContain('OnMouseOver');
+          expect(out, 'href must come from the link').toContain('href="https://example.com"');
+          expect(out, 'href override').not.toContain('example.org');
+          expect(out, 'data attribute').toContain('data-x="1"');
+          expect(out, 'custom attribute').toContain('val="1"');
+          expect(out, 'target').toContain('target="_blank"');
         });
 
         it('escapes :::iframe URLs and attributes', function () {
           var out = printMarkdown('::: iframe [c](https://example.org/?a=1&b=2){fullscreen-target="x y"} \n:::');
-          expect(out).toContain('<iframe src="https://example.org/?a=1&amp;b=2"', 'iframe src');
-          expect(out).toContain('href="https://example.org/?a=1&amp;b=2" target="x y"', 'fullscreen button');
+          expect(out, 'iframe src').toContain('<iframe src="https://example.org/?a=1&amp;b=2"');
+          expect(out, 'fullscreen button').toContain('href="https://example.org/?a=1&amp;b=2" target="x y"');
         });
 
         it('validates caption-link and caption-link-attrs', function () {
           var valid = printMarkdown('::: iframe [c](https://example.org){caption-link="https://example.org/cap" caption-link-attrs="download title=\'a b\' a/x=y"} \n:::');
-          expect(valid).toContain('<a href="https://example.org/cap" download title="a b" a>c</a>', 'valid caption link');
-          expect(valid).not.toContain('x=', 'stop at the malformed part');
+          expect(valid, 'valid caption link').toContain('<a href="https://example.org/cap" download title="a b" a>c</a>');
+          expect(valid, 'stop at the malformed part').not.toContain('x=');
 
           var invalid = printMarkdown('::: iframe [c](https://example.org){caption-link="javascript:void(0)"} \n:::');
-          expect(invalid).toContain('<figcaption class="embed-caption">c</figcaption>', 'caption without the link');
-          expect(invalid).not.toContain('javascript:', 'invalid caption link');
+          expect(invalid, 'caption without the link').toContain('<figcaption class="embed-caption">c</figcaption>');
+          expect(invalid, 'invalid caption link').not.toContain('javascript:');
 
           var dataLink = printMarkdown('::: iframe [c](https://example.org){caption-link="data:image/png;base64,AAAA"} \n:::');
-          expect(dataLink).not.toContain('data:', 'data caption link');
+          expect(dataLink, 'data caption link').not.toContain('data:');
         });
 
         it('validates :::image link', function () {
           var out = printMarkdown('::: image [c](https://example.org/a.png){link="javascript:void(0)"} \n:::');
-          expect(out).not.toContain('javascript:', 'invalid enlarge link');
-          expect(out).toContain('<img src="https://example.org/a.png"', 'image');
+          expect(out, 'invalid enlarge link').not.toContain('javascript:');
+          expect(out, 'image').toContain('<img src="https://example.org/a.png"');
         });
 
         it('quotes :::video width', function () {
           var out = printMarkdown('::: video [v](https://example.org/a.mp4){width="1 2"} \n:::');
-          expect(out).toContain('width="1 2"', 'width');
+          expect(out, 'width').toContain('width="1 2"');
         });
 
         it('escapes :::dropdown text', function () {
           var out = printMarkdown('::: dropdown a &lt;i&gt; b [&lt;b&gt;x](https://example.org/?a=1&b=2) \n:::');
-          expect(out).toContain('>a &lt;i&gt; b</button>', 'caption');
-          expect(out).toContain('<a href="https://example.org/?a=1&amp;b=2" >&lt;b&gt;x</a>', 'link');
+          expect(out, 'caption').toContain('>a &lt;i&gt; b</button>');
+          expect(out, 'link').toContain('<a href="https://example.org/?a=1&amp;b=2" >&lt;b&gt;x</a>');
         });
 
         it('escapes :::geneSequence text', function () {
           var out = printMarkdown('::: geneSequence ACGT&lt;b&gt; \n:::');
-          expect(out).toContain('<span class="chaise-gene-sequence-chunk">ACGT&lt;b&gt;</span>', 'sequence');
+          expect(out, 'sequence').toContain('<span class="chaise-gene-sequence-chunk">ACGT&lt;b&gt;</span>');
         });
 
         it('escapes :::filePreview caption', function () {
           var out = printMarkdown('::: filePreview [a " b](https://example.org/f.txt?a=1&b=2) \n:::');
-          expect(out).toContain('data-file-url="https://example.org/f.txt?a=1&amp;b=2"', 'file url');
-          expect(out).toContain('data-download-btn-caption="a &quot; b"', 'caption');
+          expect(out, 'file url').toContain('data-file-url="https://example.org/f.txt?a=1&amp;b=2"');
+          expect(out, 'caption').toContain('data-download-btn-caption="a &quot; b"');
         });
       });
 
@@ -544,41 +540,36 @@ export function execute (options) {
       });
 
       it('should support [[rid]]', function () {
-        expect(printMarkdown('[[1-HBO4]]')).toBe('<p><a href="/id/1-HBO4">1-HBO4</a></p>\n', 'invalid rid template');
-        expect(printMarkdown('[[1-HBO4]]', { inline: true })).toBe('<a href="/id/1-HBO4">1-HBO4</a>', 'invalid rid template');
-        expect(printMarkdown('[[1-HBO4]]()')).toBe('<p><a href="">[1-HBO4]</a></p>\n', 'link md syntax should take precedence');
+        expect(printMarkdown('[[1-HBO4]]'), 'invalid rid template').toBe('<p><a href="/id/1-HBO4">1-HBO4</a></p>\n');
+        expect(printMarkdown('[[1-HBO4]]', { inline: true }), 'invalid rid template').toBe('<a href="/id/1-HBO4">1-HBO4</a>');
+        expect(printMarkdown('[[1-HBO4]]()'), 'link md syntax should take precedence').toBe('<p><a href="">[1-HBO4]</a></p>\n');
       });
 
       it('should support superscript and subscript.', function () {
-        expect(printMarkdown('H~2~0')).toBe('<p>H<sub>2</sub>0</p>\n', 'invalid sub');
-        expect(printMarkdown('H~2~{.test}0')).toBe('<p>H<sub class="test">2</sub>0</p>\n', 'invalid sub with attrs');
-        expect(printMarkdown('13^th^')).toBe('<p>13<sup>th</sup></p>\n', 'invalid sup');
+        expect(printMarkdown('H~2~0'), 'invalid sub').toBe('<p>H<sub>2</sub>0</p>\n');
+        expect(printMarkdown('H~2~{.test}0'), 'invalid sub with attrs').toBe('<p>H<sub class="test">2</sub>0</p>\n');
+        expect(printMarkdown('13^th^'), 'invalid sup').toBe('<p>13<sup>th</sup></p>\n');
       });
 
       it('should support :span:.', function () {
-        expect(printMarkdown('This is :span: special case:/span:.')).toBe('<p>This is <span> special case</span>.</p>\n', 'invalid span');
-        expect(printMarkdown('This is :span: special case:/span:.', { inline: true })).toBe(
-          'This is <span> special case</span>.',
-          'invalid inline span',
+        expect(printMarkdown('This is :span: special case:/span:.'), 'invalid span').toBe('<p>This is <span> special case</span>.</p>\n');
+        expect(printMarkdown('This is :span: special case:/span:.', { inline: true }), 'invalid inline span').toBe(
+          'This is <span> special case</span>.'
         );
-        expect(printMarkdown(':span:special:/span:{.test}', { inline: true })).toBe(
-          '<span class="test">special</span>',
-          'invalid inline span with attrs',
+        expect(printMarkdown(':span:special:/span:{.test}', { inline: true }), 'invalid inline span with attrs').toBe(
+          '<span class="test">special</span>'
         );
-        expect(printMarkdown(':span::/span:{.glyph-icon .glyph-danger}', { inline: true })).toBe(
-          '<span class="glyph-icon glyph-danger"></span>',
-          'invalid empty inline span with attrs',
+        expect(printMarkdown(':span::/span:{.glyph-icon .glyph-danger}', { inline: true }), 'invalid empty inline span with attrs').toBe(
+          '<span class="glyph-icon glyph-danger"></span>'
         );
       });
 
       it('should support :mdEscape:.', function () {
-        expect(printMarkdown('This :mdEscape: [caption](example.com) should not be rendered :/mdEscape:.')).toBe(
-          '<p>This <span> [caption](example.com) should not be rendered </span>.</p>\n',
-          'invalid span',
+        expect(printMarkdown('This :mdEscape: [caption](example.com) should not be rendered :/mdEscape:.'), 'invalid span').toBe(
+          '<p>This <span> [caption](example.com) should not be rendered </span>.</p>\n'
         );
-        expect(printMarkdown('This :mdEscape: [caption](example.com) should not be rendered :/mdEscape:.', { inline: true })).toBe(
-          'This <span> [caption](example.com) should not be rendered </span>.',
-          'invalid inline span',
+        expect(printMarkdown('This :mdEscape: [caption](example.com) should not be rendered :/mdEscape:.', { inline: true }), 'invalid inline span').toBe(
+          'This <span> [caption](example.com) should not be rendered </span>.'
         );
 
         expect(printMarkdown('JSON: :mdEscape:{"name": "a valid name"}:/mdEscape:', { inline: true })).toEqual(
@@ -901,13 +892,13 @@ export function execute (options) {
     });
 
     it('module.renderMustacheTemplate() should inject $session obj', function () {
-      expect(module.renderMustacheTemplate('{{$session.client.display_name}}', {})).not.toBeNull('display_name is null');
-      expect(module.renderMustacheTemplate('{{$session.client.id}}', {})).not.toBeNull('id is null');
-      expect(module.renderMustacheTemplate('{{$session.client.identities}}', {})).not.toBeNull('identities is null');
-      expect(module.renderMustacheTemplate('{{$session.attributes}}', {})).not.toBeNull('attributes is null');
+      expect(module.renderMustacheTemplate('{{$session.client.display_name}}', {}), 'display_name is null').not.toBeNull();
+      expect(module.renderMustacheTemplate('{{$session.client.id}}', {}), 'id is null').not.toBeNull();
+      expect(module.renderMustacheTemplate('{{$session.client.identities}}', {}), 'identities is null').not.toBeNull();
+      expect(module.renderMustacheTemplate('{{$session.attributes}}', {}), 'attributes is null').not.toBeNull();
 
-      expect(module.renderMustacheTemplate('{{$session.client.display_name}}', {})).toBe(options.session.client.display_name, 'display_name not set');
-      expect(module.renderMustacheTemplate('{{{$session.client.id}}}', {})).toBe(options.session.client.id, 'id not set');
+      expect(module.renderMustacheTemplate('{{$session.client.display_name}}', {}), 'display_name not set').toBe(options.session.client.display_name);
+      expect(module.renderMustacheTemplate('{{{$session.client.id}}}', {}), 'id not set').toBe(options.session.client.id);
     });
 
     it('module.renderMustacheTemplate() should NOT inject $location obj', function () {
@@ -1021,9 +1012,9 @@ export function execute (options) {
         expect(module.renderHandlebarsTemplate('My name is {{name}}', { name: null })).toBe(null);
         expect(module.renderHandlebarsTemplate('My name is {{name}}', {})).toBe(null);
         expect(module.renderHandlebarsTemplate('My name is {{#if name}}{{name}}{{/if}}', {})).toBe('My name is ');
-        expect(module.renderHandlebarsTemplate('My name is {{^if name}}{{name}}{{/if}}', {})).toBe('My name is ', 'For inverted if with variable');
-        expect(module.renderHandlebarsTemplate('My name is {{^if name}}John{{/if}}', {})).toBe('My name is John', 'For inverted if with string');
-        expect(module.renderHandlebarsTemplate('My name is {{#unless name}}Jona{{/unless}}', {})).toBe('My name is Jona', 'For unless');
+        expect(module.renderHandlebarsTemplate('My name is {{^if name}}{{name}}{{/if}}', {}), 'For inverted if with variable').toBe('My name is ');
+        expect(module.renderHandlebarsTemplate('My name is {{^if name}}John{{/if}}', {}), 'For inverted if with string').toBe('My name is John');
+        expect(module.renderHandlebarsTemplate('My name is {{#unless name}}Jona{{/unless}}', {}), 'For unless').toBe('My name is Jona');
       });
 
       it('escaping handlebars expression and raw helper', function () {
@@ -1068,47 +1059,42 @@ export function execute (options) {
         const format = 'YYYY-MM-DD HH:mm z';
         const summer = '2025-07-26T19:20:30Z';
 
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='UTC'}}`)).toBe('2025-07-26 19:20 UTC', 'UTC');
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='America/Los_Angeles'}}`)).toBe('2025-07-26 12:20 PDT', 'LA summer');
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='Asia/Kathmandu'}}`)).toBe('2025-07-27 01:05 +0545', 'Kathmandu');
-        expect(render(`{{formatDatetime '2025-01-15T12:00:00Z' '${format}' timezone='America/Los_Angeles'}}`)).toBe(
-          '2025-01-15 04:00 PST',
-          'LA winter',
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='UTC'}}`), 'UTC').toBe('2025-07-26 19:20 UTC');
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='America/Los_Angeles'}}`), 'LA summer').toBe('2025-07-26 12:20 PDT');
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='Asia/Kathmandu'}}`), 'Kathmandu').toBe('2025-07-27 01:05 +0545');
+        expect(render(`{{formatDatetime '2025-01-15T12:00:00Z' '${format}' timezone='America/Los_Angeles'}}`), 'LA winter').toBe(
+          '2025-01-15 04:00 PST'
         );
         // the hour repeated when daylight saving time ends
-        expect(render(`{{formatDatetime '2025-11-02T08:30:00Z' '${format}' timezone='America/Los_Angeles'}}`)).toBe(
-          '2025-11-02 01:30 PDT',
-          'DST end, first',
+        expect(render(`{{formatDatetime '2025-11-02T08:30:00Z' '${format}' timezone='America/Los_Angeles'}}`), 'DST end, first').toBe(
+          '2025-11-02 01:30 PDT'
         );
-        expect(render(`{{formatDatetime '2025-11-02T09:30:00Z' '${format}' timezone='America/Los_Angeles'}}`)).toBe(
-          '2025-11-02 01:30 PST',
-          'DST end, second',
+        expect(render(`{{formatDatetime '2025-11-02T09:30:00Z' '${format}' timezone='America/Los_Angeles'}}`), 'DST end, second').toBe(
+          '2025-11-02 01:30 PST'
         );
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='utc'}}`)).toBe('2025-07-26 19:20 UTC', 'case-insensitive');
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='US/Pacific'}}`)).toBe('2025-07-26 12:20 PDT', 'alias');
-        expect(render(`{{formatDate '${summer}' '${format}' timezone='Asia/Kathmandu'}}`)).toBe('2025-07-27 01:05 +0545', 'formatDate');
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='utc'}}`), 'case-insensitive').toBe('2025-07-26 19:20 UTC');
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='US/Pacific'}}`), 'alias').toBe('2025-07-26 12:20 PDT');
+        expect(render(`{{formatDate '${summer}' '${format}' timezone='Asia/Kathmandu'}}`), 'formatDate').toBe('2025-07-27 01:05 +0545');
 
         // a value without a timezone is read in the viewer's timezone first
         const naive = '2025-01-15T12:00:00';
-        expect(render(`{{formatDatetime '${naive}' '${format}' timezone='Asia/Kathmandu'}}`)).toBe(
-          moment(naive).tz('Asia/Kathmandu').format(format),
-          'no offset',
+        expect(render(`{{formatDatetime '${naive}' '${format}' timezone='Asia/Kathmandu'}}`), 'no offset').toBe(
+          moment(naive).tz('Asia/Kathmandu').format(format)
         );
 
         // null is treated as no timezone
-        expect(render(`{{formatDatetime date 'YYYY-MM-DD HH:mm Z' timezone=tz}}`, { date: summer, tz: null })).toBe(
-          moment(summer).format('YYYY-MM-DD HH:mm Z'),
-          'null timezone',
+        expect(render(`{{formatDatetime date 'YYYY-MM-DD HH:mm Z' timezone=tz}}`, { date: summer, tz: null }), 'null timezone').toBe(
+          moment(summer).format('YYYY-MM-DD HH:mm Z')
         );
 
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='Bad/Zone'}}`)).toBe('', 'unknown timezone');
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone=''}}`)).toBe('', 'empty timezone');
-        expect(render(`{{formatDatetime '${summer}' '${format}' timezone=5}}`)).toBe('', 'non-string timezone');
-        expect(render(`{{formatDatetime 'aaa' '${format}' timezone='UTC'}}`)).toBe('', 'invalid value');
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone='Bad/Zone'}}`), 'unknown timezone').toBe('');
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone=''}}`), 'empty timezone').toBe('');
+        expect(render(`{{formatDatetime '${summer}' '${format}' timezone=5}}`), 'non-string timezone').toBe('');
+        expect(render(`{{formatDatetime 'aaa' '${format}' timezone='UTC'}}`), 'invalid value').toBe('');
 
         // the format is required
-        expect(render(`{{formatDatetime '${summer}'}}`)).toBe('', 'no format');
-        expect(render(`{{formatDatetime '${summer}' timezone='UTC'}}`)).toBe('', 'no format with timezone');
+        expect(render(`{{formatDatetime '${summer}'}}`), 'no format').toBe('');
+        expect(render(`{{formatDatetime '${summer}' timezone='UTC'}}`), 'no format with timezone').toBe('');
       });
 
       it('printf helper', function () {
@@ -1137,7 +1123,7 @@ export function execute (options) {
         // output. If someone lets user text leak through, these assertions fail.
         ['<script>alert(1)</script>', '12345678<img src=x onerror=alert(1)>'].forEach(function (evil) {
           var out = module.renderHandlebarsTemplate('{{humanizeBytes data tooltip=true}}', { data: evil });
-          expect(out.indexOf('<')).toBe(-1, 'humanizeBytes leaked raw HTML for input: ' + evil);
+          expect(out.indexOf('<'), 'humanizeBytes leaked raw HTML for input: ' + evil).toBe(-1);
         });
 
         // test si
@@ -1202,94 +1188,94 @@ export function execute (options) {
         var ctx = { start: '2025-01-01T00:00:00Z', end: '2025-02-05T00:00:00Z' };
 
         // ---- defaults / unit options ----
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', ctx)).toBe('+1.1 months', 'default unit=auto fraction=1');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end fraction=0}}', ctx)).toBe('+1 months', 'fraction=0 drops the decimal');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="day"}}', ctx)).toBe('+35.0 days', 'unit=day');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="hour"}}', ctx)).toBe('+840.0 hours', 'unit=hour');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="month" fraction=4}}', ctx)).toBe('+1.1499 months', 'unit=month fraction=4');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="year" fraction=3}}', ctx)).toBe('+0.096 years', 'unit=year fraction=3');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}', ctx)).toBe('+1M 4D 13h 30m', 'unit=multi (fixed-math lopover)');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}', ctx)).toBe('+1M 4D', 'unit=calendar (clean breakdown)');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', ctx), 'default unit=auto fraction=1').toBe('+1.1 months');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end fraction=0}}', ctx), 'fraction=0 drops the decimal').toBe('+1 months');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="day"}}', ctx), 'unit=day').toBe('+35.0 days');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="hour"}}', ctx), 'unit=hour').toBe('+840.0 hours');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="month" fraction=4}}', ctx), 'unit=month fraction=4').toBe('+1.1499 months');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="year" fraction=3}}', ctx), 'unit=year fraction=3').toBe('+0.096 years');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}', ctx), 'unit=multi (fixed-math lopover)').toBe('+1M 4D 13h 30m');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}', ctx), 'unit=calendar (clean breakdown)').toBe('+1M 4D');
         // unknown unit falls back to auto
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="bogus"}}', ctx)).toBe('+1.1 months', 'unknown unit falls back to auto');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="bogus"}}', ctx), 'unknown unit falls back to auto').toBe('+1.1 months');
 
         // ---- direction options ----
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="sign"}}', ctx)).toBe('+1.1 months', 'direction=sign');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="before/after"}}', ctx)).toBe('1.1 months after', 'direction=before/after, positive');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="earlier/later"}}', ctx)).toBe('1.1 months later', 'direction=earlier/later, positive');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="unsigned"}}', ctx)).toBe('1.1 months', 'direction=unsigned');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="sign"}}', ctx), 'direction=sign').toBe('+1.1 months');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="before/after"}}', ctx), 'direction=before/after, positive').toBe('1.1 months after');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="earlier/later"}}', ctx), 'direction=earlier/later, positive').toBe('1.1 months later');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="unsigned"}}', ctx), 'direction=unsigned').toBe('1.1 months');
         // unknown direction falls back to sign
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="bogus"}}', ctx)).toBe('+1.1 months', 'unknown direction falls back to sign');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="bogus"}}', ctx), 'unknown direction falls back to sign').toBe('+1.1 months');
 
         // ---- negative diff (swap args) ----
         var rev = { start: ctx.end, end: ctx.start };
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', rev)).toBe('-1.1 months', 'negative diff with sign');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="before/after"}}', rev)).toBe('1.1 months before', 'negative diff with before/after');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="earlier/later"}}', rev)).toBe('1.1 months earlier', 'negative diff with earlier/later');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="unsigned"}}', rev)).toBe('1.1 months', 'negative diff with unsigned');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}', rev)).toBe('-1M 4D 13h 30m', 'negative diff with multi');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}', rev)).toBe('-1M 4D', 'negative diff with calendar');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', rev), 'negative diff with sign').toBe('-1.1 months');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="before/after"}}', rev), 'negative diff with before/after').toBe('1.1 months before');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="earlier/later"}}', rev), 'negative diff with earlier/later').toBe('1.1 months earlier');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="unsigned"}}', rev), 'negative diff with unsigned').toBe('1.1 months');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}', rev), 'negative diff with multi').toBe('-1M 4D 13h 30m');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}', rev), 'negative diff with calendar').toBe('-1M 4D');
 
         // ---- zero diff ----
         var zero = { start: ctx.start, end: ctx.start };
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', zero)).toBe('0 seconds', 'zero diff = "0 seconds"');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="sign"}}', zero)).toBe('0 seconds', 'zero diff ignores sign');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="before/after"}}', zero)).toBe('0 seconds', 'zero diff ignores before/after');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', zero), 'zero diff = "0 seconds"').toBe('0 seconds');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="sign"}}', zero), 'zero diff ignores sign').toBe('0 seconds');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end direction="before/after"}}', zero), 'zero diff ignores before/after').toBe('0 seconds');
 
         // ---- invalid input ----
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', { start: null, end: ctx.end })).toBe('', 'null start');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', { start: ctx.start, end: null })).toBe('', 'null end');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', { start: 'not-a-date', end: ctx.end })).toBe('', 'invalid start');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', { start: null, end: ctx.end }), 'null start').toBe('');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', { start: ctx.start, end: null }), 'null end').toBe('');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', { start: 'not-a-date', end: ctx.end }), 'invalid start').toBe('');
 
         // SECURITY GUARD: the helper returns its output unescaped (SafeString), so
         // hostile input must be neutralized by datetimeDuration itself (moment
         // rejects non-dates -> ""). No raw HTML may ever appear in the output.
         ['<script>alert(1)</script>', '2025-01-01<img src=x onerror=alert(1)>'].forEach(function (evil) {
           var out = module.renderHandlebarsTemplate('{{datetimeDuration start end tooltip=true}}', { start: evil, end: ctx.end });
-          expect(out.indexOf('<')).toBe(-1, 'datetimeDuration leaked raw HTML for input: ' + evil);
+          expect(out.indexOf('<'), 'datetimeDuration leaked raw HTML for input: ' + evil).toBe(-1);
         });
 
         // ---- rounding-near-boundary: 0.999 years -> "+12.0 months" (no promotion, simple rule) ----
         var nearYear = { start: '2025-01-01T00:00:00Z', end: '2025-12-31T00:00:00Z' };  // 364 days
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', nearYear)).toBe('+12.0 months', 'auto picks month, rounds to 12.0');
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="year" fraction=1}}', nearYear)).toBe('+1.0 years', 'unit=year fraction=1 rounds to 1.0');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}', nearYear), 'auto picks month, rounds to 12.0').toBe('+12.0 months');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="year" fraction=1}}', nearYear), 'unit=year fraction=1 rounds to 1.0').toBe('+1.0 years');
 
         // ---- multi-mode lopover examples from the spec ----
         // 1 calendar month with 30 days (Apr 1 -> May 1) under fixed-math multi
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}',
-          { start: '2025-04-01T00:00:00Z', end: '2025-05-01T00:00:00Z' })).toBe('+30D', '30 days = "30D" in multi, not "1M"');
+          { start: '2025-04-01T00:00:00Z', end: '2025-05-01T00:00:00Z' }), '30 days = "30D" in multi, not "1M"').toBe('+30D');
         // 1 calendar month with 31 days (Jan 1 -> Feb 1) in multi
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}',
-          { start: '2025-01-01T00:00:00Z', end: '2025-02-01T00:00:00Z' })).toBe('+1M 13h 30m', '31 days has lopover in multi');
+          { start: '2025-01-01T00:00:00Z', end: '2025-02-01T00:00:00Z' }), '31 days has lopover in multi').toBe('+1M 13h 30m');
         // 1 common year in multi
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}',
-          { start: '2025-01-01T00:00:00Z', end: '2026-01-01T00:00:00Z' })).toBe('+11M 30D 4h 30m', '1 common year has lopover');
+          { start: '2025-01-01T00:00:00Z', end: '2026-01-01T00:00:00Z' }), '1 common year has lopover').toBe('+11M 30D 4h 30m');
         // 1 leap year in multi
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}',
-          { start: '2024-01-01T00:00:00Z', end: '2025-01-01T00:00:00Z' })).toBe('+1Y 18h', '1 leap year has 18h lopover');
+          { start: '2024-01-01T00:00:00Z', end: '2025-01-01T00:00:00Z' }), '1 leap year has 18h lopover').toBe('+1Y 18h');
 
         // ---- calendar-mode examples from the spec ----
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}',
-          { start: '2025-04-01T00:00:00Z', end: '2025-05-01T00:00:00Z' })).toBe('+1M', '30-day month is "1M" in calendar');
+          { start: '2025-04-01T00:00:00Z', end: '2025-05-01T00:00:00Z' }), '30-day month is "1M" in calendar').toBe('+1M');
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}',
-          { start: '2025-01-01T00:00:00Z', end: '2025-02-01T00:00:00Z' })).toBe('+1M', '31-day month is "1M" in calendar');
+          { start: '2025-01-01T00:00:00Z', end: '2025-02-01T00:00:00Z' }), '31-day month is "1M" in calendar').toBe('+1M');
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}',
-          { start: '2025-01-01T00:00:00Z', end: '2026-01-01T00:00:00Z' })).toBe('+1Y', '1 common year is "1Y" in calendar');
+          { start: '2025-01-01T00:00:00Z', end: '2026-01-01T00:00:00Z' }), '1 common year is "1Y" in calendar').toBe('+1Y');
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}',
-          { start: '2024-01-01T00:00:00Z', end: '2025-01-01T00:00:00Z' })).toBe('+1Y', '1 leap year is "1Y" in calendar');
+          { start: '2024-01-01T00:00:00Z', end: '2025-01-01T00:00:00Z' }), '1 leap year is "1Y" in calendar').toBe('+1Y');
         // Calendar month-end overflow quirk
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}',
-          { start: '2025-01-31T00:00:00Z', end: '2025-02-28T00:00:00Z' })).toBe('+1M', 'Jan 31 -> Feb 28 = "1M" (month-end clamp)');
+          { start: '2025-01-31T00:00:00Z', end: '2025-02-28T00:00:00Z' }), 'Jan 31 -> Feb 28 = "1M" (month-end clamp)').toBe('+1M');
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar"}}',
-          { start: '2025-01-31T00:00:00Z', end: '2025-03-01T00:00:00Z' })).toBe('+1M 1D', 'Jan 31 -> Mar 1 = "1M 1D"');
+          { start: '2025-01-31T00:00:00Z', end: '2025-03-01T00:00:00Z' }), 'Jan 31 -> Mar 1 = "1M 1D"').toBe('+1M 1D');
 
         // ---- sub-second / small diffs ----
         // 500 ms diff -> auto picks ms
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end}}',
-          { start: '2025-01-01T00:00:00.000Z', end: '2025-01-01T00:00:00.500Z' })).toBe('+500.0 milliseconds', 'sub-second diff falls through to ms');
+          { start: '2025-01-01T00:00:00.000Z', end: '2025-01-01T00:00:00.500Z' }), 'sub-second diff falls through to ms').toBe('+500.0 milliseconds');
         // 500 ms in multi
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi"}}',
-          { start: '2025-01-01T00:00:00.000Z', end: '2025-01-01T00:00:00.500Z' })).toBe('+0.5s', 'multi for 500ms is "0.5s"');
+          { start: '2025-01-01T00:00:00.000Z', end: '2025-01-01T00:00:00.500Z' }), 'multi for 500ms is "0.5s"').toBe('+0.5s');
 
         // ---- tooltip wrapping ----
         // When tooltip=true and unit is anything other than "calendar", wrap.
@@ -1304,69 +1290,65 @@ export function execute (options) {
           '1M 4D 13h 30m&#10;&#10;' +
           'M = 30.4375 days, D = 24 hours&#10;' +
           'h = 60 minutes, m = 60 seconds';
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="month" tooltip=true}}', ctx)).toBe(
-          ':span:+1.1 months:/span:{data-chaise-tooltip="' + tooltipBody + '"}',
-          'tooltip wraps and includes multi + only the used conversion rates',
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="month" tooltip=true}}', ctx), 'tooltip wraps and includes multi + only the used conversion rates').toBe(
+          ':span:+1.1 months:/span:{data-chaise-tooltip="' + tooltipBody + '"}'
         );
         // tooltip=true on unit="multi" → now also wrapped (same body as above for
         // this input since visible is also the multi form modulo the sign).
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi" tooltip=true}}', ctx)).toBe(
-          ':span:+1M 4D 13h 30m:/span:{data-chaise-tooltip="' + tooltipBody + '"}',
-          'tooltip wraps for unit=multi too',
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi" tooltip=true}}', ctx), 'tooltip wraps for unit=multi too').toBe(
+          ':span:+1M 4D 13h 30m:/span:{data-chaise-tooltip="' + tooltipBody + '"}'
         );
         // Rates are filtered to only the units present, even when the gaps are
         // non-contiguous: "1Y 3h" lists Y and h but skips M/D/m in between.
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="multi" tooltip=true}}',
-          { start: '2025-01-01T00:00:00.000Z', end: '2026-01-01T09:00:00.000Z' })).toBe(
-          ':span:+1Y 3h:/span:{data-chaise-tooltip="1Y 3h&#10;&#10;Y = 365.25 days, h = 60 minutes"}',
-          'tooltip rates list only the units present, skipping gaps',
+          { start: '2025-01-01T00:00:00.000Z', end: '2026-01-01T09:00:00.000Z' }), 'tooltip rates list only the units present, skipping gaps').toBe(
+          ':span:+1Y 3h:/span:{data-chaise-tooltip="1Y 3h&#10;&#10;Y = 365.25 days, h = 60 minutes"}'
         );
         // A seconds-only diff has no conversion rates to list → tooltip body is
         // just the multi form, with no trailing newline separator.
         expect(module.renderHandlebarsTemplate('{{datetimeDuration start end tooltip=true}}',
-          { start: '2025-01-01T00:00:00.000Z', end: '2025-01-01T00:00:30.000Z' })).toBe(
-          ':span:+30.0 seconds:/span:{data-chaise-tooltip="30.00s"}',
-          'tooltip with no listed rates omits the separator',
+          { start: '2025-01-01T00:00:00.000Z', end: '2025-01-01T00:00:30.000Z' }), 'tooltip with no listed rates omits the separator').toBe(
+          ':span:+30.0 seconds:/span:{data-chaise-tooltip="30.00s"}'
         );
         // tooltip=true on unit="calendar" → suppressed
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar" tooltip=true}}', ctx)).toBe('+1M 4D', 'tooltip is suppressed in unit=calendar');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="calendar" tooltip=true}}', ctx), 'tooltip is suppressed in unit=calendar').toBe('+1M 4D');
         // tooltip=false or unspecified → no wrapping
-        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="month" tooltip=false}}', ctx)).toBe('+1.1 months', 'tooltip=false does not wrap');
+        expect(module.renderHandlebarsTemplate('{{datetimeDuration start end unit="month" tooltip=false}}', ctx), 'tooltip=false does not wrap').toBe('+1.1 months');
       });
 
       it('stringLength helper', function () {
-        expect(module.renderHandlebarsTemplate('{{stringLength "123" }}', {})).toBe('3', 'test 01');
-        expect(module.renderHandlebarsTemplate('{{stringLength val }}', { val: '751231asd' })).toBe('9', 'test 02');
+        expect(module.renderHandlebarsTemplate('{{stringLength "123" }}', {}), 'test 01').toBe('3');
+        expect(module.renderHandlebarsTemplate('{{stringLength val }}', { val: '751231asd' }), 'test 02').toBe('9');
 
         const pattern = '[{{{val}}}](https://example.com){ {{#if (gt (stringLength val) 5)}}.lengthy-str{{else}}.short-str{{/if}} }';
-        expect(module.renderHandlebarsTemplate(pattern, { val: '751231asd' })).toBe('[751231asd](https://example.com){ .lengthy-str }', 'test 03');
-        expect(module.renderHandlebarsTemplate(pattern, { val: 'abc' })).toBe('[abc](https://example.com){ .short-str }', 'test 04');
+        expect(module.renderHandlebarsTemplate(pattern, { val: '751231asd' }), 'test 03').toBe('[751231asd](https://example.com){ .lengthy-str }');
+        expect(module.renderHandlebarsTemplate(pattern, { val: 'abc' }), 'test 04').toBe('[abc](https://example.com){ .short-str }');
       });
 
       it('isUserInAcl helper', function () {
-        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl "*")}}in{{else}}out{{/if}}', {})).toBe('in', 'test 01');
-        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl val)}}in{{else}}out{{/if}}', { val: 'invalid-id' })).toBe('out', 'test 02');
-        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl val "*")}}in{{else}}out{{/if}}', { val: 'invalid-id' })).toBe('in', 'test 03');
-        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl val )}}in{{else}}out{{/if}}', { val: ['invalid-id', "*"] })).toBe('in', 'test 04');
+        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl "*")}}in{{else}}out{{/if}}', {}), 'test 01').toBe('in');
+        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl val)}}in{{else}}out{{/if}}', { val: 'invalid-id' }), 'test 02').toBe('out');
+        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl val "*")}}in{{else}}out{{/if}}', { val: 'invalid-id' }), 'test 03').toBe('in');
+        expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl val )}}in{{else}}out{{/if}}', { val: ['invalid-id', "*"] }), 'test 04').toBe('in');
 
         if (!process.env.CI) {
-          expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl acl)}}in{{else}}out{{/if}}', { acl: ISRD_TESTERS_GROUP_ID })).toBe('in', 'test 05');
-          expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl acl)}}in{{else}}out{{/if}}', { acl: [ISRD_TESTERS_GROUP_ID, "another"] })).toBe('in', 'test 06');
-          expect(module.renderHandlebarsTemplate(`{{#if (isUserInAcl "${ISRD_TESTERS_GROUP_ID}" )}}in{{else}}out{{/if}}`, {})).toBe('in', 'test 07');
-          expect(module.renderHandlebarsTemplate(`{{#if (isUserInAcl "group-1" "${ISRD_TESTERS_GROUP_ID}" )}}in{{else}}out{{/if}}`, {})).toBe('in', 'test 08');
-          expect(module.renderHandlebarsTemplate(`{{#if (isUserInAcl "group-1" "${ISRD_TESTERS_GROUP_ID}-2" )}}in{{else}}out{{/if}}`, {})).toBe('out', 'test 09');
+          expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl acl)}}in{{else}}out{{/if}}', { acl: ISRD_TESTERS_GROUP_ID }), 'test 05').toBe('in');
+          expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl acl)}}in{{else}}out{{/if}}', { acl: [ISRD_TESTERS_GROUP_ID, "another"] }), 'test 06').toBe('in');
+          expect(module.renderHandlebarsTemplate(`{{#if (isUserInAcl "${ISRD_TESTERS_GROUP_ID}" )}}in{{else}}out{{/if}}`, {}), 'test 07').toBe('in');
+          expect(module.renderHandlebarsTemplate(`{{#if (isUserInAcl "group-1" "${ISRD_TESTERS_GROUP_ID}" )}}in{{else}}out{{/if}}`, {}), 'test 08').toBe('in');
+          expect(module.renderHandlebarsTemplate(`{{#if (isUserInAcl "group-1" "${ISRD_TESTERS_GROUP_ID}-2" )}}in{{else}}out{{/if}}`, {}), 'test 09').toBe('out');
         }
       });
 
       it ('datetimeToSnapshot helper', () => {
         const runTest = (pattern, value, expected, message) => {
-          expect(module.renderHandlebarsTemplate(pattern, value)).toBe(expected, message);
+          expect(module.renderHandlebarsTemplate(pattern, value), message).toBe(expected);
         }
         const runTestPartial = (datetime, message) => {
           let valIso = moment(datetime).toISOString();
           const snap = module.renderHandlebarsTemplate("{{datetimeToSnapshot val}}", { val: datetime });
           const snapIso = module.renderHandlebarsTemplate("{{datetimeToSnapshot val}}", { val: valIso });
-          expect(snap).toBe(snapIso, message);
+          expect(snap, message).toBe(snapIso);
         }
 
         runTest("{{datetimeToSnapshot '2025-07-26T19:20:30Z'}}", {}, '33N-PFKM-4DR0', 'test 01');
@@ -1392,7 +1374,7 @@ export function execute (options) {
 
       it('snapshotToDatetime helper', () => {
         const runTest = (pattern, value, expected, message) => {
-          expect(module.renderHandlebarsTemplate(pattern, value)).toBe(expected, message);
+          expect(module.renderHandlebarsTemplate(pattern, value), message).toBe(expected);
         }
 
         runTest("{{snapshotToDatetime '33N-PFKM-4DR0'}}", {}, '2025-07-26T19:20:30.000000+00:00', 'test 01');
@@ -1416,18 +1398,16 @@ export function execute (options) {
 
       it('snapshotToDatetime helper with timezone', () => {
         const render = (template) => module.renderHandlebarsTemplate(template);
-        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' 'YYYY-MM-DD HH:mm z' timezone='America/Los_Angeles'}}")).toBe(
-          '2025-07-26 12:20 PDT',
-          'LA',
+        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' 'YYYY-MM-DD HH:mm z' timezone='America/Los_Angeles'}}"), 'LA').toBe(
+          '2025-07-26 12:20 PDT'
         );
-        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' 'YYYY-MM-DD HH:mm z' timezone='Asia/Kathmandu'}}")).toBe(
-          '2025-07-27 01:05 +0545',
-          'Kathmandu',
+        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' 'YYYY-MM-DD HH:mm z' timezone='Asia/Kathmandu'}}"), 'Kathmandu').toBe(
+          '2025-07-27 01:05 +0545'
         );
         // without a format, the output stays the ISO value in UTC
-        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' timezone='Asia/Kathmandu'}}")).toBe('2025-07-26T19:20:30.000000+00:00', 'no format');
-        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' 'YYYY-MM-DD' timezone='Bad/Zone'}}")).toBe('', 'invalid timezone');
-        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' timezone='Bad/Zone'}}")).toBe('', 'invalid timezone without a format');
+        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' timezone='Asia/Kathmandu'}}"), 'no format').toBe('2025-07-26T19:20:30.000000+00:00');
+        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' 'YYYY-MM-DD' timezone='Bad/Zone'}}"), 'invalid timezone').toBe('');
+        expect(render("{{snapshotToDatetime '33N-PFKM-4DR0' timezone='Bad/Zone'}}"), 'invalid timezone without a format').toBe('');
       });
 
       it('encodeFacet helper', function () {
@@ -1648,8 +1628,8 @@ export function execute (options) {
             bool1: true,
             bool2: false,
             bool3: true,
-          }),
-        ).toBe('one or more booleans are false', 'three arguments');
+          }), 'three arguments',
+        ).toBe('one or more booleans are false');
       });
 
       it('if or (disjunction) helper', function () {
@@ -1670,79 +1650,77 @@ export function execute (options) {
             bool1: false,
             bool2: false,
             bool3: true,
-          }),
-        ).toBe('one or more booleans are true', 'three arguments');
+          }), 'three arguments',
+        ).toBe('one or more booleans are true');
       });
 
       it('if not (negate) helper', function () {
-        expect(module.renderHandlebarsTemplate('{{#if (not bool1)}}false{{else}}true{{/if}}', { bool1: false })).toBe('false', 'case 1');
-        expect(module.renderHandlebarsTemplate('{{#if (not bool1)}}false{{else}}true{{/if}}', { bool1: true })).toBe('true', 'case 2');
+        expect(module.renderHandlebarsTemplate('{{#if (not bool1)}}false{{else}}true{{/if}}', { bool1: false }), 'case 1').toBe('false');
+        expect(module.renderHandlebarsTemplate('{{#if (not bool1)}}false{{else}}true{{/if}}', { bool1: true }), 'case 2').toBe('true');
       });
 
       it('if nested or (disjunction) / and (conjunction) / not (negate) helper', function () {
         var template = '{{#if (or (eq type "jpg") (eq type "png") )}}image{{else}}other{{/if}}';
-        expect(module.renderHandlebarsTemplate(template, { type: 'jpg' })).toBe('image', 'missmatch for 01');
-        expect(module.renderHandlebarsTemplate(template, { type: 'txt' })).toBe('other', 'missmatch for 02');
+        expect(module.renderHandlebarsTemplate(template, { type: 'jpg' }), 'missmatch for 01').toBe('image');
+        expect(module.renderHandlebarsTemplate(template, { type: 'txt' }), 'missmatch for 02').toBe('other');
 
         template = '{{#if (or (and (gt v 1) (lt v 5) ) (and (gt v 10) (lt v 15) ) ) }}1-5 or 10-15{{else}}outside the range{{/if}}';
-        expect(module.renderHandlebarsTemplate(template, { v: 4 })).toBe('1-5 or 10-15', 'missmatch for 03');
-        expect(module.renderHandlebarsTemplate(template, { v: -1 })).toBe('outside the range', 'missmatch for 04');
+        expect(module.renderHandlebarsTemplate(template, { v: 4 }), 'missmatch for 03').toBe('1-5 or 10-15');
+        expect(module.renderHandlebarsTemplate(template, { v: -1 }), 'missmatch for 04').toBe('outside the range');
 
         template = '{{#if (or cond1 (not cond2) cond3)}}ok{{else}}else{{/if}}';
-        expect(module.renderHandlebarsTemplate(template, { cond1: false, cond2: false, cond3: false })).toBe('ok', 'missmatch for 05');
-        expect(module.renderHandlebarsTemplate(template, { cond1: false, cond2: true, cond3: false })).toBe('else', 'missmatch for 06');
+        expect(module.renderHandlebarsTemplate(template, { cond1: false, cond2: false, cond3: false }), 'missmatch for 05').toBe('ok');
+        expect(module.renderHandlebarsTemplate(template, { cond1: false, cond2: true, cond3: false }), 'missmatch for 06').toBe('else');
       });
 
       it('regexMatch helper', function () {
         var template = '{{#if (regexMatch type "jpg|png")}}image{{else}}other{{/if}}';
-        expect(module.renderHandlebarsTemplate(template, { type: 'jpg' })).toBe('image', 'missmatch for 01');
-        expect(module.renderHandlebarsTemplate(template, { type: 'txt' })).toBe('other', 'missmatch for 02');
+        expect(module.renderHandlebarsTemplate(template, { type: 'jpg' }), 'missmatch for 01').toBe('image');
+        expect(module.renderHandlebarsTemplate(template, { type: 'txt' }), 'missmatch for 02').toBe('other');
 
         var template = '{{#if (regexMatch File_Name "film analysis" flags="i")}}matched{{else}}other{{/if}}';
-        expect(module.renderHandlebarsTemplate(template, { File_Name: 'film analysis' })).toBe('matched', 'missmatch for 01');
-        expect(module.renderHandlebarsTemplate(template, { File_Name: 'FILM Analysis' })).toBe('matched', 'missmatch for 02');
-        expect(module.renderHandlebarsTemplate(template, { File_Name: 'FILM' })).toBe('other', 'missmatch for 03');
+        expect(module.renderHandlebarsTemplate(template, { File_Name: 'film analysis' }), 'missmatch for 01').toBe('matched');
+        expect(module.renderHandlebarsTemplate(template, { File_Name: 'FILM Analysis' }), 'missmatch for 02').toBe('matched');
+        expect(module.renderHandlebarsTemplate(template, { File_Name: 'FILM' }), 'missmatch for 03').toBe('other');
       });
 
       it('regexFindFirst helper', function () {
         var template = '{{#regexFindFirst testString "jpg|png"}}{{this}}{{/regexFindFirst}}';
-        expect(module.renderHandlebarsTemplate(template, { testString: 'house.jpg' })).toBe('jpg', 'missmatch for 1st test');
-        expect(module.renderHandlebarsTemplate(template, { testString: 'jumpng-fox.jpg' })).toBe('png', 'missmatch for 2nd test');
-        expect(module.renderHandlebarsTemplate(template, { testString: 'jumping-fox.wav' })).toBe('', 'missmatch for 3rd test');
+        expect(module.renderHandlebarsTemplate(template, { testString: 'house.jpg' }), 'missmatch for 1st test').toBe('jpg');
+        expect(module.renderHandlebarsTemplate(template, { testString: 'jumpng-fox.jpg' }), 'missmatch for 2nd test').toBe('png');
+        expect(module.renderHandlebarsTemplate(template, { testString: 'jumping-fox.wav' }), 'missmatch for 3rd test').toBe('');
 
         var template2 = '{{#regexFindFirst testString "^\/(.+\/)*(.+)\.(.+)$"}}{{this}}{{/regexFindFirst}}';
-        expect(module.renderHandlebarsTemplate(template2, { testString: '/var/www/html/index.html' })).toBe(
-          '/var/www/html/index.html',
-          'missmatch for 4th test',
+        expect(module.renderHandlebarsTemplate(template2, { testString: '/var/www/html/index.html' }), 'missmatch for 4th test').toBe(
+          '/var/www/html/index.html'
         );
 
         var template3 = '{{#regexFindFirst testString "[^\/]+$"}}{{this}}{{/regexFindFirst}}';
-        expect(module.renderHandlebarsTemplate(template3, { testString: '/var/www/html/index.html' })).toBe('index.html', 'missmatch for 5th test');
+        expect(module.renderHandlebarsTemplate(template3, { testString: '/var/www/html/index.html' }), 'missmatch for 5th test').toBe('index.html');
 
         var template4 = '{{#regexFindFirst testString "test" flags="i"}}{{this}}{{/regexFindFirst}}';
-        expect(module.renderHandlebarsTemplate(template4, { testString: 'my very own TEST' })).toBe('TEST', 'missmatch for 6th test');
+        expect(module.renderHandlebarsTemplate(template4, { testString: 'my very own TEST' }), 'missmatch for 6th test').toBe('TEST');
       });
 
       it('regexFindAll helper', function () {
         var template = '{{#each (regexFindAll testString "jpg|png")}}{{this}}\n{{/each}}';
-        expect(module.renderHandlebarsTemplate(template, { testString: 'house-jpg.jpg' })).toBe('jpg\njpg\n', 'missmatch for 1st test');
-        expect(module.renderHandlebarsTemplate(template, { testString: 'jumpng-fox.jpg' })).toBe('png\njpg\n', 'missmatch for 2nd test');
-        expect(module.renderHandlebarsTemplate(template, { testString: 'jumping-fox.wav' })).toBe('', 'missmatch for 3rd test');
+        expect(module.renderHandlebarsTemplate(template, { testString: 'house-jpg.jpg' }), 'missmatch for 1st test').toBe('jpg\njpg\n');
+        expect(module.renderHandlebarsTemplate(template, { testString: 'jumpng-fox.jpg' }), 'missmatch for 2nd test').toBe('png\njpg\n');
+        expect(module.renderHandlebarsTemplate(template, { testString: 'jumping-fox.wav' }), 'missmatch for 3rd test').toBe('');
 
         var template2 = '{{#each (regexFindAll testString "^\/(.+\/)*(.+)\.(.+)$")}}{{this}}\n{{/each}}';
-        expect(module.renderHandlebarsTemplate(template2, { testString: '/var/www/html/index.html' })).toBe(
-          '/var/www/html/index.html\n',
-          'missmatch for 4th test',
+        expect(module.renderHandlebarsTemplate(template2, { testString: '/var/www/html/index.html' }), 'missmatch for 4th test').toBe(
+          '/var/www/html/index.html\n'
         );
 
         var template3 = '{{#each (regexFindAll testString "[^\/]+$")}}{{this}}\n{{/each}}';
-        expect(module.renderHandlebarsTemplate(template3, { testString: '/var/www/html/index.html' })).toBe('index.html\n', 'missmatch for 5th test');
+        expect(module.renderHandlebarsTemplate(template3, { testString: '/var/www/html/index.html' }), 'missmatch for 5th test').toBe('index.html\n');
 
         var template4 = '{{#each (regexFindAll testString "jpg|png" flags="")}}{{this}}\n{{/each}}';
-        expect(module.renderHandlebarsTemplate(template4, { testString: 'jumpng-fox.jpg' })).toBe('png\n', 'missmatch for 6th test');
+        expect(module.renderHandlebarsTemplate(template4, { testString: 'jumpng-fox.jpg' }), 'missmatch for 6th test').toBe('png\n');
 
         var template5 = '{{#each (regexFindAll testString "jpg|png" flags="ig")}}{{this}}\n{{/each}}';
-        expect(module.renderHandlebarsTemplate(template5, { testString: 'jumPNG-fox.JPG' })).toBe('PNG\nJPG\n', 'missmatch for 6th test');
+        expect(module.renderHandlebarsTemplate(template5, { testString: 'jumPNG-fox.JPG' }), 'missmatch for 6th test').toBe('PNG\nJPG\n');
       });
 
       it('replace helper', function () {
@@ -1750,9 +1728,8 @@ export function execute (options) {
 
         var template = '{{#replace "_" " "}}{{{string}}}{{/replace}}';
 
-        expect(module.renderHandlebarsTemplate(template, { string: underscoreToWhitespace })).toEqual(
-          'change this table name',
-          'missmatch for 1st test',
+        expect(module.renderHandlebarsTemplate(template, { string: underscoreToWhitespace }), 'missmatch for 1st test').toEqual(
+          'change this table name'
         );
 
         expect(module.renderHandlebarsTemplate('{{#replace "foo" "" flags=""}}{{{string}}}{{/replace}}', { string: 'foo example foo' })).toEqual(
@@ -1773,27 +1750,24 @@ export function execute (options) {
         };
 
         let template = '{{#jsonStringify}}{{{json}}}{{/jsonStringify}}';
-        expect(module.renderHandlebarsTemplate(template, { json: json })).toBe(JSON.stringify(json), 'missmatch for 1st test');
+        expect(module.renderHandlebarsTemplate(template, { json: json }), 'missmatch for 1st test').toBe(JSON.stringify(json));
 
         template = '{{#jsonStringify json}}{{/jsonStringify}}';
-        expect(module.renderHandlebarsTemplate(template, { json: json })).toBe(JSON.stringify(json), 'missmatch for 2nd test');
+        expect(module.renderHandlebarsTemplate(template, { json: json }), 'missmatch for 2nd test').toBe(JSON.stringify(json));
 
         template = '{{#encodeFacet}}{{#jsonStringify}}{{{json}}}{{/jsonStringify}}{{/encodeFacet}}';
-        expect(module.renderHandlebarsTemplate(template, { json: json })).toBe(
-          options.ermRest.encodeFacetString(JSON.stringify(json)),
-          'missmatch for 3rd test',
+        expect(module.renderHandlebarsTemplate(template, { json: json }), 'missmatch for 3rd test').toBe(
+          options.ermRest.encodeFacetString(JSON.stringify(json))
         );
 
         template = '{{#encodeFacet (jsonStringify json)}}{{/encodeFacet}}';
-        expect(module.renderHandlebarsTemplate(template, { json: json })).toBe(
-          options.ermRest.encodeFacetString(JSON.stringify(json)),
-          'missmatch for 4th test',
+        expect(module.renderHandlebarsTemplate(template, { json: json }), 'missmatch for 4th test').toBe(
+          options.ermRest.encodeFacetString(JSON.stringify(json))
         );
 
         template = '{{encodeFacet (jsonStringify json)}}';
-        expect(module.renderHandlebarsTemplate(template, { json: json })).toBe(
-          options.ermRest.encodeFacetString(JSON.stringify(json)),
-          'missmatch for 5th test',
+        expect(module.renderHandlebarsTemplate(template, { json: json }), 'missmatch for 5th test').toBe(
+          options.ermRest.encodeFacetString(JSON.stringify(json))
         );
       });
 
@@ -1801,14 +1775,13 @@ export function execute (options) {
         var string = 'Hello world title case string';
         var template = '{{#toTitleCase}}{{{string}}}{{/toTitleCase}}';
 
-        expect(module.renderHandlebarsTemplate(template, { string: string })).toBe('Hello World Title Case String', 'missmatch for 1st test');
+        expect(module.renderHandlebarsTemplate(template, { string: string }), 'missmatch for 1st test').toBe('Hello World Title Case String');
 
         var string2 = 'HellO world miXed case titleCase string';
         var template2 = '{{#toTitleCase}}{{{string}}}{{/toTitleCase}}';
 
-        expect(module.renderHandlebarsTemplate(template2, { string: string2 })).toBe(
-          'HellO World MiXed Case TitleCase String',
-          'missmatch for 2nd test',
+        expect(module.renderHandlebarsTemplate(template2, { string: string2 }), 'missmatch for 2nd test').toBe(
+          'HellO World MiXed Case TitleCase String'
         );
       });
 
@@ -1816,10 +1789,10 @@ export function execute (options) {
         var map = { id1: true, id2: 'alpha', id3: 123 };
         var template = '{{lookup map id}}';
 
-        expect(module.renderHandlebarsTemplate('boolean: ' + template, { map: map, id: 'id1' })).toBe('boolean: true', 'missmatch for 1st test');
-        expect(module.renderHandlebarsTemplate('string: ' + template, { map: map, id: 'id2' })).toBe('string: alpha', 'missmatch for 2nd test');
-        expect(module.renderHandlebarsTemplate('integer: ' + template, { map: map, id: 'id3' })).toBe('integer: 123', 'missmatch for 3rd test');
-        expect(module.renderHandlebarsTemplate('undefined: ' + template, { map: map, id: 'id4' })).toBe('undefined: ', 'missmatch for 4th test');
+        expect(module.renderHandlebarsTemplate('boolean: ' + template, { map: map, id: 'id1' }), 'missmatch for 1st test').toBe('boolean: true');
+        expect(module.renderHandlebarsTemplate('string: ' + template, { map: map, id: 'id2' }), 'missmatch for 2nd test').toBe('string: alpha');
+        expect(module.renderHandlebarsTemplate('integer: ' + template, { map: map, id: 'id3' }), 'missmatch for 3rd test').toBe('integer: 123');
+        expect(module.renderHandlebarsTemplate('undefined: ' + template, { map: map, id: 'id4' }), 'missmatch for 4th test').toBe('undefined: ');
       });
 
       it('suppressed default helper log', function () {
@@ -1927,16 +1900,16 @@ export function execute (options) {
             }
           }
         }).then(() => {
-          expect(module.renderHandlebarsTemplate('{{$site_var.site_name}}', {})).toBe('ISRD', 'test 01');
-          expect(module.renderHandlebarsTemplate('{{#each $site_var.array}}{{{this}}}{{/each}}', {})).toBe('abc', 'test 02');
-          expect(module.renderHandlebarsTemplate('{{#each $site_var.array-w-objects}}{{{this.name}}}{{/each}}', {})).toBe('name1name2', 'test 03');
-          expect(module.renderHandlebarsTemplate('{{{ $site_var.multi-level.level1.level2.level3 }}}', {})).toBe('deep-value', 'test 04');
+          expect(module.renderHandlebarsTemplate('{{$site_var.site_name}}', {}), 'test 01').toBe('ISRD');
+          expect(module.renderHandlebarsTemplate('{{#each $site_var.array}}{{{this}}}{{/each}}', {}), 'test 02').toBe('abc');
+          expect(module.renderHandlebarsTemplate('{{#each $site_var.array-w-objects}}{{{this.name}}}{{/each}}', {}), 'test 03').toBe('name1name2');
+          expect(module.renderHandlebarsTemplate('{{{ $site_var.multi-level.level1.level2.level3 }}}', {}), 'test 04').toBe('deep-value');
 
 
-          expect(module.renderHandlebarsTemplate('{{{$site_var.groups.testers}}}', {})).toBe(ISRD_TESTERS_GROUP_ID, 'test 05');
+          expect(module.renderHandlebarsTemplate('{{{$site_var.groups.testers}}}', {}), 'test 05').toBe(ISRD_TESTERS_GROUP_ID);
           if (!process.env.CI) {
-            expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl $site_var.groups.testers)}}in{{else}}out{{/if}}', {})).toBe('in', 'test 06');
-            expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl $site_var.groups.group2)}}in{{else}}out{{/if}}', {})).toBe('out', 'test 07');
+            expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl $site_var.groups.testers)}}in{{else}}out{{/if}}', {}), 'test 06').toBe('in');
+            expect(module.renderHandlebarsTemplate('{{#if (isUserInAcl $site_var.groups.group2)}}in{{else}}out{{/if}}', {}), 'test 07').toBe('out');
           }
 
           // reset the client config
@@ -2066,9 +2039,9 @@ export function execute (options) {
 
         handlebarTemplateCases.forEach(function (ex) {
           var template = module.renderHandlebarsTemplate(ex.template, obj);
-          expect(template).toBe(ex.after_mustache, 'For template => ' + ex.template);
+          expect(template, 'For template => ' + ex.template).toBe(ex.after_mustache);
           var html = printMarkdown(template);
-          expect(html).toBe(ex.after_render + '\n', 'For template => ' + ex.template);
+          expect(html, 'For template => ' + ex.template).toBe(ex.after_render + '\n');
         });
       });
     });

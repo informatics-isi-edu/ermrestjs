@@ -36,17 +36,17 @@ exports.execute = function (options) {
         var mdComment = { isHTML: true, value: '<p><strong>comment</strong></p>\n', unformatted: '**comment**', displayMode: 'tooltip' };
 
         var checkLocation = function (objName, obj, path) {
-            expect(obj).toBeDefined(objName + " was not defined.");
-            expect(obj.service).toBe(options.url, objName + " service missmatch.");
-            expect(obj.catalog.id).toBe(catID, objName + " catalog missmatch.");
-            expect(obj.path).toBe(path, objName + " path missmatch.");
+            expect(obj, objName + " was not defined.").toBeDefined();
+            expect(obj.service, objName + " service missmatch.").toBe(options.url);
+            expect(obj.catalog.id, objName + " catalog missmatch.").toBe(catID);
+            expect(obj.path, objName + " path missmatch.").toBe(path);
         };
 
         var checkColumn = function (objName, obj, term, displayname, typeName, comment, sortable) {
-            expect(obj).toBeDefined(objName + " column was undefined.");
-            expect(obj.term).toBe(term, objName + " term missmatch");
-            expect(obj.displayname.value).toBe(displayname, objName + " displayname missmatch");
-            expect(obj.type.name).toBe(typeName, objName + " type missmatch");
+            expect(obj, objName + " column was undefined.").toBeDefined();
+            expect(obj.term, objName + " term missmatch").toBe(term);
+            expect(obj.displayname.value, objName + " displayname missmatch").toBe(displayname);
+            expect(obj.type.name, objName + " type missmatch").toBe(typeName);
             if (typeof comment === 'string') {
                 comment = {
                     isHTML: false,
@@ -55,13 +55,13 @@ exports.execute = function (options) {
                     displayMode: 'tooltip'
                 }
             }
-            expect(obj.comment).toEqual(comment, objName + " comment missmatch");
-            expect(obj.sortable).toBe(sortable, objName + " sortable missmatch");
+            expect(obj.comment, objName + " comment missmatch").toEqual(comment);
+            expect(obj.sortable, objName + " sortable missmatch").toBe(sortable);
         };
 
         var checkReference = function (objName, obj, location) {
-            expect(obj).toBeDefined(objName + " is not defined.");
-            expect(obj.location).toBe(location, objName + " location missmatch.");
+            expect(obj, objName + " is not defined.").toBeDefined();
+            expect(obj.location, objName + " location missmatch.").toBe(location);
         };
 
         beforeAll(function () {
@@ -89,64 +89,64 @@ exports.execute = function (options) {
             });
 
             it ("search related attributes are correct.", function () {
-                expect(loc.searchObject).toBeUndefined("searchObject was defined.");
-                expect(loc.searchTerm).toBeUndefined("searchTerm was defined.");
-                expect(loc.searchColumn).toBeUndefined("searchColumn was defined.");
-                expect(loc.searchFilter).toBeUndefined("searchFilter was defined.");
+                expect(loc.searchObject, "searchObject was defined.").toBeUndefined();
+                expect(loc.searchTerm, "searchTerm was defined.").toBeUndefined();
+                expect(loc.searchColumn, "searchColumn was defined.").toBeUndefined();
+                expect(loc.searchFilter, "searchFilter was defined.").toBeUndefined();
 
-                expect(locWithModifiers.searchTerm).toBe("test", "searchTerm missmatch.");
-                expect(locWithModifiers.searchColumn).toBe("col", "searchColumn missmatch.");
-                expect(locWithModifiers.searchFilter).toBe("col::ciregexp::test", "searchFilter missmatch.");
+                expect(locWithModifiers.searchTerm, "searchTerm missmatch.").toBe("test");
+                expect(locWithModifiers.searchColumn, "searchColumn missmatch.").toBe("col");
+                expect(locWithModifiers.searchFilter, "searchFilter missmatch.").toBe("col::ciregexp::test");
             });
 
             it ("sorting related attributes are correct.", function () {
-                expect(loc.sortObject).toBeUndefined("sortObject was defined.");
+                expect(loc.sortObject, "sortObject was defined.").toBeUndefined();
 
-                expect(locWithModifiers.sortObject[0]).toEqual({"column": "alias"}, "sortObject undefined for locWithModifiers");
+                expect(locWithModifiers.sortObject[0], "sortObject undefined for locWithModifiers").toEqual({"column": "alias"});
             });
 
             it ("paging related attributes are correct.", function () {
-                expect(loc.beforeObject).toBeUndefined("beforeObject was defined.");
-                expect(loc.afterObject).toBeUndefined("afterObject was defined.");
-                expect(loc.paging).toBeUndefined("sort was defined.");
+                expect(loc.beforeObject, "beforeObject was defined.").toBeUndefined();
+                expect(loc.afterObject, "afterObject was defined.").toBeUndefined();
+                expect(loc.paging, "sort was defined.").toBeUndefined();
 
                 expect(locWithModifiers.paging).toBe("@before(20)");
             });
 
             it ("changeSearchTerm returns a new object with new search attributes.", function () {
                 var newLoc = loc.changeSearchTerm("newTerm");
-                expect(loc).not.toBe(newLoc, "Didn't return a new object.");
-                expect(loc.searchObject).toBeUndefined("changed original object.");
-                expect(newLoc.searchTerm).toBe("newTerm", "searchTerm missmatch");
-                expect(newLoc.searchColumn).toBe(loc.searchColumn, "searchColumn missmatch");
+                expect(loc, "Didn't return a new object.").not.toBe(newLoc);
+                expect(loc.searchObject, "changed original object.").toBeUndefined();
+                expect(newLoc.searchTerm, "searchTerm missmatch").toBe("newTerm");
+                expect(newLoc.searchColumn, "searchColumn missmatch").toBe(loc.searchColumn);
             });
 
             describe ("changeSort, ", function () {
                 it ("returns a new object with new sorting attributes.", function () {
                     var newLoc = loc.changeSort([{"column": "col", "descending": true}]);
-                    expect(loc).not.toBe(newLoc, "Didn't return a new object.");
-                    expect(loc.sortObject).toBeUndefined("changed original object.");
-                    expect(newLoc.sortObject[0]).toEqual({"column": "col", "descending": true}, "sortObject missmatch");
+                    expect(loc, "Didn't return a new object.").not.toBe(newLoc);
+                    expect(loc.sortObject, "changed original object.").toBeUndefined();
+                    expect(newLoc.sortObject[0], "sortObject missmatch").toEqual({"column": "col", "descending": true});
                 });
 
                 it ("should remove all the pagings.", function () {
                     var newLoc = locWithModifiers.changeSort([{"column": "col", "descending": true}]);
-                    expect(locWithModifiers).not.toBe(newLoc, "Didn't return a new object.");
-                    expect(locWithModifiers.sortObject[0]).toEqual({"column": "alias"},"changed original object.");
-                    expect(locWithModifiers.beforeObject).toBeDefined("changed original before.");
-                    expect(locWithModifiers.afterObject).toBeDefined("changed original after.");
-                    expect(newLoc.sortObject[0]).toEqual({"column": "col", "descending": true}, "sortObject missmatch.");
-                    expect(newLoc.beforeObject).toBeUndefined("didn't remove before.");
-                    expect(newLoc.afterObject).toBeUndefined("didn't remove after.");
+                    expect(locWithModifiers, "Didn't return a new object.").not.toBe(newLoc);
+                    expect(locWithModifiers.sortObject[0], "changed original object.").toEqual({"column": "alias"});
+                    expect(locWithModifiers.beforeObject, "changed original before.").toBeDefined();
+                    expect(locWithModifiers.afterObject, "changed original after.").toBeDefined();
+                    expect(newLoc.sortObject[0], "sortObject missmatch.").toEqual({"column": "col", "descending": true});
+                    expect(newLoc.beforeObject, "didn't remove before.").toBeUndefined();
+                    expect(newLoc.afterObject, "didn't remove after.").toBeUndefined();
                 });
             });
 
             it ("changePage returns a new object with new paging attributes.", function () {
                 var newLoc = loc.changePage(["1"], null);
-                expect(loc).not.toBe(newLoc, "Didn't return a new object.");
-                expect(loc.afterObject).toBeUndefined("changed oridingal object sort.");
-                expect(newLoc.paging).toBe("@after(1)", "paging missmatch.");
-                expect(newLoc.afterObject).toEqual(["1"], "afterObject missmatch.");
+                expect(loc, "Didn't return a new object.").not.toBe(newLoc);
+                expect(loc.afterObject, "changed oridingal object sort.").toBeUndefined();
+                expect(newLoc.paging, "paging missmatch.").toBe("@after(1)");
+                expect(newLoc.afterObject, "afterObject missmatch.").toEqual(["1"]);
             });
         });
 
@@ -204,9 +204,9 @@ exports.execute = function (options) {
 
             describe ("toString, ", function () {
                 it ("if column has an alias, should return alias:=term.", function () {
-                    expect(keyColInvisible.toString()).toBe("alias:=invis_col", "keyColInvisible toString missmatch.");
-                    expect(aggColVisible.toString()).toBe("c2:=cnt(*)", "aggColVisible toString missmatch.");
-                    expect(aggColInvisible.toString()).toBe("c3:=cnt_d(col)", "aggColInvisible toString missmatch.");
+                    expect(keyColInvisible.toString(), "keyColInvisible toString missmatch.").toBe("alias:=invis_col");
+                    expect(aggColVisible.toString(), "aggColVisible toString missmatch.").toBe("c2:=cnt(*)");
+                    expect(aggColInvisible.toString(), "aggColInvisible toString missmatch.").toBe("c3:=cnt_d(col)");
                 });
 
                 it ("otherwise should return the term.", function() {
@@ -216,9 +216,9 @@ exports.execute = function (options) {
 
             describe ("name, ", function () {
                 it ("if column has an alias, should return the alias.", function () {
-                    expect(keyColInvisible.name).toBe("alias", "keyColInvisible name missmatch.");
-                    expect(aggColVisible.name).toBe("c2", "aggColVisible name missmatch.");
-                    expect(aggColInvisible.name).toBe("c3", "aggColInvisible name missmatch.");
+                    expect(keyColInvisible.name, "keyColInvisible name missmatch.").toBe("alias");
+                    expect(aggColVisible.name, "aggColVisible name missmatch.").toBe("c2");
+                    expect(aggColInvisible.name, "aggColInvisible name missmatch.").toBe("c3");
                 });
 
                 it ("otherwise should return the term.", function () {
@@ -229,30 +229,30 @@ exports.execute = function (options) {
             describe ("formatvalue, ", function () {
                 var val;
                 it ("if data is null or undefined should return `null`.", function () {
-                    expect(keyColVisible.formatvalue(undefined)).toBe(null, "undefined missmatch.");
-                    expect(keyColVisible.formatvalue(null)).toBe(null, "null missmatch.");
+                    expect(keyColVisible.formatvalue(undefined), "undefined missmatch.").toBe(null);
+                    expect(keyColVisible.formatvalue(null), "null missmatch.").toBe(null);
                 });
 
                 it ("if baseColumn is defined, should honor the annotation defined on it.", function () {
-                    expect(keyColVisible2.formatvalue(true, "compact")).toBe("YES", "missmatch for compact");
-                    expect(keyColVisible2.formatvalue(true, "detailed")).toBe("true", "missmatch for detailed");
+                    expect(keyColVisible2.formatvalue(true, "compact"), "missmatch for compact").toBe("YES");
+                    expect(keyColVisible2.formatvalue(true, "detailed"), "missmatch for detailed").toBe("true");
                 });
 
                 it ("otherwise should format the value.", function () {
-                    expect(keyColVisible.formatvalue("*markdown*")).toBe("*markdown*", "keyColVisible missmatch.");
-                    expect(keyColInvisible.formatvalue("some text")).toBe("some text", "keyColInvisible missmatch.");
-                    expect(aggColVisible.formatvalue(1231)).toBe("1,231", "aggColVisible missmatch.");
+                    expect(keyColVisible.formatvalue("*markdown*"), "keyColVisible missmatch.").toBe("*markdown*");
+                    expect(keyColInvisible.formatvalue("some text"), "keyColInvisible missmatch.").toBe("some text");
+                    expect(aggColVisible.formatvalue(1231), "aggColVisible missmatch.").toBe("1,231");
                 });
             });
 
             describe ("formatPresentation, ", function () {
                 it ("if column type is markdown should return render it.", function () {
-                    expect(keyColVisible.formatPresentation({"col": "*markdown*"}).value).toBe("<em>markdown</em>", "keyColVisible missmatch.");
+                    expect(keyColVisible.formatPresentation({"col": "*markdown*"}).value, "keyColVisible missmatch.").toBe("<em>markdown</em>");
                 });
 
                 it ("otherwise return the formatted data.", function () {
-                    expect(keyColVisible2.formatPresentation({"col_w_pre_format": false}, "compact/select").value).toBe("NO", "keyColVisible2 missmatch.");
-                    expect(keyColInvisible.formatPresentation({"alias": "some text"}).value).toBe("some text", "keyColInvisible missmatch.");
+                    expect(keyColVisible2.formatPresentation({"col_w_pre_format": false}, "compact/select").value, "keyColVisible2 missmatch.").toBe("NO");
+                    expect(keyColInvisible.formatPresentation({"alias": "some text"}).value, "keyColInvisible missmatch.").toBe("some text");
                 });
             });
         });
@@ -295,9 +295,9 @@ exports.execute = function (options) {
             });
 
             it ("table should be the source table.", function () {
-                expect(ref.table).toBeUndefined(".table property when not present should be undefined");
-                expect(refWithModifiers.table).toBe(table, ".table is not the expected table");
-                expect(refColumnOrder.table).toBeNull(".table property when set as 'null' is not 'null'");
+                expect(ref.table, ".table property when not present should be undefined").toBeUndefined();
+                expect(refWithModifiers.table, ".table is not the expected table").toBe(table);
+                expect(refColumnOrder.table, ".table property when set as 'null' is not 'null'").toBeNull();
             });
 
             it ("columns should return visible columns.", function () {
@@ -322,14 +322,12 @@ exports.execute = function (options) {
             });
 
             it ("uri should return a complete uri to the data.", function () {
-                expect(ref.uri).toBe(
-                    mainTableBaseUri + "/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)",
-                    "ref uri missmatch."
+                expect(ref.uri, "ref uri missmatch.").toBe(
+                    mainTableBaseUri + "/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)"
                 );
 
-                expect(refWithModifiers.uri).toBe(
-                    mainTableBaseUri + "/col::ciregexp::test/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)@sort(alias)@before(20)",
-                    "refWithModifiers uri missmatch."
+                expect(refWithModifiers.uri, "refWithModifiers uri missmatch.").toBe(
+                    mainTableBaseUri + "/col::ciregexp::test/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)@sort(alias)@before(20)"
                 );
             });
 
@@ -346,33 +344,31 @@ exports.execute = function (options) {
                 var unfilteredUri = mainTableBaseUri + "/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)";
                 var unfilteredPath = mainTableBasePath + "/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)";
 
-                expect(unfilteredRef.location).toEqual(loc, "unfilteredRef location mismatch.");
-                expect(unfilteredRef._catalog).toBe(options.catalog, "unfilteredRef catalog mismatch.");
-                expect(unfilteredRef.table).toBe(table, "unfilteredRef table missmatch.");
+                expect(unfilteredRef.location, "unfilteredRef location mismatch.").toEqual(loc);
+                expect(unfilteredRef._catalog, "unfilteredRef catalog mismatch.").toBe(options.catalog);
+                expect(unfilteredRef.table, "unfilteredRef table missmatch.").toBe(table);
 
                 // uri and ermrestPath should not have modifiers on it
-                expect(unfilteredRef.uri).toBe(unfilteredUri, "unfilteredRef uri mismatch.");
-                expect(unfilteredRef.ermrestPath).toBe(unfilteredPath, "unfilteredRef ermrestPath mismatch.");
+                expect(unfilteredRef.uri, "unfilteredRef uri mismatch.").toBe(unfilteredUri);
+                expect(unfilteredRef.ermrestPath, "unfilteredRef ermrestPath mismatch.").toBe(unfilteredPath);
 
                 // sort object should be empty
-                expect(unfilteredRef.ermrestSortObject).toEqual([], "unfilteredRef sortObject mismatch");
+                expect(unfilteredRef.ermrestSortObject, "unfilteredRef sortObject mismatch").toEqual([]);
             });
 
             it("ermrestPath should return the path.", function () {
-                expect(ref.ermrestPath).toBe(
-                    mainTableBasePath + "/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)",
-                    "ref uri missmatch."
+                expect(ref.ermrestPath, "ref uri missmatch.").toBe(
+                    mainTableBasePath + "/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)"
                 );
 
-                expect(refWithModifiers.ermrestPath).toBe(
-                    mainTableBasePath + "/col::ciregexp::test/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)@sort(alias)@before(20)",
-                    "refWithModifiers uri missmatch."
+                expect(refWithModifiers.ermrestPath, "refWithModifiers uri missmatch.").toBe(
+                    mainTableBasePath + "/col::ciregexp::test/col,alias:=invis_col,col_w_pre_format;c2:=cnt(*),c3:=cnt_d(col)@sort(alias)@before(20)"
                 );
             });
 
             it ("ermrestSortObject should return the sort object that will be used for ermest.", function () {
-                expect(ref.ermrestSortObject).toEqual([], "sortObject missmatch for ref");
-                expect(refWithModifiers.ermrestSortObject).toEqual([{ column: 'alias', descending: false, term: 'invis_col' }], "sortObject missmatch for ref with modifiers");
+                expect(ref.ermrestSortObject, "sortObject missmatch for ref").toEqual([]);
+                expect(refWithModifiers.ermrestSortObject, "sortObject missmatch for ref with modifiers").toEqual([{ column: 'alias', descending: false, term: 'invis_col' }]);
             });
 
             describe("sort, ", function () {
@@ -435,9 +431,9 @@ exports.execute = function (options) {
 
                 it ("should return a new reference with new searchTerm.", function () {
                     var newRef = refWithModifiers.search("new search");
-                    expect(newRef).not.toBe(refWithModifiers, "reference didn't change");
-                    expect(refWithModifiers.location.searchTerm).toBe("test", "main reference changed.");
-                    expect(newRef.location.searchTerm).toBe("new search", "searchTerm didn't change.");
+                    expect(newRef, "reference didn't change").not.toBe(refWithModifiers);
+                    expect(refWithModifiers.location.searchTerm, "main reference changed.").toBe("test");
+                    expect(newRef.location.searchTerm, "searchTerm didn't change.").toBe("new search");
                 });
             });
 
@@ -469,11 +465,11 @@ exports.execute = function (options) {
                 it ("should return a page object.", function (done) {
                     refWithModifiers.read(2).then(function (response) {
                         page = response;
-                        expect(page).toBeDefined("page was not defined.");
+                        expect(page, "page was not defined.").toBeDefined();
                         return refColumnOrderSorted.read(2);
                     }).then(function (response2) {
                         pageColumnOrder = response2;
-                        expect(pageColumnOrder).toBeDefined("page with order was not defined.");
+                        expect(pageColumnOrder, "page with order was not defined.").toBeDefined();
                         done();
                     }).catch(function (err) {
                         console.log(err);
@@ -485,19 +481,19 @@ exports.execute = function (options) {
                     describe("next, ", function () {
                         it ("should return a new reference with paging options.", function () {
                             var newRef = page.next;
-                            expect(newRef).toBeDefined("reference was not defined");
-                            expect(newRef.location.paging).toBe("@after(19)", "paging missmatch.");
+                            expect(newRef, "reference was not defined").toBeDefined();
+                            expect(newRef.location.paging, "paging missmatch.").toBe("@after(19)");
                         });
 
                         it ("should handle when sort is based on a column with column-order.", function (done) {
                             var newRef = pageColumnOrder.next;
-                            expect(newRef).toBeDefined("reference was not defined");
-                            expect(newRef.ermrestPath).toEqual("agref_schema:main/0:=col_w_column_order,1:=col_w_column_order_false,3:=order_col,4:=col;2:=cnt(*)@sort(3,4::desc::)@after(02,%2A%2Atwo%2A%2A)", "ermrestPath missmatch for page.next.");
+                            expect(newRef, "reference was not defined").toBeDefined();
+                            expect(newRef.ermrestPath, "ermrestPath missmatch for page.next.").toEqual("agref_schema:main/0:=col_w_column_order,1:=col_w_column_order_false,3:=order_col,4:=col;2:=cnt(*)@sort(3,4::desc::)@after(02,%2A%2Atwo%2A%2A)");
 
                             newRef.read(2).then(function (p) {
                                 nextReferenceColumnOrder = p.next;
-                                expect(nextReferenceColumnOrder).toBeDefined("reference.next was not defined");
-                                expect(nextReferenceColumnOrder.ermrestPath).toEqual("agref_schema:main/0:=col_w_column_order,1:=col_w_column_order_false,3:=order_col,4:=col;2:=cnt(*)@sort(3,4::desc::)@after(04,%2A%2Afour%2A%2A)", "ermrestPath missmatch for page.next.next.");
+                                expect(nextReferenceColumnOrder, "reference.next was not defined").toBeDefined();
+                                expect(nextReferenceColumnOrder.ermrestPath, "ermrestPath missmatch for page.next.next.").toEqual("agref_schema:main/0:=col_w_column_order,1:=col_w_column_order_false,3:=order_col,4:=col;2:=cnt(*)@sort(3,4::desc::)@after(04,%2A%2Afour%2A%2A)");
                                 done();
                             }).catch(function (err) {
                                 done.fail(err);
@@ -509,15 +505,15 @@ exports.execute = function (options) {
 
                         it ("should return a new reference with paging options.", function () {
                             var newRef = page.previous;
-                            expect(newRef).toBeDefined("reference was not defined");
-                            expect(newRef.location.paging).toBe("@before(18)", "paging missmatch.");
+                            expect(newRef, "reference was not defined").toBeDefined();
+                            expect(newRef.location.paging, "paging missmatch.").toBe("@before(18)");
                         });
 
                         it ("should handle when sort is based on a column with column-order.", function (done) {
                             nextReferenceColumnOrder.read(2).then(function (p) {
                                 var newRef = p.previous;
-                                expect(newRef).toBeDefined("reference was not defined");
-                                expect(newRef.ermrestPath).toBe("agref_schema:main/0:=col_w_column_order,1:=col_w_column_order_false,3:=order_col,4:=col;2:=cnt(*)@sort(3,4::desc::)@before(05,%2A%2Afive%2A%2A)", "paging missmatch.");
+                                expect(newRef, "reference was not defined").toBeDefined();
+                                expect(newRef.ermrestPath, "paging missmatch.").toBe("agref_schema:main/0:=col_w_column_order,1:=col_w_column_order_false,3:=order_col,4:=col;2:=cnt(*)@sort(3,4::desc::)@before(05,%2A%2Afive%2A%2A)");
                                 done();
                             }).catch(function (err) {
                                 done.fail(err);
@@ -527,8 +523,8 @@ exports.execute = function (options) {
 
                     it ("tuples should return an array of tuples.", function () {
                         tuples = page.tuples;
-                        expect(tuples).toBeDefined("tupels was not defined");
-                        expect(tuples.length).toBe(2, "length missmatch.");
+                        expect(tuples, "tupels was not defined").toBeDefined();
+                        expect(tuples.length, "length missmatch.").toBe(2);
                     });
 
                     describe("tuple, ", function () {
@@ -548,18 +544,18 @@ exports.execute = function (options) {
 
                         it ("data should return the raw data.", function () {
                             var data = tuples[0].data;
-                            expect(data.col).toEqual("**test2**", "col data missmatch.");
-                            expect(data.alias).toEqual("18", "alias data missmatch.");
-                            expect(data.col_w_pre_format).toEqual(true, "col_w_pre_format data missmatch.");
-                            expect(data.c2).toEqual(2, "c2 data missmatch.");
-                            expect(data.c3).toEqual(1, "c3 data missmatch.");
+                            expect(data.col, "col data missmatch.").toEqual("**test2**");
+                            expect(data.alias, "alias data missmatch.").toEqual("18");
+                            expect(data.col_w_pre_format, "col_w_pre_format data missmatch.").toEqual(true);
+                            expect(data.c2, "c2 data missmatch.").toEqual(2);
+                            expect(data.c3, "c3 data missmatch.").toEqual(1);
                         });
 
                         it ("displayname should return rowname based on visible key columns.", function () {
                             var disp = tuples[0].displayname;
-                            expect(disp.value).toBe("<strong>test2</strong>:YES", "value missmatch.");
-                            expect(disp.unformatted).toBe("**test2**:YES", "unformatted missmatch.");
-                            expect(disp.isHTML).toBe(true, "isHTML missmatch.");
+                            expect(disp.value, "value missmatch.").toBe("<strong>test2</strong>:YES");
+                            expect(disp.unformatted, "unformatted missmatch.").toBe("**test2**:YES");
+                            expect(disp.isHTML, "isHTML missmatch.").toBe(true);
                         });
 
                         describe("uniqueId, ", function () {
@@ -569,9 +565,9 @@ exports.execute = function (options) {
 
                             it ("should return null if any of the key columns are null.", function (done) {
                                 refWithModifiers.sort([{"column": "alias", "descending": false}]).read(7).then(function (page) {
-                                    expect(page).toBeDefined("page was not defined.");
-                                    expect(page.length).toBe(7, "page length missmatch");
-                                    expect(page.tuples[6].uniqueId).toBe(null, "uniqueId missmatch.");
+                                    expect(page, "page was not defined.").toBeDefined();
+                                    expect(page.length, "page length missmatch").toBe(7);
+                                    expect(page.tuples[6].uniqueId, "uniqueId missmatch.").toBe(null);
                                     done();
                                 }).catch(function (err) {
                                     console.log(err);
@@ -613,8 +609,8 @@ exports.execute = function (options) {
 
                 checkColumn("Column: col", unicodeCol, encodedCol, decodedCol, "text", "comment", true);
 
-                expect(unicodeID.name).toBe(decodedID, "unicodeID name missmatch.");
-                expect(unicodeCol.name).toBe(decodedCol, "unicodeCol name missmatch.");
+                expect(unicodeID.name, "unicodeID name missmatch.").toBe(decodedID);
+                expect(unicodeCol.name, "unicodeCol name missmatch.").toBe(decodedCol);
             });
 
             describe ("Reference, ", function () {
@@ -639,16 +635,16 @@ exports.execute = function (options) {
 
                 it ("search, should return a new reference with new searchTerm.", function () {
                     var newRef = unicodeRef.search("new search");
-                    expect(newRef).not.toBe(unicodeRef, "reference didn't change");
-                    expect(unicodeRef.location.searchTerm).toBe("test", "main reference changed.");
-                    expect(newRef.location.searchTerm).toBe("new search", "searchTerm didn't change.");
+                    expect(newRef, "reference didn't change").not.toBe(unicodeRef);
+                    expect(unicodeRef.location.searchTerm, "main reference changed.").toBe("test");
+                    expect(newRef.location.searchTerm, "searchTerm didn't change.").toBe("new search");
                 });
 
                 it ("read should return the correct values.", function (done) {
                     unicodeRef.read(1).then(function (page) {
-                        expect(page).toBeDefined("page was not defined.");
-                        expect(page.length).toBe(1, "page length missmatch");
-                        expect(page.tuples[0].values).toEqual(["4", "val test 4"], "value missmatch.");
+                        expect(page, "page was not defined.").toBeDefined();
+                        expect(page.length, "page length missmatch").toBe(1);
+                        expect(page.tuples[0].values, "value missmatch.").toEqual(["4", "val test 4"]);
                         done();
                     }).catch(function (err) {
                         console.log(err);

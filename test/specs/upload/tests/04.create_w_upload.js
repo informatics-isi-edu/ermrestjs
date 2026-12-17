@@ -184,7 +184,7 @@ exports.execute = function (options) {
 
                 reference.create(createDataset).then(function (response) {
                     response = response.successful;
-                    expect(response._data.length).toBe(1, "Create data set that was returned is not the right size")
+                    expect(response._data.length, "Create data set that was returned is not the right size").toBe(1)
 
                     var tuples = [];
                     var tupleObj = {
@@ -205,25 +205,25 @@ exports.execute = function (options) {
                     var pageData = response._data[0];
                     var createData = createDataset[0];
 
-                    expect(pageData.key).toBe(createData.key, "Entity key does no match created key");
+                    expect(pageData.key, "Entity key does no match created key").toBe(createData.key);
 
                     // file 1
-                    expect(pageData.file1_uri).toBe(createData.file1_uri, "Entity file1 uri does not match created file1 uri");
-                    expect(pageData.file1_bytes).toBe(createData.file1_bytes, "Entity file1 bytes does not match created file1 bytes");
-                    expect(pageData.file1_MD5).toBe(createData.file1_MD5, "Entity file1 md5 does not match created file1 md5");
-                    expect(pageData.file1_name).toBe(createData.file1_name, "Entity file1 name does not match created file1 name");
+                    expect(pageData.file1_uri, "Entity file1 uri does not match created file1 uri").toBe(createData.file1_uri);
+                    expect(pageData.file1_bytes, "Entity file1 bytes does not match created file1 bytes").toBe(createData.file1_bytes);
+                    expect(pageData.file1_MD5, "Entity file1 md5 does not match created file1 md5").toBe(createData.file1_MD5);
+                    expect(pageData.file1_name, "Entity file1 name does not match created file1 name").toBe(createData.file1_name);
 
                     // file 2
-                    expect(pageData.file2_uri).toBe(createData.file2_uri, "Entity file2 uri does not match created file2 uri");
-                    expect(pageData.file2_bytes).toBe(createData.file2_bytes, "Entity file2 bytes does not match created file2 bytes");
-                    expect(pageData.file2_MD5).toBe(createData.file2_MD5, "Entity file2 md5 does not match created file2 md5");
-                    expect(pageData.file2_name).toBe(createData.file2_name, "Entity file2 name does not match created file2 name");
+                    expect(pageData.file2_uri, "Entity file2 uri does not match created file2 uri").toBe(createData.file2_uri);
+                    expect(pageData.file2_bytes, "Entity file2 bytes does not match created file2 bytes").toBe(createData.file2_bytes);
+                    expect(pageData.file2_MD5, "Entity file2 md5 does not match created file2 md5").toBe(createData.file2_MD5);
+                    expect(pageData.file2_name, "Entity file2 name does not match created file2 name").toBe(createData.file2_name);
 
                     // file 3
-                    expect(pageData.file3_uri).toBe(createData.file3_uri, "Entity file3 uri does not match created file2 uri");
-                    expect(pageData.file3_bytes).toBe(createData.file3_bytes, "Entity file3 bytes does not match created file2 bytes");
-                    expect(pageData.file3_MD5).toBe(createData.file3_MD5, "Entity file3 md5 does not match created file2 md5");
-                    expect(pageData.file3_name).toBe(createData.file3_name, "Entity file3 name does not match created file2 name");
+                    expect(pageData.file3_uri, "Entity file3 uri does not match created file2 uri").toBe(createData.file3_uri);
+                    expect(pageData.file3_bytes, "Entity file3 bytes does not match created file2 bytes").toBe(createData.file3_bytes);
+                    expect(pageData.file3_MD5, "Entity file3 md5 does not match created file2 md5").toBe(createData.file3_MD5);
+                    expect(pageData.file3_name, "Entity file3 name does not match created file2 name").toBe(createData.file3_name);
 
                     done();
                 }).catch(function (error) {

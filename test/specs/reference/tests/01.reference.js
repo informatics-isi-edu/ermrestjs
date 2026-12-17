@@ -78,7 +78,7 @@ exports.execute = function (options) {
           .then(function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           })
@@ -176,11 +176,11 @@ exports.execute = function (options) {
 
         var addFacetsRef = reference.addFacets(andFilters);
         // checks to see if original reference is unchanged
-        expect(reference.location.facets).not.toBeDefined('reference has facets');
+        expect(reference.location.facets, 'reference has facets').not.toBeDefined();
 
-        expect(addFacetsRef.location.facets).toBeDefined('addFacetRef does NOT have facets');
-        expect(addFacetsRef.location.facets.andFilters.length).toBe(1, 'and filters length is not what we expected');
-        expect(addFacetsRef.uri.indexOf('*::facets::')).toBeGreaterThan(-1, 'facets blob not present in url');
+        expect(addFacetsRef.location.facets, 'addFacetRef does NOT have facets').toBeDefined();
+        expect(addFacetsRef.location.facets.andFilters.length, 'and filters length is not what we expected').toBe(1);
+        expect(addFacetsRef.uri.indexOf('*::facets::'), 'facets blob not present in url').toBeGreaterThan(-1);
 
         var andFilters = [];
         andFilters.push({
@@ -191,10 +191,10 @@ exports.execute = function (options) {
 
         var addFacetsRef2 = addFacetsRef.addFacets(andFilters);
         // checks to see if first reference with added facets is unchanged
-        expect(addFacetsRef.location.facets.andFilters.length).toBe(1, 'and filters length is not what we expected');
+        expect(addFacetsRef.location.facets.andFilters.length, 'and filters length is not what we expected').toBe(1);
 
-        expect(addFacetsRef2.location.facets).toBeDefined('addFacetRef2 does NOT have facets');
-        expect(addFacetsRef2.location.facets.andFilters.length).toBe(2, 'and filters length is not what we expected');
+        expect(addFacetsRef2.location.facets, 'addFacetRef2 does NOT have facets').toBeDefined();
+        expect(addFacetsRef2.location.facets.andFilters.length, 'and filters length is not what we expected').toBe(2);
       });
 
       // Single Entity specific tests
@@ -204,7 +204,7 @@ exports.execute = function (options) {
           .then(function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           })
@@ -234,12 +234,12 @@ exports.execute = function (options) {
       it('tuples should have methods properly defined.', function () {
         expect(tuple.values).toBeDefined();
         expect(tuple.isHTML).toBeDefined();
-        expect(tuple.displayname).toEqual(jasmine.any(Object), 'tuple.displayname is not an object');
-        expect(tuple.displayname.value).toBe('Hank', 'tuple.displayname.value is incorrect');
+        expect(tuple.displayname, 'tuple.displayname is not an object').toEqual(expect.anyNonNullObject());
+        expect(tuple.displayname.value, 'tuple.displayname.value is incorrect').toBe('Hank');
         var rid = options.entities[schemaName][tableName].filter(function (e) {
           return e.id == '9000';
         })[0].RID;
-        expect(tuple.uniqueId).toBe(rid, 'tuple.uniqueId is incorrect');
+        expect(tuple.uniqueId, 'tuple.uniqueId is incorrect').toBe(rid);
       });
 
       it('tuple.copy should create a shallow copy of the tuple except for the data.', function () {
@@ -278,7 +278,7 @@ exports.execute = function (options) {
           .then(function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           })
@@ -300,7 +300,7 @@ exports.execute = function (options) {
           .then(function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           })
@@ -349,7 +349,7 @@ exports.execute = function (options) {
           .then(function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           })
@@ -371,7 +371,7 @@ exports.execute = function (options) {
           .then(function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           })
@@ -436,7 +436,7 @@ exports.execute = function (options) {
             .then(function (response) {
               reference = response;
 
-              expect(reference).toEqual(jasmine.any(Object));
+              expect(reference).toEqual(expect.anyNonNullObject());
 
               done();
             })
@@ -452,7 +452,7 @@ exports.execute = function (options) {
             .then(function (response) {
               page = response;
 
-              expect(page).toEqual(jasmine.any(Object));
+              expect(page).toEqual(expect.anyNonNullObject());
 
               done();
             })
@@ -491,12 +491,12 @@ exports.execute = function (options) {
           .then(function (response) {
             var page = response.successful;
             // the table doesn't define a resultset list, so the result uses the form's context
-            expect(page.reference._context).toEqual('entry/create', 'page reference is not in the correct context.');
-            expect(page.valueContext).toEqual('compact/resultset', 'page value context missmatch.');
-            expect(page._data.length).toBe(expectedData.length, 'data length missmatch.');
+            expect(page.reference._context, 'page reference is not in the correct context.').toEqual('entry/create');
+            expect(page.valueContext, 'page value context missmatch.').toEqual('compact/resultset');
+            expect(page._data.length, 'data length missmatch.').toBe(expectedData.length);
             expectedData.forEach(function (data, i) {
               for (var k in data) {
-                expect(data[k]).toEqual(page._data[i][k], 'data missmatch for row=', i, 'column=', k);
+                expect(data[k], 'data missmatch for row=' + i + ' column=' + k).toEqual(page._data[i][k]);
               }
             });
             done();
@@ -640,12 +640,12 @@ exports.execute = function (options) {
               .create(passedData)
               .then(function (response) {
                 var page = response.successful;
-                expect(page._data.length).toBe(1, 'success page length missmatch.');
-                expect(returnedData(page._data[0])).toEqual(expectedData, 'success data missmatch');
+                expect(page._data.length, 'success page length missmatch.').toBe(1);
+                expect(returnedData(page._data[0]), 'success data missmatch').toEqual(expectedData);
                 return ref.read(1);
               })
               .then(function (newPage) {
-                expect(returnedData(newPage._data[0])).toEqual(expectedData, 'read data missmatch.');
+                expect(returnedData(newPage._data[0]), 'read data missmatch.').toEqual(expectedData);
 
                 done();
               })
