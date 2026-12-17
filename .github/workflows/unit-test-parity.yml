@@ -114,13 +114,7 @@ jobs:
           cd ermrestjs-base
           make dist
           make deps-test
-          export ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-base
-          if [ -f test/jasmine-runner.js ]; then
-            # the base still runs jasmine (step 1 of the vitest migration)
-            node -r ../ermrestjs/test/parity/jasmine-reporter.cts test/jasmine-runner.js || echo "::warning::the base suite had failures"
-          else
-            make test || echo "::warning::the base suite had failures"
-          fi
+          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-base make test || echo "::warning::the base suite had failures"
       - name: Run the branch suite
         run: |
           cd ermrestjs

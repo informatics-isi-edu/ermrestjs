@@ -1,10 +1,10 @@
 /**
- * Compares the parity data of two runs of the suite (written by test/setup/parity.ts, or test/parity/jasmine-reporter.cts
- * for a jasmine run): node test/parity/compare.mts <base dir> <branch dir>
+ * Compares the parity data of two runs of the suite (written by test/setup/parity.ts):
+ * node test/parity/compare.mts <base dir> <branch dir>
  *
  * Tests are matched by name, in run order. A test that exists in only one run is listed as added or removed. A matched
  * test must have the same result (pass, fail, skip) and the same number of assertions. Exits 1 on any difference.
- * Only specs under test/specs are compared (the setup project's own tests exist only on the vitest side).
+ * Only specs under test/specs are compared, not the setup project's own tests.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,7 +17,7 @@ const load = (dir: string): Run => {
   const files: ParityFile[] = readdirSync(dir)
     .filter((name) => name.endsWith('.json'))
     .map((name) => JSON.parse(readFileSync(join(dir, name), 'utf8')) as ParityFile)
-    .filter((data) => data.file === 'jasmine' || data.file.startsWith('test/specs/'))
+    .filter((data) => data.file.startsWith('test/specs/'))
     .sort((a, b) => a.finishedAt - b.finishedAt);
   if (files.length === 0) throw new Error(`no parity data in ${dir}`);
   return {
