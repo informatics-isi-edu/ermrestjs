@@ -1,5 +1,8 @@
 const utils = require('./../../../utils/utilities.js');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var mainEntityUri;
+
 /**
  * All the test cases related to the ReferenceColumn object.
  */

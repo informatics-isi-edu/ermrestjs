@@ -181,15 +181,14 @@ exports.execute = function (options) {
                         "expectedValue": ["4006", "<script>alert();</script>", null, null, null, null, null, '**This is some markdown** with some `code` and a [link](http://www.example.com)', '**Name is :**', "GATCGATCGCGTATT", null, null, null, null, null, null, null]
                         }
                 }
-            var i =0;
-            for(var key in testObjects){
+            // forEach gives each describe its own i and expectedValue: vitest runs describe bodies after this loop has finished
+            Object.keys(testObjects).forEach(function (key, i) {
                 var rowValue = testObjects[key].rowValue;
                 var expectedValue = testObjects[key].expectedValue;
                 describe('Testing for tuple '+ i +" with row values {"+ rowValue + "}", function(){
                     testTupleValidity(i, expectedValue);
                 })
-                i++;
-            }
+            });
         });
 
 

@@ -1,6 +1,8 @@
 var nock = require('nock');
 const { DeferredPromise } = require("../../../utils/utilities.js");
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var catalogId;
 exports.execute = function (options) {
 
   describe('For determining http 401 error behaviour, ', function () {

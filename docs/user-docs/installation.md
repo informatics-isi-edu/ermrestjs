@@ -61,29 +61,15 @@ Even though this command will not deploy the package, during build we will injec
 
 ## Unit Testing
 
-Before running the test cases you need to set the environment variables.
-- `ERMREST_URL`: the URL to the ERMrest service on a (possibly, remote) host.
-- `AUTH_COOKIE`: a primary user cookie valid to the (possibly, remote) host running the ERMrest service.
-- `RESTRICTED_AUTH_COOKIE`: a secondary user cookie valid to the (possibly, remote) host running the ERMrest service.
-
-```sh
-export ERMREST_URL=https://hostname/ermrest
-export AUTH_COOKIE=YOUR_WEBAUTHN_COOKIE
-export RESTRICTED_AUTH_COOKIE=YOUR_SECOND_USER_WEBAUTHN_COOKIE
-```
-
-
-You also need to ensure all dependencies are installed (`make dist` only installed modules needed for build) by running the following:
+Install the test dependencies and build without reinstalling them, set `ERMREST_URL`, `AUTH_COOKIE` and `RESTRICTED_AUTH_COOKIE`, and run the tests:
 
 ```sh
 make deps-test
-```
-
-To execute the tests, run the following command:
-
-```sh
+make dist-wo-deps
 make test
 ```
+
+See [Unit testing](../dev-docs/unit-test.md) for the details.
 
 
 ## More Help

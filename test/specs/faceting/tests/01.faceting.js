@@ -1,3 +1,5 @@
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var refMainFilterOnFK, refWithMinMaxExc, refWithMinExcMaxExc, uri;
 exports.execute = function (options) {
     /*
      * The tables that are used in this test spec:
@@ -1090,7 +1092,7 @@ exports.execute = function (options) {
             });
 
             describe("regarding alternative tables for main table, ", function () {
-                // TODO: We need to rewrite this testcase because of system columns
+                // skipped: fails since system columns were added, and running it needs a change in ermrest-data-utils
                 xit("if main table has an alternative for compact and not for detailed, we should add linkage from main to alternative to all the detailed related entities.", function (done) {
                     options.ermRest.resolve(createURL(tableWAlt)).then(function (ref) {
                         ref = ref.contextualize.compact;
@@ -1135,7 +1137,7 @@ exports.execute = function (options) {
                 it("otherwise, if facet is based on an alternative table, we should discard it.", function (done) {
                     // facet path ends up in an alternative table, but for compact/select we should go to another table
                     // we're not handling this now.
-                    acetObj = { "and": [{ "source": [{ "inbound": ["faceting_schema", "f7_fk1"] }, { "outbound": ["faceting_schema", "f7_detailed_alt_fk1"] }, "id_f8_1"], "choices": ["1"] }] };
+                    facetObj = { "and": [{ "source": [{ "inbound": ["faceting_schema", "f7_fk1"] }, { "outbound": ["faceting_schema", "f7_detailed_alt_fk1"] }, "id_f8_1"], "choices": ["1"] }] };
                     options.ermRest.resolve(createURL(tableWFacetAlt, facetObj)).then(function (ref) {
                         ref = ref.contextualize.compact;
                         expect(ref.facetColumns.length).toBe(2);

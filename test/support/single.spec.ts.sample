@@ -1,0 +1,12 @@
+/**
+ * Copy this file to single.spec.ts (gitignored), pick the test cases and schema configurations to run,
+ * then run `make test-single`.
+ */
+import { runSpec } from '../utils/run-spec';
+import * as column from '../specs/common/tests/02.column.js';
+
+runSpec({
+  description: 'In column, ',
+  testCases: [column],
+  schemaConfigurations: ['/common/conf/common_schema_2.conf.json', '/common/conf/common_schema_1.conf.json'],
+});

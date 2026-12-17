@@ -176,7 +176,7 @@ exports.execute = function(options) {
             describe('.annotations ', function() {
                 it('should return the annotations that are defined in schema.', function() {
                     // defined
-                    var table1_schema1_fks = table1_schema1.foreignKeys;
+                    var table1_schema1_fks = table1_schema1.foreignKeys.all();
                     for (var i = 0; i < table1_schema1_fks.length; i++) {
                         // NOTE: this if statement assumes that only one foreignKey in table1_schema1 has annotation.
                         if (table1_schema1_fks[i].annotations.length()) {
@@ -186,7 +186,7 @@ exports.execute = function(options) {
                             expect(annotation.get("tag:isrd.isi.edu,2016:foreign-key").content).toEqual({
                                 "from_name": "from_name_value",
                                 "to_name": "to_name_value",
-                                "from_comment": "from_comment value",
+                                "from_comment": "from_comment_value",
                                 "from_comment_display": "inline",
                                 "to_comment": "to_comment_value",
                                 "to_comment_display": "inline"
@@ -204,12 +204,10 @@ exports.execute = function(options) {
 
             describe('.key ', function() {
                 it('.key should be properly defined based on schema.', function() {
-                    var fk;
-                    for (var i = 0; i < table1_schema1.foreignKeys; i++) {
-                        fk = table1_schema1.foreignKeys[i];
-                        expect(fk.key.toBeDefined());
+                    table1_schema1.foreignKeys.all().forEach(function (fk) {
+                        expect(fk.key).toBeDefined();
                         expect(fk.key.table.name).toBe("table_2_schema_1");
-                    }
+                    });
                 });
 
                 it('should support multiple schemas.', function() {

@@ -1,0 +1,140 @@
+name: ERMrestJS test parity
+
+# Runs the test suite of this commit and of its merge base with master on the same server, then compares them test by
+# test with test/parity/compare.mts (result and number of assertions). For changes that shouldn't change what the tests
+# check, e.g. the vitest migration and converting a JS test case to TypeScript.
+# Runs on a push whose commit message contains [parity], or manually once this file is on master.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[parity]')
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONWARNINGS: ignore:Unverified HTTPS request
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v6
+        with:
+          path: ermrestjs
+          fetch-depth: 0
+      - name: Checkout the merge base
+        run: |
+          cd ermrestjs
+          base=$(git merge-base origin/master HEAD)
+          echo "Comparing $(git rev-parse --short HEAD) against its merge base $(git rev-parse --short $base)"
+          git worktree add ../ermrestjs-base "$base"
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          # the parity scripts are TypeScript, run directly by node
+          node-version: "26.x"
+      - name: Setup the system
+        run: |
+          sudo timedatectl set-timezone America/Los_Angeles
+          export PATH="$(systemd-path user-binaries):$PATH"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $APT_PACKAGES
+          sudo service postgresql stop || true
+          sudo service postgresql start
+          sudo ln -s /etc/apache2/conf-enabled /etc/apache2/conf.d
+          sudo a2enmod ssl
+          sudo a2ensite default-ssl
+          sudo groupadd -o -g $(id -g www-data) apache
+          echo "python3 version:"
+          sudo python3 --version
+          echo "pip3 version:"
+          sudo pip3 --version
+        env:
+          APT_PACKAGES: >
+            libcurl4-openssl-dev libjson-c-dev
+            python3-psycopg2 python3-pip python3-setuptools python3-ply
+            apache2 apache2-dev ssl-cert libapache2-mod-wsgi-py3 ca-certificates
+            python3-cryptography python3-openssl python3-oauth2client
+            python3-flask python3-requests
+      - name: Install webauthn
+        run: |
+          git clone https://github.com/informatics-isi-edu/webauthn.git
+          cd webauthn
+          sudo useradd -m -r webauthn
+          sudo make testvars
+          sudo make install
+          sudo make deploy
+          sudo bash ./test/ubuntu-travis-setup.sh
+          sudo a2enmod webauthn
+          sudo service apache2 restart
+      - name: Install hatrac
+        run: |
+          git clone https://github.com/informatics-isi-edu/hatrac.git
+          cd hatrac
+          sudo python3 ./setup.py install
+          sudo useradd -m -r hatrac
+          sudo -H -u postgres createuser -d hatrac
+          sudo -H -u postgres psql -c "GRANT webauthn TO hatrac"
+          sudo -H -u hatrac createdb hatrac
+          sudo cp test/hatrac_config.json ~hatrac/
+          sudo -H -u hatrac hatrac-deploy admin
+          sudo su -c 'python3 -c "import hatrac as m;m.sample_httpd_config()"' - hatrac > ../wsgi_hatrac.conf
+          sudo cp ../wsgi_hatrac.conf /etc/apache2/conf.d/wsgi_hatrac.conf
+          sudo mkdir /var/www/hatrac
+          sudo chown hatrac /var/www/hatrac
+      - name: Install ermrest
+        run: |
+          git clone https://github.com/informatics-isi-edu/ermrest.git
+          cd ermrest
+          sudo -H make install PLATFORM=ubuntu1604
+          sudo which ermrest-deploy
+          sudo -H make deploy PLATFORM=ubuntu1604
+          cd ../ermrestjs
+          sudo cp test/ermrest_config.json /home/ermrest/
+          sudo chmod a+r /home/ermrest/ermrest_config.json
+      - name: Install ermrestjs
+        run: |
+          cd ermrestjs
+          sudo make root-install
+      - name: Add tests users
+        run: |
+          sudo -H -u webauthn webauthn2-manage adduser test1
+          sudo -H -u webauthn webauthn2-manage passwd test1 dummypassword
+          sudo -H -u webauthn webauthn2-manage addattr admin
+          sudo -H -u webauthn webauthn2-manage assign test1 admin
+          sudo -H -u webauthn webauthn2-manage adduser test2
+          sudo -H -u webauthn webauthn2-manage passwd test2 dummypassword
+      - name: Restart apache
+        run: |
+          sudo service apache2 restart
+      - name: Run the base suite
+        run: |
+          cd ermrestjs-base
+          make dist
+          make deps-test
+          status=0
+          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-base make test || status=$?
+          echo "base_status=$status" >> "$GITHUB_ENV"
+      - name: Run the branch suite
+        run: |
+          cd ermrestjs
+          make deps-test
+          status=0
+          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-branch make test || status=$?
+          echo "branch_status=$status" >> "$GITHUB_ENV"
+      - name: Compare
+        run: |
+          set -o pipefail
+          status=0
+          node ermrestjs/test/parity/compare.mts "$RUNNER_TEMP/parity-base" "$RUNNER_TEMP/parity-branch" | tee comparison.txt || status=$?
+          {
+            echo '### Test parity with the merge base'
+            echo "base suite exit code: $base_status, branch suite exit code: $branch_status"
+            echo '```'; cat comparison.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # the comparison is published either way; any failed run fails the job
+          if [ "$base_status" != 0 ]; then echo "::error::the base suite failed (exit code $base_status)"; status=1; fi
+          if [ "$branch_status" != 0 ]; then echo "::error::the branch suite failed (exit code $branch_status)"; status=1; fi
+          exit $status

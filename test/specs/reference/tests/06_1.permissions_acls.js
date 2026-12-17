@@ -1,5 +1,7 @@
 var utils = require("../../../utils/utilities.js");
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var p;
 exports.execute = (options) => {
 
     var setCatalogAcls = function (done, uri, catalogId, acls, cb, userCookie) {

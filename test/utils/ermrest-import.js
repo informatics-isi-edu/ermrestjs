@@ -1,4 +1,5 @@
-const { DeferredPromise } = require('./utilities.js');
+// utilities.js requires this file too, so read DeferredPromise when it's used: it may not exist yet while the two files load
+const utilities = require('./utilities.js');
 const requireReload = require('./require-reload.js').reload;
 const includes = require(__dirname + '/../utils/ermrest-init.js').init();
 const ermrestUtils = require('@isrd-isi-edu/ermrest-data-utils');
@@ -12,7 +13,7 @@ const ermrestUtils = require('@isrd-isi-edu/ermrest-data-utils');
  * @param  {string} catalogId         the catalog id (might be undefined)
  */
 exports.importSchemas = function (configFilePaths, catalogId) {
-  var defer = new DeferredPromise(),
+  var defer = new utilities.DeferredPromise(),
     entities = {},
     schemas = {},
     catalog = {};
@@ -58,7 +59,7 @@ exports.importSchemas = function (configFilePaths, catalogId) {
   //     if we want to add a default acl, it should be added here.
   // honoring the catalog object now, anything defined in it will be passed to ErmrestDataUtils
   // NOTE: the catalog is not created here, so we will continue to ignore the catalog object.
-  //     Default ACLs are being set in jasmine-runner-utils.js
+  //     Default ACLs are being set in test/setup/global-setup.ts
   settings.setup = { catalog: catalog, schemas: schemas };
   if (catalogId) {
     settings.setup.catalog.id = catalogId;
@@ -96,7 +97,7 @@ exports.importSchemas = function (configFilePaths, catalogId) {
 };
 
 exports.importAcls = function (params) {
-  var defer = new DeferredPromise();
+  var defer = new utilities.DeferredPromise();
   ermrestUtils
     .importACLS({
       url: includes.url,
@@ -161,7 +162,7 @@ var cleanup = function (configFilePaths, defer, catalogId, deleteCatalog) {
 };
 
 exports.tear = function (configFilePaths, catalogId, deleteCatalog) {
-  var defer = new DeferredPromise();
+  var defer = new utilities.DeferredPromise();
 
   if (!configFilePaths || !configFilePaths.length || !catalogId) {
     defer.resolve();

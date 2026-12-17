@@ -1,5 +1,7 @@
 var utils = require('../../../utils/utilities.js');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var tuples, tuple;
 exports.execute = function (options) {
   describe('updating reference objects, ', function () {
     var catalogId = process.env.DEFAULT_CATALOG,
@@ -68,7 +70,7 @@ exports.execute = function (options) {
           ind_key1: 777,
         };
 
-        return reference
+        reference
           .read(1)
           .then(function (response) {
             var data = response.tuples[0].data;

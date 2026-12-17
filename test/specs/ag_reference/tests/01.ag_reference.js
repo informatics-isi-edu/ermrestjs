@@ -1,3 +1,5 @@
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var decodedID;
 exports.execute = function (options) {
 
     describe("Regarding Attributegroup Reference APIs, ", function () {
@@ -312,17 +314,11 @@ exports.execute = function (options) {
 
             // since these are context based APIs, so they should be this way.
             describe("Column _sortColumns and sortable", function () {
-                it ("sortable should return false if column is not sortable.", function () {
-                    // TODO
-                });
+                it.todo("sortable should return false if column is not sortable.");
 
-                it ("should return the same column if it's sortable and has no baseColumn.", function () {
-                    // TODO
-                });
+                it.todo("should return the same column if it's sortable and has no baseColumn.");
 
-                it ("should return the base column's column_order if it's defined.", function () {
-                    // TODO
-                });
+                it.todo("should return the base column's column_order if it's defined.");
             });
 
             it ("uri should return a complete uri to the data.", function () {
@@ -461,7 +457,7 @@ exports.execute = function (options) {
                         expect(response[0]).toBe(14);
                         done();
                     }).catch(function (err) {
-                        consoel.log(err);
+                        console.log(err);
                         done.fail();
                     });
                 });
@@ -480,7 +476,7 @@ exports.execute = function (options) {
                         expect(pageColumnOrder).toBeDefined("page with order was not defined.");
                         done();
                     }).catch(function (err) {
-                        consoel.log(err);
+                        console.log(err);
                         done.fail();
                     });
                 });
@@ -578,7 +574,7 @@ exports.execute = function (options) {
                                     expect(page.tuples[6].uniqueId).toBe(null, "uniqueId missmatch.");
                                     done();
                                 }).catch(function (err) {
-                                    consoel.log(err);
+                                    console.log(err);
                                     done.fail();
                                 });
                             });
@@ -655,7 +651,7 @@ exports.execute = function (options) {
                         expect(page.tuples[0].values).toEqual(["4", "val test 4"], "value missmatch.");
                         done();
                     }).catch(function (err) {
-                        consoel.log(err);
+                        console.log(err);
                         done.fail();
                     });
                 });
@@ -667,7 +663,7 @@ exports.execute = function (options) {
                             expect(response[0]).toBe(2);
                             done();
                         }).catch(function (err) {
-                            consoel.log(err);
+                            console.log(err);
                             done.fail();
                         });
                     });

@@ -6,6 +6,21 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          # lint only needs the latest node
+          node-version: "26.x"
+      - name: Lint
+        run: |
+          make deps-test
+          make lint
   install-and-test:
     runs-on: ubuntu-24.04
     strategy:
@@ -120,5 +135,6 @@ jobs:
           sudo cat /var/log/apache2/error.log
           echo "apache access log:"
           sudo cat /var/log/apache2/access.log
+          # the session count only: the rows hold session tokens
           echo "sessions:"
-          sudo -H -u webauthn psql -c 'select * from webauthn2_db.session' webauthn
+          sudo -H -u webauthn psql -c 'select count(*) from webauthn2_db.session' webauthn

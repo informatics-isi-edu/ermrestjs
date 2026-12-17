@@ -555,8 +555,6 @@ exports.execute = function (options) {
           expect(related[1].derivedAssociationReference).toBeDefined('undefined');
           expect(related[1].derivedAssociationReference.table.name).toBe('main_inbound_3_association');
         });
-
-        it('other attributes must be as expected.', function () {});
       });
 
       it('generateColumnsList, passing tuple should parse the filters.', function () {

@@ -1,5 +1,7 @@
 var utils = require('./../../../utils/utilities.js');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var content;
 exports.execute = function(options) {
     describe('.related, ', function() {
         var catalog_id = process.env.DEFAULT_CATALOG,
@@ -531,31 +533,26 @@ exports.execute = function(options) {
                     expect(related[1].derivedAssociationReference).toBeUndefined();
                 });
 
+                // both reads used to call done, so the second one's checks ran during a later test
                 it('.read should return a Page object that is defined.', function(done) {
-                    related[0].sort([{"column":"id", "descending":false}]).read(limit).then(function(response) {
-                        page = response;
-
+                    Promise.all([
+                        related[0].sort([{"column":"id", "descending":false}]).read(limit),
+                        related[1].sort([{"column":"id", "descending":false}]).read(limit),
+                    ]).then(function(pages) {
+                        page = pages[0];
                         expect(page).toEqual(jasmine.any(Object));
                         expect(page._data[0].id).toBe(relatedEntityWithToNameId.toString());
                         expect(page._data.length).toBe(limit);
 
-                        done();
-                    }, function(err) {
-                        console.dir(err);
-                        done.fail();
-                    });
-
-                    related[1].sort([{"column":"id", "descending":false}]).read(limit).then(function(response) {
-                        page = response;
-
+                        page = pages[1];
                         expect(page).toEqual(jasmine.any(Object));
                         expect(page._data[0].id).toBe(relatedEntityId.toString());
                         expect(page._data.length).toBe(limit);
 
                         done();
-                    }, function(err) {
+                    }).catch(function(err) {
                         console.dir(err);
-                        done.fail();
+                        done.fail(err);
                     });
                 });
 

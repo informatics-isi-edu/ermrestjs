@@ -1,5 +1,7 @@
 const moment = require('moment-timezone');
 
+// implicit globals before the vitest migration, declared so this file also runs in strict mode
+var formattedValue;
 exports.execute = function (options) {
   describe('About the Column class, ', function () {
     var schemaName2 = 'common_schema_2',
@@ -75,21 +77,18 @@ exports.execute = function (options) {
         });
 
         describe('in a create context, ', function () {
-          var result = null;
-
-          afterEach(function () {
+          var expectDisabledMessage = function (result) {
             expect(typeof result).toEqual('object');
             expect(result.hasOwnProperty('message')).toBe(true);
             expect(result.message).toBe('Automatically generated');
-            result = null;
-          });
+          };
 
           it('should return an object with a message if the column is generated', function () {
-            result = generatedCol.getInputDisabled('entry/create');
+            expectDisabledMessage(generatedCol.getInputDisabled('entry/create'));
           });
 
           it("should return an object with a message if the column's type is serial", function () {
-            result = serialCol.getInputDisabled('entry/create');
+            expectDisabledMessage(serialCol.getInputDisabled('entry/create'));
           });
         });
 
@@ -130,7 +129,7 @@ exports.execute = function (options) {
           });
 
           function runShowNullTestCases(column, testCases) {
-            for (key in testCases) {
+            for (var key in testCases) {
               expect(column.formatvalue(null, key)).toBe(testCases[key], 'missmatch for context=' + key);
             }
           }
@@ -436,6 +435,7 @@ exports.execute = function (options) {
 
         for (var i = 0; i < nullColumns.length; i++) {
           (function (columnName) {
+            // eslint-disable-next-line no-loop-func -- the test reads table when it runs, after beforeAll set it
             it('for column `' + columnName + '`, default should be null', function (done) {
               var column = table.columns.get(columnName);
               expect(column.default).toBeNull('default is not set properly');
@@ -446,6 +446,7 @@ exports.execute = function (options) {
 
         for (var i = 0; i < notNullColumns.length; i++) {
           (function (columnName) {
+            // eslint-disable-next-line no-loop-func -- the test reads table when it runs, after beforeAll set it
             it('for column `' + columnName + '`, default should not be null', function (done) {
               var column = table.columns.get(columnName);
               expect(column.default).not.toBeNull('default is not set properly');
