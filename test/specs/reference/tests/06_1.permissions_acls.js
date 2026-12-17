@@ -13,27 +13,27 @@ exports.execute = (options) => {
     };
 
     var checkReferenceACLs = function (ref, canRead, canCreate, canCreateReason, canUpdate, canUpdateReason, canDelete) {
-        expect(ref.canRead).toBe(canRead, "canRead missmatch.");
-        expect(ref.canCreate).toBe(canCreate, "canCreate missmatch.");
+        expect(ref.canRead, "canRead missmatch.").toBe(canRead);
+        expect(ref.canCreate, "canCreate missmatch.").toBe(canCreate);
         if (canCreateReason) {
-            expect(ref.canCreateReason).toEqual(canCreateReason, "canCreateReason missmatch.");
+            expect(ref.canCreateReason, "canCreateReason missmatch.").toEqual(canCreateReason);
         }
-        expect(ref.canUpdate).toBe(canUpdate, "canUpdate missmatch.");
+        expect(ref.canUpdate, "canUpdate missmatch.").toBe(canUpdate);
         if (canUpdateReason) {
-            expect(ref.canUpdateReason).toEqual(canUpdateReason, "canCreateReason missmatch.");
+            expect(ref.canUpdateReason, "canCreateReason missmatch.").toEqual(canUpdateReason);
         }
-        expect(ref.canDelete).toBe(canDelete, "canDelete missmatch.");
+        expect(ref.canDelete, "canDelete missmatch.").toBe(canDelete);
     };
 
     var checkTupleACLs = function (ref, canUpdate, canUpdateReason, canDelete, done) {
         ref.read(1).then(function (page) {
-            expect(page.tuples.length).toBe(1, "tuple length missmatch.");
+            expect(page.tuples.length, "tuple length missmatch.").toBe(1);
             var t = page.tuples[0];
-            expect(t.canUpdate).toBe(canUpdate, "canUpdate missmatch.");
+            expect(t.canUpdate, "canUpdate missmatch.").toBe(canUpdate);
             if (canUpdateReason) {
-                expect(ref.canUpdateReason).toEqual(canUpdateReason, "canCreateReason missmatch.");
+                expect(ref.canUpdateReason, "canCreateReason missmatch.").toEqual(canUpdateReason);
             }
-            expect(t.canDelete).toBe(canDelete, "canDelete missmatch.");
+            expect(t.canDelete, "canDelete missmatch.").toBe(canDelete);
             done();
         }).catch(function (err) {
             done.fail(err);
@@ -622,11 +622,11 @@ exports.execute = (options) => {
 
                 it ("Tuple should should return static ACLs by default", function (done) {
                     reference.read(3).then(function (page) {
-                        expect(page.length).toBe(3, "page length missmatch");
+                        expect(page.length, "page length missmatch").toBe(3);
 
                         expect(page.tuples.map(function (t) {
                             return t.canDelete;
-                        })).toEqual([true, true, true], "canDelete missmatch");
+                        }), "canDelete missmatch").toEqual([true, true, true]);
 
                         done();
                     }).catch(function (err) {
@@ -636,11 +636,11 @@ exports.execute = (options) => {
 
                 it ("Tuple should should return proper canDelete values when asked to use TRS", function (done) {
                     reference.read(3, null, false, false, true).then(function (page) {
-                        expect(page.length).toBe(3, "page length missmatch");
+                        expect(page.length, "page length missmatch").toBe(3);
 
                         expect(page.tuples.map(function (t) {
                             return t.canDelete;
-                        })).toEqual([false, true, false], "canDelete missmatch");
+                        }), "canDelete missmatch").toEqual([false, true, false]);
 
                         done();
                     }).catch(function (err) {
@@ -716,20 +716,20 @@ exports.execute = (options) => {
 
                 it ("should Tuple should return proper canUnlink values", function (done) {
                     reference.read(1).then(function (page) {
-                        expect(page.length).toBe(1, "main page length missmatch");
+                        expect(page.length, "main page length missmatch").toBe(1);
 
                         // will generate the related reference
                         var activeList = reference.generateRelatedList(page.tuples[0]);
 
-                        expect(reference.related.length).toBe(1, "related length missmatch");
+                        expect(reference.related.length, "related length missmatch").toBe(1);
 
                         return reference.related[0].read(2, null, false, false, true, false, true);
                     }).then(function (page) {
-                        expect(page.length).toBe(2, "page length missmatch");
+                        expect(page.length, "page length missmatch").toBe(2);
 
                         expect(page.tuples.map(function (t) {
                             return t.canUnlink;
-                        })).toEqual([false, true], "canUnlink missmatch");
+                        }), "canUnlink missmatch").toEqual([false, true]);
 
                         done();
                     }).catch(function (err) {
@@ -802,10 +802,10 @@ exports.execute = (options) => {
 
                 it ("Tuple should return static ACLs by default", function (done) {
                     reference.read(3).then(function (page) {
-                        expect(page.length).toBe(3, "path length missmatch");
+                        expect(page.length, "path length missmatch").toBe(3);
                         expect(page.tuples.map(function (t) {
                             return t.canUpdate;
-                        })).toEqual([true, true, true], "canUpdate missmatch");
+                        }), "canUpdate missmatch").toEqual([true, true, true]);
 
                         done();
                     }).catch(function (err) {
@@ -815,11 +815,11 @@ exports.execute = (options) => {
 
                 it ("Tuple should return proper canUpdate values when asked to use TRS", function (done) {
                     reference.read(3, {}, false, false, true).then(function (page) {
-                        expect(page.length).toBe(3, "page length missmatch");
+                        expect(page.length, "page length missmatch").toBe(3);
 
                         expect(page.tuples.map(function (t) {
                             return t.canUpdate;
-                        })).toEqual([false, false, true], "canUpdate missmatch");
+                        }), "canUpdate missmatch").toEqual([false, false, true]);
 
                         done();
                     }).catch(function (err) {
@@ -983,18 +983,18 @@ exports.execute = (options) => {
                 it ("Tuple should return proper canUpdate based on table and column level acls when using TCRS, ", function (done) {
                     // NOTE passing the getTCRS=true option
                     reference.read(3, null, false, false, false, true).then(function (page) {
-                        expect(page.length).toBe(3, "page length missmatch");
+                        expect(page.length, "page length missmatch").toBe(3);
 
                         tuples = page.tuples;
 
-                        expect(tuples[0].data['key']).toBe(9000, "tuple index=0 missmatch");
-                        expect(tuples[0].canUpdate).toBe(false, "none of the columns can be udpated");
+                        expect(tuples[0].data['key'], "tuple index=0 missmatch").toBe(9000);
+                        expect(tuples[0].canUpdate, "none of the columns can be udpated").toBe(false);
 
-                        expect(tuples[1].data['key']).toBe(9001, "tuple index=1 missmatch");
-                        expect(tuples[1].canUpdate).toBe(true, "all columns can be updated");
+                        expect(tuples[1].data['key'], "tuple index=1 missmatch").toBe(9001);
+                        expect(tuples[1].canUpdate, "all columns can be updated").toBe(true);
 
-                        expect(tuples[2].data['key']).toBe(9002, "tuple index=2 missmatch");
-                        expect(tuples[2].canUpdate).toBe(true, "some of the columns can be udpated");
+                        expect(tuples[2].data['key'], "tuple index=2 missmatch").toBe(9002);
+                        expect(tuples[2].canUpdate, "some of the columns can be udpated").toBe(true);
 
                         done();
                     }).catch(function (err) {
@@ -1005,18 +1005,18 @@ exports.execute = (options) => {
                 it ("Tuple should return proper canUpdateValues based on table and column level acls, ", function () {
                     // none of the columns can be updated
                     tuples[0].canUpdateValues.forEach(function (cuv, i) {
-                        expect(cuv).toBe(false, "missmatch for row index=0, col index="+ i);
+                        expect(cuv, "missmatch for row index=0, col index="+ i).toBe(false);
                     });
 
                     // all of the columns can be updated
                     tuples[1].canUpdateValues.forEach(function (cuv, i) {
-                        expect(cuv).toBe(true, "missmatch for row index=1, col index="+ i);
+                        expect(cuv, "missmatch for row index=1, col index="+ i).toBe(true);
                     });
 
                     // only term can be updated:
                     tuples[2].canUpdateValues.forEach(function (cuv, i) {
                         // term is the third visible column list
-                        expect(cuv).toBe(i == 2, "missmatch for row index=2, col index="+ i);
+                        expect(cuv, "missmatch for row index=2, col index="+ i).toBe(i == 2);
                     });
                 });
 
@@ -1028,28 +1028,28 @@ exports.execute = (options) => {
 
                     reference.update([tuples[0], tuples[1]]).then(function (res) {
                         var p = res.disabled;
-                        expect(p.length).toBe(1, "disabled length missmatch");
-                        expect(p.tuples[0].values[0]).toBe("9000", "disabled first row key missmatch");
+                        expect(p.length, "disabled length missmatch").toBe(1);
+                        expect(p.tuples[0].values[0], "disabled first row key missmatch").toBe("9000");
 
                         p = res.successful;
-                        expect(p.length).toBe(1, "result length missmatch");
-                        expect(p.tuples[0].values[0]).toBe("9001", "successful key missmatch");
-                        expect(p.tuples[0].values[1]).toBe("new name", "successful name missmatch");
-                        expect(p.tuples[0].values[2]).toBe("new term", "successful term missmatch");
+                        expect(p.length, "result length missmatch").toBe(1);
+                        expect(p.tuples[0].values[0], "successful key missmatch").toBe("9001");
+                        expect(p.tuples[0].values[1], "successful name missmatch").toBe("new name");
+                        expect(p.tuples[0].values[2], "successful term missmatch").toBe("new term");
 
                         // NOTE we cannot support multi-edit for this case,
                         // if we attempt multi-edit, it will throw an error
                         return reference.update([tuples[2]]);
                     }).then(function (res) {
                         p = res.successful;
-                        expect(p.length).toBe(1, "successful 9002 length missmatch");
-                        expect(p.tuples[0].values[0]).toBe("9002", "successful 9002 key missmatch");
+                        expect(p.length, "successful 9002 length missmatch").toBe(1);
+                        expect(p.tuples[0].values[0], "successful 9002 key missmatch").toBe("9002");
                         // name cannot be updated and therefore ignored
-                        expect(p.tuples[0].values[1]).toBe("one", "successful 9002 name missmatch");
-                        expect(p.tuples[0].values[2]).toBe("new term", "successful 9002 term missmatch");
+                        expect(p.tuples[0].values[1], "successful 9002 name missmatch").toBe("one");
+                        expect(p.tuples[0].values[2], "successful 9002 term missmatch").toBe("new term");
                         return reference.read(3);
                     }).then (function (res) {
-                        expect(res.length).toBe(3, "after update: page length missmatch");
+                        expect(res.length, "after update: page length missmatch").toBe(3);
 
                         var values = [
                             {"key": 9000, "name": "one", "term": "term one"},
@@ -1058,7 +1058,7 @@ exports.execute = (options) => {
                         ]
                         values.forEach(function (v, i) {
                             for (var k in v) {
-                                expect(res.tuples[i].data[k]).toEqual(v[k], "after update: tuple index=" + i  + ", col="+ k +" value missmatch");
+                                expect(res.tuples[i].data[k], "after update: tuple index=" + i  + ", col="+ k +" value missmatch").toEqual(v[k]);
                             }
                         })
 
@@ -1139,11 +1139,11 @@ exports.execute = (options) => {
 
                     it("table-level update right should be static (sanity check for this case)", function () {
                         // confirms we are exercising the new branch, not the old table-dynamic one
-                        expect(reference.table.rights["update"]).toBe(true, "table update right should be static true");
+                        expect(reference.table.rights["update"], "table update right should be static true").toBe(true);
                     });
 
                     it("canUseTCRS should be true because a column has a dynamic update ACL", function () {
-                        expect(reference.canUseTCRS).toBe(true, "canUseTCRS should be true");
+                        expect(reference.canUseTCRS, "canUseTCRS should be true").toBe(true);
                     });
 
                     afterAll((done) => {
@@ -1172,7 +1172,7 @@ exports.execute = (options) => {
                     });
 
                     it("canUseTCRS should be false when all update rights are statically decidable", function () {
-                        expect(reference.canUseTCRS).toBe(false, "canUseTCRS should be false");
+                        expect(reference.canUseTCRS, "canUseTCRS should be false").toBe(false);
                     });
 
                     afterAll((done) => {

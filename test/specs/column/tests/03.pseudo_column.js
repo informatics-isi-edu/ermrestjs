@@ -354,7 +354,7 @@ exports.execute = function (options) {
       });
 
       it('in entry context, should ignore the pseudoColumns that are not supported.', function () {
-        expect(mainRefEntry.columns.length).toBe(4, 'length missmatch.');
+        expect(mainRefEntry.columns.length, 'length missmatch.').toBe(4);
         checkReferenceColumns([
           {
             ref: mainRefEntry,
@@ -365,7 +365,7 @@ exports.execute = function (options) {
 
       it('in resultset context, should ignore the pseudoColumns that are not supported in entry.', () => {
         // same list as entry/create (both point to detailed), so the same entry rules apply
-        expect(mainRefResultset.columns.length).toBe(4, 'length missmatch.');
+        expect(mainRefResultset.columns.length, 'length missmatch.').toBe(4);
         checkReferenceColumns([
           {
             ref: mainRefResultset,
@@ -375,7 +375,7 @@ exports.execute = function (options) {
       });
 
       it('should create the correct columns for valid list of sources.', function () {
-        expect(mainRefDetailed.columns.length).toBe(31, 'length missmatch');
+        expect(mainRefDetailed.columns.length, 'length missmatch').toBe(31);
         checkReferenceColumns([
           {
             ref: mainRefDetailed,
@@ -473,7 +473,7 @@ exports.execute = function (options) {
             .then(function (page) {
               mainPage = page;
               mainTuple = page.tuples[0];
-              expect(page.tuples[0].values).toEqual(jasmine.arrayContaining(detailedExpectedValue));
+              expect(page.tuples[0].values).toEqual(expect.strictArrayContaining(detailedExpectedValue));
               done();
             })
             .catch(function (err) {
@@ -543,7 +543,7 @@ exports.execute = function (options) {
           var names = ['<strong>length 1 inbound</strong>', '<strong>association</strong>', '<strong>length 3 inbound</strong>'];
 
           for (var i = 0; i < 3; i++) {
-            expect(related[i].displayname.value).toBe(names[i], 'missmatch for index=' + i);
+            expect(related[i].displayname.value, 'missmatch for index=' + i).toBe(names[i]);
           }
         });
 
@@ -552,14 +552,14 @@ exports.execute = function (options) {
         });
 
         it("If it's association should have the expected attributes.", function () {
-          expect(related[1].derivedAssociationReference).toBeDefined('undefined');
+          expect(related[1].derivedAssociationReference, 'undefined').toBeDefined();
           expect(related[1].derivedAssociationReference.table.name).toBe('main_inbound_3_association');
         });
       });
 
       it('generateColumnsList, passing tuple should parse the filters.', function () {
         detailedColsWTuple = mainRefDetailed.generateColumnsList(mainTuple);
-        expect(detailedColsWTuple.length).toBe(32, 'length missmatch');
+        expect(detailedColsWTuple.length, 'length missmatch').toBe(32);
         areSameColumnList(detailedColsWTuple.slice(0, detailedColsWTuple.length - 1), detailedCols);
         const lastCol = detailedColsWTuple[detailedColsWTuple.length - 1];
         utils.checkColumnList(
@@ -586,11 +586,11 @@ exports.execute = function (options) {
 
             // NOTE faceting will change the last column of more specific pseudo-columns
             // (ForeignKey, InboundforeignKey, etc.) to the shortestkey.
-            expect(facetColumns.length).toBe(12, 'length missmatch.');
+            expect(facetColumns.length, 'length missmatch.').toBe(12);
             expect(
               facetColumns.map(function (fc) {
                 return fc.compressedDataSource;
-              }),
+              }), 'array missmatch.',
             ).toEqual(
               [
                 'main_table_id_col',
@@ -614,8 +614,7 @@ exports.execute = function (options) {
                   { o: ['pseudo_column_schema', 'inbound_3_fk1'] },
                   'id',
                 ],
-              ],
-              'array missmatch.',
+              ]
             );
 
             done();
@@ -630,9 +629,9 @@ exports.execute = function (options) {
       it('should create the right type of ReferenceColumn.', function () {
         detailedColumnTypes.forEach(function (type, i) {
           if (type === '') {
-            expect(detailedColsWTuple[i].isPseudo).toBe(false, 'type missmatch for index=' + i);
+            expect(detailedColsWTuple[i].isPseudo, 'type missmatch for index=' + i).toBe(false);
           } else {
-            expect(detailedColsWTuple[i][type]).toBe(true, 'type missmatch for index=' + i);
+            expect(detailedColsWTuple[i][type], 'type missmatch for index=' + i).toBe(true);
           }
         });
       });
@@ -650,24 +649,22 @@ exports.execute = function (options) {
 
           for (var i in expectedComments) {
             if (expectedComments[i] === '') {
-              expect(detailedColsWTuple[i].comment).toEqual(
+              expect(detailedColsWTuple[i].comment, 'missmatch for index=' + i).toEqual(
                 {
                   isHTML: false,
                   displayMode: 'tooltip',
                   value: '',
                   unformatted: '',
-                },
-                'missmatch for index=' + i,
+                }
               );
             } else {
-              expect(detailedColsWTuple[i].comment).toEqual(
+              expect(detailedColsWTuple[i].comment, 'missmatch for index=' + i).toEqual(
                 {
                   isHTML: true,
                   displayMode: 'tooltip',
                   value: `<p>${expectedComments[i]}</p>\n`,
                   unformatted: expectedComments[i],
-                },
-                'missmatch for index=' + i,
+                }
               );
             }
           }
@@ -684,52 +681,51 @@ exports.execute = function (options) {
           };
 
           for (var i in expectedDisplaynames) {
-            expect(detailedColsWTuple[i].displayname.value).toBe(expectedDisplaynames[i], 'missmatch for index=' + i);
+            expect(detailedColsWTuple[i].displayname.value, 'missmatch for index=' + i).toBe(expectedDisplaynames[i]);
           }
         });
       });
 
       describe('for VirtualColumns', function () {
         it('isVirtualColumn should return true.', function () {
-          expect(detailedColsWTuple[26].isVirtualColumn).toBe(true, 'missmatch for index=26');
-          expect(detailedColsWTuple[27].isVirtualColumn).toBe(true, 'missmatch for index=27');
+          expect(detailedColsWTuple[26].isVirtualColumn, 'missmatch for index=26').toBe(true);
+          expect(detailedColsWTuple[27].isVirtualColumn, 'missmatch for index=27').toBe(true);
         });
 
         it('.table should return the current table.', function () {
-          expect(detailedColsWTuple[26].table.name).toBe('main', 'missmatch for index=26');
-          expect(detailedColsWTuple[27].table.name).toBe('main', 'missmatch for index=27');
+          expect(detailedColsWTuple[26].table.name, 'missmatch for index=26').toBe('main');
+          expect(detailedColsWTuple[27].table.name, 'missmatch for index=27').toBe('main');
         });
 
         it('should not be sortable.', function () {
-          expect(detailedColsWTuple[26].sortable).toBe(false, 'missmatch for index=26');
-          expect(detailedColsWTuple[27].sortable).toBe(false, 'missmatch for index=27');
+          expect(detailedColsWTuple[26].sortable, 'missmatch for index=26').toBe(false);
+          expect(detailedColsWTuple[27].sortable, 'missmatch for index=27').toBe(false);
         });
 
         it('.name should return a unique value.', function () {
-          expect(detailedColsWTuple[26].name).toBe('$virtual-column-1', 'missmatch for index=26');
-          expect(detailedColsWTuple[27].name).toBe('$virtual-column-1-1', 'missmatch for index=27');
+          expect(detailedColsWTuple[26].name, 'missmatch for index=26').toBe('$virtual-column-1');
+          expect(detailedColsWTuple[27].name, 'missmatch for index=27').toBe('$virtual-column-1-1');
         });
 
         it('.displayname should return the defined displayname.', function () {
-          expect(detailedColsWTuple[26].displayname.value).toBe('virtual-column', 'missmatch for index=26');
-          expect(detailedColsWTuple[27].displayname.value).toBe('virtual-column-1', 'missmatch for index=27');
+          expect(detailedColsWTuple[26].displayname.value, 'missmatch for index=26').toBe('virtual-column');
+          expect(detailedColsWTuple[27].displayname.value, 'missmatch for index=27').toBe('virtual-column-1');
         });
 
         describe('.comment', function () {
           it('should return the defined comment.', function () {
-            expect(detailedColsWTuple[26].comment).toEqual(
+            expect(detailedColsWTuple[26].comment, 'missmatch for index=26').toEqual(
               {
                 isHTML: true,
                 displayMode: 'tooltip',
                 value: '<p>virtual comment</p>\n',
                 unformatted: 'virtual comment',
-              },
-              'missmatch for index=26',
+              }
             );
           });
 
           it('otherwise it should be null', function () {
-            expect(detailedColsWTuple[27].comment).toEqual(null, 'missmatch for index=27');
+            expect(detailedColsWTuple[27].comment, 'missmatch for index=27').toEqual(null);
           });
         });
 
@@ -739,14 +735,14 @@ exports.execute = function (options) {
       describe('isPathColumn, .', function () {
         it('should be true for pseudo column', function () {
           detailedPseudoColumnIndices.forEach(function (i) {
-            expect(detailedColsWTuple[i].isPathColumn).toBe(true, 'missmatch for with tuple and index =' + i);
+            expect(detailedColsWTuple[i].isPathColumn, 'missmatch for with tuple and index =' + i).toBe(true);
           });
         });
 
         it('otherwise should not be defined.', function () {
           detailedColsWTuple.forEach(function (col, i) {
             if (detailedPseudoColumnIndices.indexOf(i) !== -1) return;
-            expect(detailedColsWTuple[i].isPathColumn).toBeUndefined('missmatch for with tuple and index = ' + i);
+            expect(detailedColsWTuple[i].isPathColumn, 'missmatch for with tuple and index = ' + i).toBeUndefined();
           });
         });
       });
@@ -755,7 +751,7 @@ exports.execute = function (options) {
         it('should be true if source has path.', function () {
           detailedPseudoColumnIndices.forEach(function (i) {
             if (i === 14) return;
-            expect(detailedColsWTuple[i].hasPath).toBe(true, 'missmatch for index =' + i);
+            expect(detailedColsWTuple[i].hasPath, 'missmatch for index =' + i).toBe(true);
           });
         });
 
@@ -767,13 +763,13 @@ exports.execute = function (options) {
       describe('hasAggregate, ', function () {
         it("should return false if pseudo-column doesn't have aggregate function.", function () {
           for (var i = 4; i <= 6; i++) {
-            expect(detailedColsWTuple[i].hasAggregate).toBe(false, 'missmatch for index =' + i);
+            expect(detailedColsWTuple[i].hasAggregate, 'missmatch for index =' + i).toBe(false);
           }
         });
 
         it('otherwise should return true.', function () {
           for (var i = 11; i <= 15; i++) {
-            expect(detailedColsWTuple[i].hasAggregate).toBe(true, 'missmatch for index =' + i);
+            expect(detailedColsWTuple[i].hasAggregate, 'missmatch for index =' + i).toBe(true);
           }
         });
       });
@@ -781,13 +777,13 @@ exports.execute = function (options) {
       describe('isUnique, ', function () {
         it('should return true if source has path of all outbound fks.', function () {
           for (var i = 4; i <= 6; i++) {
-            expect(detailedColsWTuple[i].isUnique).toBe(true, 'missmatch for index =' + i);
+            expect(detailedColsWTuple[i].isUnique, 'missmatch for index =' + i).toBe(true);
           }
         });
 
         it('should return false if it has aggregate', function () {
           for (var i = 11; i <= 15; i++) {
-            expect(detailedColsWTuple[i].isUnique).toBe(false, 'missmatch for index =' + i);
+            expect(detailedColsWTuple[i].isUnique, 'missmatch for index =' + i).toBe(false);
           }
         });
 
@@ -799,13 +795,13 @@ exports.execute = function (options) {
       describe('isEntityMode, ', function () {
         it('should return true if column is not-null and part of simple key, and entity is not false.', function () {
           [5, 9, 11, 12, 16, 17].forEach(function (i) {
-            expect(detailedColsWTuple[i].isEntityMode).toBe(true, 'missmatch for index=' + i);
+            expect(detailedColsWTuple[i].isEntityMode, 'missmatch for index=' + i).toBe(true);
           });
         });
 
         it('otherwise it should return true', function () {
           [4, 6, 13, 14, 15].forEach(function (i) {
-            expect(detailedColsWTuple[i].isEntityMode).toBe(false, 'missmatch for index=' + i);
+            expect(detailedColsWTuple[i].isEntityMode, 'missmatch for index=' + i).toBe(false);
           });
         });
       });
@@ -821,7 +817,7 @@ exports.execute = function (options) {
           it('should append the aggregate function to the displayname.', function () {
             var aggregateDisplaynames = ['# inbound_2', '# inbound_2_outbound_1', 'Min id', 'Max col name', 'id', 'inbound_2', 'inbound_2'];
             for (var i = 11; i <= 17; i++) {
-              expect(detailedColsWTuple[i].displayname.value).toBe(aggregateDisplaynames[i - 11], 'missmatch for index =' + i);
+              expect(detailedColsWTuple[i].displayname.value, 'missmatch for index =' + i).toBe(aggregateDisplaynames[i - 11]);
             }
           });
         });
@@ -837,23 +833,21 @@ exports.execute = function (options) {
 
       describe('comment, ', function () {
         it('if `comment` is defined, should use it.', function () {
-          expect(detailedColsWTuple[6].comment).toEqual(
+          expect(detailedColsWTuple[6].comment, 'missmatch for index=6').toEqual(
             {
               isHTML: true,
               displayMode: 'tooltip',
               value: '<p>outbound len 2 cm</p>\n',
               unformatted: 'outbound len 2 cm',
-            },
-            'missmatch for index=6',
+            }
           );
-          expect(detailedColsWTuple[21].comment).toEqual(
+          expect(detailedColsWTuple[21].comment, 'missmatch for index=6').toEqual(
             {
               isHTML: true,
               displayMode: 'tooltip',
               value: '<p>has long values</p>\n',
               unformatted: 'has long values',
-            },
-            'missmatch for index=6',
+            }
           );
         });
 
@@ -868,14 +862,13 @@ exports.execute = function (options) {
             'List of distinct inbound_2',
           ];
           for (var i = 11; i <= 17; i++) {
-            expect(detailedColsWTuple[i].comment).toEqual(
+            expect(detailedColsWTuple[i].comment, 'missmatch for index =' + i).toEqual(
               {
                 isHTML: false,
                 displayMode: 'tooltip',
                 value: aggregateComments[i - 11],
                 unformatted: aggregateComments[i - 11],
-              },
-              'missmatch for index =' + i,
+              }
             );
           }
         });
@@ -902,13 +895,13 @@ exports.execute = function (options) {
       describe('nullok', () => {
         it ('should honor display.required defined on the source', () => {
           // it's a key column, but has required: false
-          expect(entryEditCols[0].nullok).toBe(true, 'missmatch for index=0');
+          expect(entryEditCols[0].nullok, 'missmatch for index=0').toBe(true);
 
           // main_fk2 has required annot, but display.required is false
-          expect(entryEditCols[1].nullok).toBe(true, 'missmatch for index=1');
+          expect(entryEditCols[1].nullok, 'missmatch for index=1').toBe(true);
 
           // main_fk3 has display.required true
-          expect(entryEditCols[3].nullok).toBe(false, 'missmatch for index=3');
+          expect(entryEditCols[3].nullok, 'missmatch for index=3').toBe(false);
         });
 
         it ('otherwise for single outbound fk, should honor the required annotation', () => {
@@ -922,10 +915,10 @@ exports.execute = function (options) {
       describe('.hideColumnHeader', function () {
         it('should return the `hide_column_header` defined on the source and ignore the column-display', function () {
           // column-display says true, but source says false
-          expect(detailedColsWTuple[1].hideColumnHeader).toBe(false, 'missmatch for index=1');
+          expect(detailedColsWTuple[1].hideColumnHeader, 'missmatch for index=1').toBe(false);
 
           // there aren't any column-display and only source def
-          expect(detailedColsWTuple[2].hideColumnHeader).toBe(true, 'missmatch for index=2');
+          expect(detailedColsWTuple[2].hideColumnHeader, 'missmatch for index=2').toBe(true);
         });
 
         // the rest of tests are in 02.referenced_column.js
@@ -936,18 +929,18 @@ exports.execute = function (options) {
 
         it('should return the `visible_cell_height` defined on the source', function () {
           Object.keys(visibleCellHeightIndices).forEach(function (i) {
-            expect(detailedColsWTuple[i].display.visibleCellHeight).toBe(visibleCellHeightIndices[i], 'missmatch for index=' + i);
+            expect(detailedColsWTuple[i].display.visibleCellHeight, 'missmatch for index=' + i).toBe(visibleCellHeightIndices[i]);
           });
         });
 
         it('for key pseudo-columns, should return the `visible_cell_height` defined on the key display annotation', function () {
-          expect(detailedColsWTuple[2].display.visibleCellHeight).toBe(400, 'missmatch for index=2');
+          expect(detailedColsWTuple[2].display.visibleCellHeight, 'missmatch for index=2').toBe(400);
         });
 
         it('otherwise should return a falsy value', function () {
           detailedColsWTuple.forEach(function (col, i) {
             if (i === 2 || i in visibleCellHeightIndices) return;
-            expect(col.display.visibleCellHeight).toBeFalsy('missmatch for index=' + i);
+            expect(col.display.visibleCellHeight, 'missmatch for index=' + i).toBeFalsy();
           });
         });
       });
@@ -955,22 +948,22 @@ exports.execute = function (options) {
       describe('.inputDisplayMode', function () {
         it('should return the `selector_ux_mode` defined on the table-display annotation', function () {
           // table-display on outbound_2 says 'simple-search-dropdown' that overrides default ('facet-search-popup')
-          expect(entryEditCols[1].display.inputDisplayMode).toBe('simple-search-dropdown', 'missmatch for index=2');
+          expect(entryEditCols[1].display.inputDisplayMode, 'missmatch for index=2').toBe('simple-search-dropdown');
         });
 
         it('should return the `selector_ux_mode` defined on the foreign-key annotation', function () {
           // foreign-key on ["pseudo_column_schema", "main_fk1"] says 'facet-search-popup' that overrides table-display 'simple-search-dropdown'
-          expect(entryEditCols[2].display.inputDisplayMode).toBe('facet-search-popup', 'missmatch for index=2');
+          expect(entryEditCols[2].display.inputDisplayMode, 'missmatch for index=2').toBe('facet-search-popup');
         });
 
         it('should return the `selector_ux_mode` defined on the source and ignore the foreign-key', function () {
           // source says 'facet-search-popup'that overrides foreign-key on ["pseudo_column_schema", "main_fk3"] 'simple-search-dropdown'
-          expect(entryEditCols[3].display.inputDisplayMode).toBe('facet-search-popup', 'missmatch for index=1');
+          expect(entryEditCols[3].display.inputDisplayMode, 'missmatch for index=1').toBe('facet-search-popup');
         });
 
         it('should return the default value when no `selector_ux_mode` is defined', function () {
           // foreign-key ["pseudo_column_schema", "main_fk4"] uses default value
-          expect(entryEditCols[4].display.inputDisplayMode).toBe('facet-search-popup', 'missmatch for index=1');
+          expect(entryEditCols[4].display.inputDisplayMode, 'missmatch for index=1').toBe('facet-search-popup');
         });
       });
 
@@ -1113,7 +1106,7 @@ exports.execute = function (options) {
         ];
         it('should return the data source of the pseudo-column.', function () {
           detailedColsWTuple.forEach(function (col, index) {
-            expect(col.compressedDataSource).toEqual(detailedColumnCompressedDataSources[index], 'missmatch for index=' + index);
+            expect(col.compressedDataSource, 'missmatch for index=' + index).toEqual(detailedColumnCompressedDataSources[index]);
           });
         });
       });
@@ -1141,13 +1134,13 @@ exports.execute = function (options) {
       describe('formatPresentation, ', function () {
         it('in entry mode should return null.', function () {
           detailedPseudoColumnIndices.forEach(function (i) {
-            expect(detailedColsWTuple[i].formatPresentation({ id: '1', col: '1' }, 'entry').value).toEqual('', 'missmatch for index=' + i);
+            expect(detailedColsWTuple[i].formatPresentation({ id: '1', col: '1' }, 'entry').value, 'missmatch for index=' + i).toEqual('');
           });
         });
 
         it('if aggregate is defined should return null.', function () {
           for (var i = 11; i <= 15; i++) {
-            expect(detailedColsWTuple[i].formatPresentation({ id: '1', col: '1' }, 'detailed').value).toEqual('', 'missmatch for index=' + i);
+            expect(detailedColsWTuple[i].formatPresentation({ id: '1', col: '1' }, 'detailed').value, 'missmatch for index=' + i).toEqual('');
           }
         });
 
@@ -1157,40 +1150,38 @@ exports.execute = function (options) {
 
         describe("if it's a self-link (KeyPseudoColumn in entity mode), ", function () {
           it('should honor the given `show_key_link`.', function () {
-            expect(detailedColsWTuple[2].formatPresentation({ main_table_id_col: '1' }, 'detailed').value).toEqual('1', 'index=5 missmatch.');
+            expect(detailedColsWTuple[2].formatPresentation({ main_table_id_col: '1' }, 'detailed').value, 'index=5 missmatch.').toEqual('1');
           });
           // the rest of test cases are in 02.reference_column.js
         });
 
         describe("if it's a one-to-one path", function () {
           it('it should return null, if the value is null.', function () {
-            expect(detailedColsWTuple[5].formatPresentation({}, 'detailed').value).toEqual('', 'index=5 missmatch.');
+            expect(detailedColsWTuple[5].formatPresentation({}, 'detailed').value, 'index=5 missmatch.').toEqual('');
 
-            expect(detailedColsWTuple[4].formatPresentation({}, 'detailed').value).toEqual('', 'index=4 missmatch.');
+            expect(detailedColsWTuple[4].formatPresentation({}, 'detailed').value, 'index=4 missmatch.').toEqual('');
 
-            expect(detailedColsWTuple[6].formatPresentation({}, 'detailed').value).toEqual('', 'index=6 missmatch.');
+            expect(detailedColsWTuple[6].formatPresentation({}, 'detailed').value, 'index=6 missmatch.').toEqual('');
           });
 
           describe('if in entity mode, ', function () {
             it('should apply the foreignkey logic.', function () {
-              expect(detailedColsWTuple[5].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value).toEqual(
-                '<a href="https://example.org/chaise/record/pseudo_column_schema:outbound_1_outbound_1/id=101">101</a>',
-                'index=5 missmatch.',
+              expect(detailedColsWTuple[5].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value, 'index=5 missmatch.').toEqual(
+                '<a href="https://example.org/chaise/record/pseudo_column_schema:outbound_1_outbound_1/id=101">101</a>'
               );
             });
 
             it('should not apply the foreignkey logic if the show_foreign_key_link:false is defined.', function () {
-              expect(detailedColsWTuple[25].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value).toEqual('101', 'index=5 missmatch.');
+              expect(detailedColsWTuple[25].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value, 'index=5 missmatch.').toEqual('101');
             });
           });
 
           it('otherwise should apply the underlying column logic.', function () {
-            expect(detailedColsWTuple[4].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value).toEqual(
-              '<p>101: A value</p>\n',
-              'index=4 missmatch.',
+            expect(detailedColsWTuple[4].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value, 'index=4 missmatch.').toEqual(
+              '<p>101: A value</p>\n'
             );
 
-            expect(detailedColsWTuple[6].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value).toEqual('101', 'index=6 missmatch.');
+            expect(detailedColsWTuple[6].formatPresentation({ col: 'A value', id: '101' }, 'detailed').value, 'index=6 missmatch.').toEqual('101');
           });
         });
       });
@@ -1201,9 +1192,9 @@ exports.execute = function (options) {
           detailedColsWTuple[index]
             .getAggregatedValue(mainPage)
             .then(function (val) {
-              expect(val.length).toBe(1, 'length missmatch.');
-              expect(val[0].value).toEqual(value, 'value missmatch.');
-              expect(val[0].isHTML).toBe(isHTML, 'isHTML missmatch.');
+              expect(val.length, 'length missmatch.').toBe(1);
+              expect(val[0].value, 'value missmatch.').toEqual(value);
+              expect(val[0].isHTML, 'isHTML missmatch.').toBe(isHTML);
               done();
             })
             .catch(function (err) {
@@ -1243,7 +1234,7 @@ exports.execute = function (options) {
               done.fail('expected function to throw error');
             })
             .catch(function (e) {
-              expect(e.message).toBe('this function should only be used when `hasAggregate` is true.', 'error message missmatch.');
+              expect(e.message, 'error message missmatch.').toBe('this function should only be used when `hasAggregate` is true.');
               done();
             });
         });
@@ -1255,7 +1246,7 @@ exports.execute = function (options) {
               done.fail('expected function to throw error');
             })
             .catch(function (e) {
-              expect(e.message).toBe('given page object must be defined and from the base table.', 'error message missmatch.');
+              expect(e.message, 'error message missmatch.').toBe('given page object must be defined and from the base table.');
               done();
             });
         });
@@ -1264,18 +1255,18 @@ exports.execute = function (options) {
           detailedColsWTuple[11]
             .getAggregatedValue(mainPage)
             .then(function (val) {
-              expect(val.length).toBe(1, 'length missmatch.');
-              expect(val[0].value).toEqual('8', 'missmatch for column index=11');
+              expect(val.length, 'length missmatch.').toBe(1);
+              expect(val[0].value, 'missmatch for column index=11').toEqual('8');
               return detailedColsWTuple[12].getAggregatedValue(mainPage);
             })
             .then(function (val) {
-              expect(val.length).toBe(1, 'length missmatch.');
-              expect(val[0].value).toEqual('8', 'missmatch for column index=12');
+              expect(val.length, 'length missmatch.').toBe(1);
+              expect(val[0].value, 'missmatch for column index=12').toEqual('8');
               return detailedColsWTuple[13].getAggregatedValue(mainPage);
             })
             .then(function (val) {
-              expect(val.length).toBe(1, 'length missmatch.');
-              expect(val[0].value).toEqual('1', 'missmatch for column index=13');
+              expect(val.length, 'length missmatch.').toBe(1);
+              expect(val[0].value, 'missmatch for column index=13').toEqual('1');
               done();
             })
             .catch(function (e) {
@@ -1359,10 +1350,10 @@ exports.execute = function (options) {
             })
             .then(function (val) {
               // vals must be all empty!
-              expect(val.length).toBe(3, 'length missmatch');
+              expect(val.length, 'length missmatch').toBe(3);
               val.forEach(function (v, i) {
-                expect(v.value).toEqual('0', 'missmatch for value of index=' + i);
-                expect(v.isHTML).toEqual(false, 'missmatch for isHTML of index=' + i);
+                expect(v.value, 'missmatch for value of index=' + i).toEqual('0');
+                expect(v.isHTML, 'missmatch for isHTML of index=' + i).toEqual(false);
               });
               done();
             })
@@ -1383,7 +1374,7 @@ exports.execute = function (options) {
               // all be 1s.
               expect(val.length).toBe(22);
               val.forEach(function (v, i) {
-                expect(v.value).toBe('1', 'missmatch for value of index=' + i);
+                expect(v.value, 'missmatch for value of index=' + i).toBe('1');
               });
               done();
             })
@@ -1554,16 +1545,14 @@ exports.execute = function (options) {
         it('if mainTuple is not passed, should use the foreignkeys to traverse the path.', function () {
           checkReference(detailedCols[6].reference, 'outbound_1_outbound_1', undefined, 'index=6');
 
-          expect(detailedCols[6].reference.location.ermrestPath).toBe(
-            'T:=pseudo_column_schema:main/(fk1)=(pseudo_column_schema:outbound_1:id)/M:=(fk)=(pseudo_column_schema:outbound_1_outbound_1:id)',
-            'ermrestUri missmatch for index=6',
+          expect(detailedCols[6].reference.location.ermrestPath, 'ermrestUri missmatch for index=6').toBe(
+            'T:=pseudo_column_schema:main/(fk1)=(pseudo_column_schema:outbound_1:id)/M:=(fk)=(pseudo_column_schema:outbound_1_outbound_1:id)'
           );
 
           checkReference(detailedCols[9].reference, 'inbound_2_outbound_1', undefined, 'index=9');
 
-          expect(detailedCols[9].reference.location.ermrestPath).toBe(
-            'T:=pseudo_column_schema:main/(main_table_id_col)=(pseudo_column_schema:main_inbound_2_association:fk_to_main)/(fk_to_inbound_2)=(pseudo_column_schema:inbound_2:id)/M:=(id)=(pseudo_column_schema:inbound_2_outbound_1:id)',
-            'ermrestUri missmatch for index=9',
+          expect(detailedCols[9].reference.location.ermrestPath, 'ermrestUri missmatch for index=9').toBe(
+            'T:=pseudo_column_schema:main/(main_table_id_col)=(pseudo_column_schema:main_inbound_2_association:fk_to_main)/(fk_to_inbound_2)=(pseudo_column_schema:inbound_2:id)/M:=(id)=(pseudo_column_schema:inbound_2_outbound_1:id)'
           );
         });
       });
@@ -1597,7 +1586,7 @@ exports.execute = function (options) {
         detailedPseudoColumnIndices.forEach(function (i) {
           expect(function () {
             var def = detailedColsWTuple[i].default;
-          }).toThrow('can not use this type of column in entry mode.', 'missmatch for index=' + i);
+          }, 'missmatch for index=' + i).toThrow('can not use this type of column in entry mode.');
         });
       });
 
@@ -1605,16 +1594,16 @@ exports.execute = function (options) {
         detailedPseudoColumnIndices.forEach(function (i) {
           expect(function () {
             var nullok = detailedColsWTuple[i].nullok;
-          }).toThrow('can not use this type of column in entry mode.', 'missmatch for index=' + i);
+          }, 'missmatch for index=' + i).toThrow('can not use this type of column in entry mode.');
         });
       });
     });
   });
 
   function areSameColumnList(cols1, cols2) {
-    expect(cols1.length).toEqual(cols2.length, "didn't have the same length.");
+    expect(cols1.length, "didn't have the same length.").toEqual(cols2.length);
     for (var i = 0; i < cols1.length; i++) {
-      expect(cols1[i].name).toEqual(cols2[i].name, 'missmatch in column with index=' + i);
+      expect(cols1[i].name, 'missmatch in column with index=' + i).toEqual(cols2[i].name);
     }
   }
 
@@ -1639,37 +1628,37 @@ exports.execute = function (options) {
   }
 
   function checkDisplayname(col, value, isHTML, colStr) {
-    expect(col.displayname.value).toBe(value, 'value missmatch' + (colStr ? ' for ' + colStr : '') + '.');
-    expect(col.displayname.isHTML).toBe(isHTML, 'isHTML missmatch' + (colStr ? ' for ' + colStr : '') + '.');
+    expect(col.displayname.value, 'value missmatch' + (colStr ? ' for ' + colStr : '') + '.').toBe(value);
+    expect(col.displayname.isHTML, 'isHTML missmatch' + (colStr ? ' for ' + colStr : '') + '.').toBe(isHTML);
   }
 
   function checkSortable(col, sortable, sortColumns, colStr) {
-    expect(col.sortable).toBe(sortable, 'sortable missmatch' + (colStr ? ' for ' + colStr : '.'));
-    expect(col._sortColumns.length).toBe(sortColumns ? sortColumns.length : 0, 'sortColumns length missmatch' + (colStr ? ' for ' + colStr : '.'));
+    expect(col.sortable, 'sortable missmatch' + (colStr ? ' for ' + colStr : '.')).toBe(sortable);
+    expect(col._sortColumns.length, 'sortColumns length missmatch' + (colStr ? ' for ' + colStr : '.')).toBe(sortColumns ? sortColumns.length : 0);
     if (sortColumns) {
       expect(
         col._sortColumns.map(function (col) {
           return col.column.name;
-        }),
-      ).toEqual(sortColumns, '_sortColumn missmatch' + (colStr ? ' for ' + colStr : '.'));
+        }), '_sortColumn missmatch' + (colStr ? ' for ' + colStr : '.'),
+      ).toEqual(sortColumns);
     }
   }
 
   function checkSourceObjectNodes(col, sns, colStr) {
-    expect(col.sourceObjectNodes.length).toBe(sns.length, 'length missmatch' + (colStr ? ' for ' + colStr : '.'));
+    expect(col.sourceObjectNodes.length, 'length missmatch' + (colStr ? ' for ' + colStr : '.')).toBe(sns.length);
     expect(
       col.sourceObjectNodes.map(function (sn) {
         return { isForeignKey: sn.isForeignKey, const: sn.nodeObject._constraintName, isInbound: sn.isInbound };
-      }),
-    ).toEqual(sns, 'sns missmatch' + (colStr ? ' for ' + colStr : '.'));
+      }), 'sns missmatch' + (colStr ? ' for ' + colStr : '.'),
+    ).toEqual(sns);
   }
 
   function checkReference(ref, table, facets, colStr) {
-    expect(ref.table.name).toEqual(table, 'table missmatch' + (colStr ? ' for ' + colStr : '.'));
+    expect(ref.table.name, 'table missmatch' + (colStr ? ' for ' + colStr : '.')).toEqual(table);
     if (facets) {
-      expect(ref.location.facets.decoded).toEqual(facets, 'facets missmatch' + (colStr ? ' for ' + colStr : '.'));
+      expect(ref.location.facets.decoded, 'facets missmatch' + (colStr ? ' for ' + colStr : '.')).toEqual(facets);
     } else {
-      expect(ref.location.facets).toBeUndefined('facets missmatch' + (colStr ? ' for ' + colStr : '.'));
+      expect(ref.location.facets, 'facets missmatch' + (colStr ? ' for ' + colStr : '.')).toBeUndefined();
     }
   }
 };

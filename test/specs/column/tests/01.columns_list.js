@@ -510,10 +510,10 @@ exports.execute = function (options) {
               var colIndex = assetRef1.columns.findIndex(function (c) {
                 return c.name === name;
               });
-              expect(colIndex).not.toBe(-1, "column doesn't exist.");
+              expect(colIndex, "column doesn't exist.").not.toBe(-1);
               var col = assetRef1.columns[colIndex];
-              expect(col.isAsset).toBe(true, 'column is not asset.');
-              expect(col.inputDisabled).toBe(true, 'column was not disabled.');
+              expect(col.isAsset, 'column is not asset.').toBe(true);
+              expect(col.inputDisabled, 'column was not disabled.').toBe(true);
             };
 
             beforeAll(function (done) {
@@ -550,21 +550,19 @@ exports.execute = function (options) {
 
         describe('for inbound foreignkey columns, ', function () {
           it('in non-detailed context, should ignore them.', function () {
-            expect(entryCreateRef.columns.length).toBe(4, 'entry/create missmatch.');
+            expect(entryCreateRef.columns.length, 'entry/create missmatch.').toBe(4);
 
-            expect(compactBriefInlineRef.columns.length).toBe(1, 'compact/brief/inline missmatch');
+            expect(compactBriefInlineRef.columns.length, 'compact/brief/inline missmatch').toBe(1);
           });
 
           it('in detailed context, should create a pseudo-column for those and remove them from related references.', function () {
-            expect(detailedRef.columns[3]._constraintName).toBe(
-              ['columns_schema', 'inbound_related_to_columns_table_2_fkey'].join('_'),
-              "didn't create a pseudo column.",
+            expect(detailedRef.columns[3]._constraintName, "didn't create a pseudo column.").toBe(
+              ['columns_schema', 'inbound_related_to_columns_table_2_fkey'].join('_')
             );
 
-            expect(detailedRef.related.length).toBe(1, "didn't remove the column from related references");
-            expect(detailedRef.related[0].table.name).toBe(
-              'inbound_related_to_columns_table',
-              'the name of related reference is not what was expected',
+            expect(detailedRef.related.length, "didn't remove the column from related references").toBe(1);
+            expect(detailedRef.related[0].table.name, 'the name of related reference is not what was expected').toBe(
+              'inbound_related_to_columns_table'
             );
           });
         });
@@ -834,10 +832,10 @@ exports.execute = function (options) {
           });
 
           it('if column type is not `text`, should ignore the asset annotation.', function () {
-            expect(assetRefCompactCols[9].name).toBe('col_asset_5', 'invalid name for compact');
-            expect(assetRefCompactCols[9].isPseudo).toBe(false, 'invalid isPseudo for compact');
-            expect(assetRefEntry.columns[8].name).toBe('col_asset_5', 'invalid name for entry');
-            expect(assetRefEntry.columns[8].isPseudo).toBe(false, 'invalid isPseudo for entry');
+            expect(assetRefCompactCols[9].name, 'invalid name for compact').toBe('col_asset_5');
+            expect(assetRefCompactCols[9].isPseudo, 'invalid isPseudo for compact').toBe(false);
+            expect(assetRefEntry.columns[8].name, 'invalid name for entry').toBe('col_asset_5');
+            expect(assetRefEntry.columns[8].isPseudo, 'invalid isPseudo for entry').toBe(false);
           });
 
           it('if the chosen row display key for heuristics is also an asset, should add it as an asset.', function () {
@@ -924,17 +922,17 @@ exports.execute = function (options) {
         it('with config option: `systemColumnsDisplayCompact=true`, RID should be first, RCB, RMB, RCT, RMT at the end', function () {
           areSameColumnList(compactSystemColumnsModeRef.generateColumnsList(), compactSystemColumnsModeColumns);
           //verify RID is first
-          expect(compactSystemColumnsModeColumns[0].baseColumns[0].name).toBe('RID', 'RID is not fisrt');
-          expect(compactSystemColumnsModeColumns.length).toBe(8, 'length missmatch');
+          expect(compactSystemColumnsModeColumns[0].baseColumns[0].name, 'RID is not fisrt').toBe('RID');
+          expect(compactSystemColumnsModeColumns.length, 'length missmatch').toBe(8);
           //verify RMB, RCB, RMT, RCT are last
-          expect(compactSystemColumnsModeColumns[4].isForeignKey).toBe(true, 'isForeignKey index=4 missmatch');
-          expect(compactSystemColumnsModeColumns[4].table.name).toBe('person', 'col index=4 missmatch');
+          expect(compactSystemColumnsModeColumns[4].isForeignKey, 'isForeignKey index=4 missmatch').toBe(true);
+          expect(compactSystemColumnsModeColumns[4].table.name, 'col index=4 missmatch').toBe('person');
 
-          expect(compactSystemColumnsModeColumns[5].isForeignKey).toBe(true, 'isForeignKey index=5 missmatch');
-          expect(compactSystemColumnsModeColumns[5].table.name).toBe('person', 'col index=5 missmatch');
+          expect(compactSystemColumnsModeColumns[5].isForeignKey, 'isForeignKey index=5 missmatch').toBe(true);
+          expect(compactSystemColumnsModeColumns[5].table.name, 'col index=5 missmatch').toBe('person');
 
-          expect(compactSystemColumnsModeColumns[6].name).toBe('RCT', 'col index=6 missmatch');
-          expect(compactSystemColumnsModeColumns[7].name).toBe('RMT', 'col index=7 missmatch');
+          expect(compactSystemColumnsModeColumns[6].name, 'col index=6 missmatch').toBe('RCT');
+          expect(compactSystemColumnsModeColumns[7].name, 'col index=7 missmatch').toBe('RMT');
         });
 
         it("with config option: `systemColumnsDisplayDetailed=['RCT', 'RMB', 'not_a_col', 'RID', 'col_1']`, RID should be first, RMB, RCT at the end.", function () {
@@ -945,24 +943,24 @@ exports.execute = function (options) {
           // order for system columns is always in the order of module._systemColumns
           // i.e. ['RID', 'RCB', 'RMB', 'RCT', 'RMT']
           areSameColumnList(detailedSystemColumnsModeRef.generateColumnsList(), detailedSystemColumnsModeColumns);
-          expect(columnNames.length).toBe(6, 'length missmatch');
+          expect(columnNames.length, 'length missmatch').toBe(6);
 
-          expect(detailedSystemColumnsModeColumns[0].baseColumns[0].name).toBe('RID', 'RID is not first');
+          expect(detailedSystemColumnsModeColumns[0].baseColumns[0].name, 'RID is not first').toBe('RID');
 
           // col_1 shouldn't be moved out of default order (defined before col_2 in table definition)
-          expect(columnNames.indexOf('col_1') < columnNames.indexOf('col_2')).toBeTruthy('col_1 is not before col_2');
+          expect(columnNames.indexOf('col_1') < columnNames.indexOf('col_2'), 'col_1 is not before col_2').toBeTruthy();
 
           // the only system columns, and should be at the end
-          expect(detailedSystemColumnsModeColumns[4].isForeignKey).toBe(true, 'isForeignKey index=4 missmatch');
-          expect(detailedSystemColumnsModeColumns[4].table.name).toBe('person', 'col index=4 missmatch');
+          expect(detailedSystemColumnsModeColumns[4].isForeignKey, 'isForeignKey index=4 missmatch').toBe(true);
+          expect(detailedSystemColumnsModeColumns[4].table.name, 'col index=4 missmatch').toBe('person');
 
-          expect(columnNames[5]).toBe('RCT', 'col index=5 missmatch');
+          expect(columnNames[5], 'col index=5 missmatch').toBe('RCT');
 
           // other system columns should not be present
-          expect(columnNames.indexOf('RCB')).toBe(-1, 'RCB in column list');
-          expect(columnNames.indexOf('RMT')).toBe(-1, 'RMT in column list');
+          expect(columnNames.indexOf('RCB'), 'RCB in column list').toBe(-1);
+          expect(columnNames.indexOf('RMT'), 'RMT in column list').toBe(-1);
           // not_a_col is not in the table definition, and should be ignored
-          expect(columnNames.indexOf('not_a_col')).toBe(-1, 'not_a_col in column list');
+          expect(columnNames.indexOf('not_a_col'), 'not_a_col in column list').toBe(-1);
         });
 
         it("with config option: `systemColumnsDisplayEntry=['RMB', 'RID', 'RMT']`, RID should be first, RMB, RMT at the end", function () {
@@ -973,18 +971,18 @@ exports.execute = function (options) {
 
           areSameColumnList(entrySystemColumnsModeRef.generateColumnsList(), entrySystemColumnsModeColumns);
           //verify RID is first
-          expect(entrySystemColumnsModeColumns[0].baseColumns[0].name).toBe('RID', 'RID is not first');
-          expect(entrySystemColumnsModeColumns.length).toBe(6, 'length mismatch');
+          expect(entrySystemColumnsModeColumns[0].baseColumns[0].name, 'RID is not first').toBe('RID');
+          expect(entrySystemColumnsModeColumns.length, 'length mismatch').toBe(6);
 
           // the only system columns, and should be at the end
-          expect(entrySystemColumnsModeColumns[4].isForeignKey).toBe(true, 'isForeignKey index=4 mismatch');
-          expect(entrySystemColumnsModeColumns[4].table.name).toBe('person', 'col index=4 mismatch');
+          expect(entrySystemColumnsModeColumns[4].isForeignKey, 'isForeignKey index=4 mismatch').toBe(true);
+          expect(entrySystemColumnsModeColumns[4].table.name, 'col index=4 mismatch').toBe('person');
 
-          expect(entrySystemColumnsModeColumns[5].name).toBe('RMT', 'col index=5 mismatch');
+          expect(entrySystemColumnsModeColumns[5].name, 'col index=5 mismatch').toBe('RMT');
 
           // other system columns should not be present
-          expect(columnNames.indexOf('RCB')).toBe(-1, 'RCB in column list');
-          expect(columnNames.indexOf('RCT')).toBe(-1, 'RMT in column list');
+          expect(columnNames.indexOf('RCB'), 'RCB in column list').toBe(-1);
+          expect(columnNames.indexOf('RCT'), 'RMT in column list').toBe(-1);
         });
 
         afterAll(function () {
@@ -1000,7 +998,7 @@ exports.execute = function (options) {
           compactRef.read(limit).then(
             function (page) {
               var tuples = page.tuples;
-              expect(tuples[0].values).toEqual(jasmine.arrayContaining(compactRefExpectedLinkedValue));
+              expect(tuples[0].values).toEqual(expect.strictArrayContaining(compactRefExpectedLinkedValue));
               done();
             },
             function (err) {
@@ -1014,12 +1012,12 @@ exports.execute = function (options) {
           entryRef.read(limit).then(
             function (page) {
               var tuples = page.tuples;
-              expect(tuples[0].values).toEqual(jasmine.arrayContaining(entryRefExpectedLinkedValue));
+              expect(tuples[0].values).toEqual(expect.strictArrayContaining(entryRefExpectedLinkedValue));
 
               entryCreateRef.read(limit).then(
                 function (page) {
                   var tuples = page.tuples;
-                  expect(tuples[0].values).toEqual(jasmine.arrayContaining(entryCreateRefExpectedLinkedValue));
+                  expect(tuples[0].values).toEqual(expect.strictArrayContaining(entryCreateRefExpectedLinkedValue));
                   done();
                 },
                 function (err) {
@@ -1040,15 +1038,15 @@ exports.execute = function (options) {
         var page;
         it('should return a link for PseudoColumns and value for Columns; and respect null values.', function () {
           page = options.ermRest._createPage(compactRef, null, referenceRawData, false, false);
-          expect(page.tuples[0].values).toEqual(jasmine.arrayContaining(compactRefExpectedPartialValue));
+          expect(page.tuples[0].values).toEqual(expect.strictArrayContaining(compactRefExpectedPartialValue));
         });
 
         it('in entry contexts should not return a link for PseudoColumns and just return row name; and respect null values.', function () {
           page = options.ermRest._createPage(entryRef, null, referenceRawData, false, false);
-          expect(page.tuples[0].values).toEqual(jasmine.arrayContaining(entryRefExpectedPartialValue));
+          expect(page.tuples[0].values).toEqual(expect.strictArrayContaining(entryRefExpectedPartialValue));
 
           page = options.ermRest._createPage(entryCreateRef, null, referenceRawData, false, false);
-          expect(page.tuples[0].values).toEqual(jasmine.arrayContaining(entryCreateRefExpectedPartialValue));
+          expect(page.tuples[0].values).toEqual(expect.strictArrayContaining(entryCreateRefExpectedPartialValue));
         });
       });
 
@@ -1057,7 +1055,7 @@ exports.execute = function (options) {
           assetRefEntry.read(limit).then(
             function (page) {
               var tuples = page.tuples;
-              expect(tuples[0].values).toEqual(jasmine.arrayContaining(assetEntryExpectedValue));
+              expect(tuples[0].values).toEqual(expect.strictArrayContaining(assetEntryExpectedValue));
               done();
             },
             function (err) {
@@ -1070,7 +1068,7 @@ exports.execute = function (options) {
           assetRefCompact.read(limit).then(
             function (page) {
               var tuples = page.tuples;
-              expect(tuples[0].values).toEqual(jasmine.arrayContaining(assetCompactExpectedValue));
+              expect(tuples[0].values).toEqual(expect.strictArrayContaining(assetCompactExpectedValue));
               done();
             },
             function (err) {
@@ -1084,7 +1082,7 @@ exports.execute = function (options) {
           assetRefDetailed.read(limit).then(
             function (page) {
               var tuples = page.tuples;
-              expect(tuples[0].values).toEqual(jasmine.arrayContaining(assetDetailedExpectedValue));
+              expect(tuples[0].values).toEqual(expect.strictArrayContaining(assetDetailedExpectedValue));
 
               done();
             },
@@ -1101,7 +1099,7 @@ exports.execute = function (options) {
           slashRef.read(limit).then(
             function (page) {
               var tuples = page.tuples;
-              expect(tuples[0].values).toEqual(jasmine.arrayContaining(tableWSlashData));
+              expect(tuples[0].values).toEqual(expect.strictArrayContaining(tableWSlashData));
               done();
             },
             function (err) {
@@ -1133,29 +1131,29 @@ exports.execute = function (options) {
         var cols = ref.contextualize.compact.columns;
         var names = cols.map(function (c) { return c.displayname.unformatted; });
 
-        expect(cols.length).toBe(3, 'compact columns length missmatch');
-        expect(names[0]).toBe('id', 'col index=0 should be id (unconditioned)');
-        expect(names[1]).toBe('col_a_inline_show', 'col index=1 should be col_a_inline_show (inline-show kept)');
-        expect(names[2]).toBe('col_c_key_show', 'col index=2 should be col_c_key_show (condition_key=show kept)');
-        expect(names.indexOf('col_b_inline_hide')).toBe(-1, 'inline-hide should be filtered out');
-        expect(names.indexOf('col_d_key_hide')).toBe(-1, 'condition_key=hide should be filtered out');
+        expect(cols.length, 'compact columns length missmatch').toBe(3);
+        expect(names[0], 'col index=0 should be id (unconditioned)').toBe('id');
+        expect(names[1], 'col index=1 should be col_a_inline_show (inline-show kept)').toBe('col_a_inline_show');
+        expect(names[2], 'col index=2 should be col_c_key_show (condition_key=show kept)').toBe('col_c_key_show');
+        expect(names.indexOf('col_b_inline_hide'), 'inline-hide should be filtered out').toBe(-1);
+        expect(names.indexOf('col_d_key_hide'), 'condition_key=hide should be filtered out').toBe(-1);
       });
 
       it('should apply the filter in entry context too (uniform across contexts).', function () {
         var cols = ref.contextualize.entry.columns;
         var names = cols.map(function (c) { return c.displayname.unformatted; });
 
-        expect(cols.length).toBe(1, 'entry columns length missmatch');
-        expect(names[0]).toBe('entry_col_a_show', 'entry-show column should be the only survivor');
-        expect(names.indexOf('entry_col_b_hide')).toBe(-1, 'entry-hide should be filtered out');
+        expect(cols.length, 'entry columns length missmatch').toBe(1);
+        expect(names[0], 'entry-show column should be the only survivor').toBe('entry_col_a_show');
+        expect(names.indexOf('entry_col_b_hide'), 'entry-hide should be filtered out').toBe(-1);
       });
     });
 
     /************** HELPER FUNCTIONS ************* */
     function areSameColumnList(cols1, cols2) {
-      expect(cols1.length).toEqual(cols2.length, "didn't have the same length.");
+      expect(cols1.length, "didn't have the same length.").toEqual(cols2.length);
       for (var i = 0; i < cols1.length; i++) {
-        expect(cols1[i].name).toEqual(cols2[i].name, 'missmatch in column with index=' + i);
+        expect(cols1[i].name, 'missmatch in column with index=' + i).toEqual(cols2[i].name);
       }
     }
 
@@ -1165,7 +1163,7 @@ exports.execute = function (options) {
           test.ref.columns.map(function (col) {
             return col.isPseudo && (col.isKey || col.isForeignKey || col.isInboundForeignKey) ? col._constraintName : col.name;
           }),
-        ).toEqual(jasmine.arrayContaining(test.expected));
+        ).toEqual(expect.strictArrayContaining(test.expected));
       });
     }
   });

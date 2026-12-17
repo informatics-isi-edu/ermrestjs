@@ -18,7 +18,7 @@ exports.execute = function (options) {
                 var fk_names = schema.tables.get(table).referredBy._contextualize(context).map( function(fk){
                     return fk.foreignKey.constraint_names[0][1]; // return the actual constraint_name
                 });
-                expect(fk_names).toHaveSameItems(cases[context], !check_order, "failed for context: " + context);
+                expect(fk_names, "failed for context: " + context).toHaveSameItems(cases[context], !check_order);
             });
         }
 

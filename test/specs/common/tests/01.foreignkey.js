@@ -298,8 +298,8 @@ exports.execute = function(options) {
             var fkColCompact, fkColCompactBrief, fkColCompactSelect, fkColDetailed;
 
             var testFKColumn = function (col, message) {
-                expect(col.isForeignKey).toBe(true, "is not foreignkey: " + message);
-                expect(col.foreignKey._constraintName).toEqual("common_schema_2_table_show_fk_links_fk1", "invalid constraint name: " + message);
+                expect(col.isForeignKey, "is not foreignkey: " + message).toBe(true);
+                expect(col.foreignKey._constraintName, "invalid constraint name: " + message).toEqual("common_schema_2_table_show_fk_links_fk1");
                 expect(col.RID).toBeDefined();
             }
 

@@ -84,19 +84,18 @@ exports.execute = function (options) {
       it('the citation object should be properly defined with a title.', function (done) {
         // tuple with title
         tuple = tuples[0];
-        expect(reference.citation).not.toBe(null, 'Citation is null');
+        expect(reference.citation, 'Citation is null').not.toBe(null);
 
         var citation = reference.citation.compute(tuple);
-        expect(citation.journal).toBe('Journal of ISRD Test Data', 'Journal does not match for tuple[0]');
-        expect(citation.author).toBe('John Doe', 'Author does not match for tuple[0]');
-        expect(citation.title).toBe('The First & Only Data Row', 'Title does not match for tuple[0]');
-        expect(citation.year).toBe('2018', 'Year does not match for tuple[0]');
-        expect(citation.url).toBe(
+        expect(citation.journal, 'Journal does not match for tuple[0]').toBe('Journal of ISRD Test Data');
+        expect(citation.author, 'Author does not match for tuple[0]').toBe('John Doe');
+        expect(citation.title, 'Title does not match for tuple[0]').toBe('The First & Only Data Row');
+        expect(citation.year, 'Year does not match for tuple[0]').toBe('2018');
+        expect(citation.url, 'Url does not match for tuple[0]').toBe(
           'https://example.org/chaise/record/citation_schema:citation_w_mustache/RID=' +
-            utils.findEntityRID(options, schemaName, 'citation_w_mustache', 'id', '1'),
-          'Url does not match for tuple[0]',
+            utils.findEntityRID(options, schemaName, 'citation_w_mustache', 'id', '1')
         );
-        expect(citation.id).toBe('1', 'Id does not match for tuple[0]');
+        expect(citation.id, 'Id does not match for tuple[0]').toBe('1');
 
         done();
       });
@@ -104,19 +103,18 @@ exports.execute = function (options) {
       it('the citation object should be properly defined without a title.', function (done) {
         // tuple without title
         tuple = tuples[1];
-        expect(reference.citation).not.toBe(null, 'Citation is null');
+        expect(reference.citation, 'Citation is null').not.toBe(null);
 
         var citation = reference.citation.compute(tuple);
-        expect(citation.journal).toBe('Journal of ISRD Test Data', 'Journal does not match for tuple[1]');
-        expect(citation.author).toBe('John Doe', 'Author does not match for tuple[1]');
-        expect(citation.title).toBe('No title', 'Title does not match for tuple[1]');
-        expect(citation.year).toBe('2018', 'Year does not match for tuple[1]');
-        expect(citation.url).toBe(
+        expect(citation.journal, 'Journal does not match for tuple[1]').toBe('Journal of ISRD Test Data');
+        expect(citation.author, 'Author does not match for tuple[1]').toBe('John Doe');
+        expect(citation.title, 'Title does not match for tuple[1]').toBe('No title');
+        expect(citation.year, 'Year does not match for tuple[1]').toBe('2018');
+        expect(citation.url, 'Url does not match for tuple[0]').toBe(
           'https://example.org/chaise/record/citation_schema:citation_w_mustache/RID=' +
-            utils.findEntityRID(options, schemaName, 'citation_w_mustache', 'id', '2'),
-          'Url does not match for tuple[0]',
+            utils.findEntityRID(options, schemaName, 'citation_w_mustache', 'id', '2')
         );
-        expect(citation.id).toBe('2', 'Id does not match for tuple[1]');
+        expect(citation.id, 'Id does not match for tuple[1]').toBe('2');
 
         done();
       });
@@ -124,8 +122,8 @@ exports.execute = function (options) {
       it("when a required field's template evaluates to `null`, citation should be `null`.", function (done) {
         // tuple with journal template that evaluates to null (journal value is missing)
         tuple = tuples[2];
-        expect(reference.citation).not.toBe(null, 'Citation is not null');
-        expect(reference.citation.compute(tuple)).toBe(null, 'Computed value is not null');
+        expect(reference.citation, 'Citation is not null').not.toBe(null);
+        expect(reference.citation.compute(tuple), 'Computed value is not null').toBe(null);
         done();
       });
     });
@@ -157,19 +155,18 @@ exports.execute = function (options) {
 
         // tuple with title
         tuple = tuples[0];
-        expect(reference.citation).not.toBe(null, 'Citation is null');
+        expect(reference.citation, 'Citation is null').not.toBe(null);
 
         var citation = reference.citation.compute(tuple);
-        expect(citation.journal).toBe('Journal of ISRD Test Data', 'Journal does not match for tuple[0]');
-        expect(citation.author).toBe('John Doe', 'Author does not match for tuple[0]');
-        expect(citation.title).toBe('The First & Only Data Row', 'Title does not match for tuple[0]');
-        expect(citation.year).toBe(year, 'Year does not match for tuple[0]');
-        expect(citation.url).toBe(
+        expect(citation.journal, 'Journal does not match for tuple[0]').toBe('Journal of ISRD Test Data');
+        expect(citation.author, 'Author does not match for tuple[0]').toBe('John Doe');
+        expect(citation.title, 'Title does not match for tuple[0]').toBe('The First & Only Data Row');
+        expect(citation.year, 'Year does not match for tuple[0]').toBe(year);
+        expect(citation.url, 'Url does not match for tuple[0]').toBe(
           'https://example.org/chaise/record/citation_schema:citation_w_handlebars/RID=' +
-            utils.findEntityRID(options, schemaName, 'citation_w_handlebars', 'id', '1'),
-          'Url does not match for tuple[0]',
+            utils.findEntityRID(options, schemaName, 'citation_w_handlebars', 'id', '1')
         );
-        expect(citation.id).toBe('1', 'Id does not match for tuple[0]');
+        expect(citation.id, 'Id does not match for tuple[0]').toBe('1');
 
         done();
       });
@@ -180,19 +177,18 @@ exports.execute = function (options) {
 
         // tuple without title
         tuple = tuples[1];
-        expect(reference.citation).not.toBe(null, 'Citation is null');
+        expect(reference.citation, 'Citation is null').not.toBe(null);
 
         var citation = reference.citation.compute(tuple);
-        expect(citation.journal).toBe('Journal of ISRD Test Data', 'Journal does not match for tuple[1]');
-        expect(citation.author).toBe('John Doe', 'Author does not match for tuple[1]');
-        expect(citation.title).toBe('No title', 'Title does not match for tuple[1]');
-        expect(citation.year).toBe(year, 'Year does not match for tuple[1]');
-        expect(citation.url).toBe(
+        expect(citation.journal, 'Journal does not match for tuple[1]').toBe('Journal of ISRD Test Data');
+        expect(citation.author, 'Author does not match for tuple[1]').toBe('John Doe');
+        expect(citation.title, 'Title does not match for tuple[1]').toBe('No title');
+        expect(citation.year, 'Year does not match for tuple[1]').toBe(year);
+        expect(citation.url, 'Url does not match for tuple[1]').toBe(
           'https://example.org/chaise/record/citation_schema:citation_w_handlebars/RID=' +
-            utils.findEntityRID(options, schemaName, 'citation_w_handlebars', 'id', '2'),
-          'Url does not match for tuple[1]',
+            utils.findEntityRID(options, schemaName, 'citation_w_handlebars', 'id', '2')
         );
-        expect(citation.id).toBe('2', 'Id does not match for tuple[1]');
+        expect(citation.id, 'Id does not match for tuple[1]').toBe('2');
 
         done();
       });
@@ -200,8 +196,8 @@ exports.execute = function (options) {
       it("when a required field's template evaluates to `null`, citation should be `null`.", function (done) {
         // tuple with journal template that evaluates to null (journal value is missing)
         tuple = tuples[2];
-        expect(reference.citation).not.toBe(null, 'Citation is not null');
-        expect(reference.citation.compute(tuple)).toBe(null, 'Computed value is not null');
+        expect(reference.citation, 'Citation is not null').not.toBe(null);
+        expect(reference.citation.compute(tuple), 'Computed value is not null').toBe(null);
 
         done();
       });
@@ -221,15 +217,14 @@ exports.execute = function (options) {
             .then(function (response) {
               tuple = response.tuples[0];
 
-              expect(reference.citation).not.toBe(null, 'citation was null');
+              expect(reference.citation, 'citation was null').not.toBe(null);
 
               citation = reference.citation;
-              expect(citation.hasWaitFor).toBe(false, 'hasWaitFor missmatch');
-              expect(citation.hasWaitForAggregate).toBe(false, 'hasWaitForAggregate missmatch');
-              expect(citation.waitFor.length).toBe(1, 'wait-for length missmatch');
-              expect(citation.waitFor[0].sourceObject.source).toEqual(
-                [{ outbound: ['citation_schema', 'citation_w_waitfor_fk1'] }, { outbound: ['citation_schema', 'journal_fk1'] }, 'RID'],
-                'sourceobject missmatch',
+              expect(citation.hasWaitFor, 'hasWaitFor missmatch').toBe(false);
+              expect(citation.hasWaitForAggregate, 'hasWaitForAggregate missmatch').toBe(false);
+              expect(citation.waitFor.length, 'wait-for length missmatch').toBe(1);
+              expect(citation.waitFor[0].sourceObject.source, 'sourceobject missmatch').toEqual(
+                [{ outbound: ['citation_schema', 'citation_w_waitfor_fk1'] }, { outbound: ['citation_schema', 'journal_fk1'] }, 'RID']
               );
 
               done();
@@ -245,16 +240,15 @@ exports.execute = function (options) {
           // citation.year value is based on the value of RCT
           var year = moment().format('YYYY');
 
-          expect(computedCitation.journal).toBe('journal defined name (computer science)', 'Journal missmatch');
-          expect(computedCitation.author).toBe('Record author', 'Author missmatch');
-          expect(computedCitation.title).toBe('Record title', 'Title missmatch');
-          expect(computedCitation.year).toBe(year, 'Year missmatch');
-          expect(computedCitation.url).toBe(
+          expect(computedCitation.journal, 'Journal missmatch').toBe('journal defined name (computer science)');
+          expect(computedCitation.author, 'Author missmatch').toBe('Record author');
+          expect(computedCitation.title, 'Title missmatch').toBe('Record title');
+          expect(computedCitation.year, 'Year missmatch').toBe(year);
+          expect(computedCitation.url, 'Url missmatch').toBe(
             'https://example.org/chaise/record/citation_schema:citation_w_waitfor/RID=' +
-              utils.findEntityRID(options, schemaName, 'citation_w_waitfor', 'id', '1'),
-            'Url missmatch',
+              utils.findEntityRID(options, schemaName, 'citation_w_waitfor', 'id', '1')
           );
-          expect(computedCitation.id).toBe('1', 'id missmatch');
+          expect(computedCitation.id, 'id missmatch').toBe('1');
           done();
         });
       });
@@ -272,19 +266,18 @@ exports.execute = function (options) {
             .then(function (response) {
               tuple = response.tuples[0];
 
-              expect(reference.citation).not.toBe(null, 'citation was null');
+              expect(reference.citation, 'citation was null').not.toBe(null);
 
               citation = reference.citation;
-              expect(citation.hasWaitFor).toBe(true, 'hasWaitFor missmatch');
-              expect(citation.hasWaitForAggregate).toBe(true, 'hasWaitForAggregate missmatch');
-              expect(citation.waitFor.length).toBe(1, 'wait-for length missmatch');
-              expect(citation.waitFor[0].sourceObject.source).toEqual(
+              expect(citation.hasWaitFor, 'hasWaitFor missmatch').toBe(true);
+              expect(citation.hasWaitForAggregate, 'hasWaitForAggregate missmatch').toBe(true);
+              expect(citation.waitFor.length, 'wait-for length missmatch').toBe(1);
+              expect(citation.waitFor[0].sourceObject.source, 'sourceobject missmatch').toEqual(
                 [
                   { inbound: ['citation_schema', 'citation_w_waitfor_agg_authors_fk2'] },
                   { outbound: ['citation_schema', 'citation_w_waitfor_agg_authors_fk1'] },
                   'RID',
-                ],
-                'sourceobject missmatch',
+                ]
               );
 
               done();
@@ -311,16 +304,16 @@ exports.execute = function (options) {
         })
         .then(function (response) {
           tuple = response.tuples[0];
-          expect(reference.citation).not.toBe(null, 'Citation is null');
+          expect(reference.citation, 'Citation is null').not.toBe(null);
 
           // tuple with title
           var citation = reference.citation.compute(tuple);
-          expect(citation.journal).toBe('Journal of ISRD Test Data', 'Journal does not match');
-          expect(citation.author).toBe('John Doe', 'Author does not match');
-          expect(citation.title).toBe('The First Data Row', 'Title does not match');
-          expect(citation.year).toBe('2018', 'Year does not match');
-          expect(citation.url).toBe('https://example.org/id=1', 'Url does not match');
-          expect(citation.id).toBe('1', 'Id does not match');
+          expect(citation.journal, 'Journal does not match').toBe('Journal of ISRD Test Data');
+          expect(citation.author, 'Author does not match').toBe('John Doe');
+          expect(citation.title, 'Title does not match').toBe('The First Data Row');
+          expect(citation.year, 'Year does not match').toBe('2018');
+          expect(citation.url, 'Url does not match').toBe('https://example.org/id=1');
+          expect(citation.id, 'Id does not match').toBe('1');
 
           done();
         })
@@ -336,7 +329,7 @@ exports.execute = function (options) {
       options.ermRest
         .resolve(missingRequiredCitationUri, { cid: 'test' })
         .then(function (response) {
-          expect(response.citation).toBe(null, 'Citation is not null');
+          expect(response.citation, 'Citation is not null').toBe(null);
 
           done();
         })
@@ -350,7 +343,7 @@ exports.execute = function (options) {
       options.ermRest
         .resolve(noCitationUri, { cid: 'test' })
         .then(function (response) {
-          expect(response.citation).toBe(null, 'Citation is not null');
+          expect(response.citation, 'Citation is not null').toBe(null);
 
           done();
         })

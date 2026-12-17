@@ -101,7 +101,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -113,7 +113,7 @@ exports.execute = function (options) {
 
       it('reference.display should be an object that is defined and display.type is set to table', function () {
         var display = reference.display;
-        expect(display).toEqual(jasmine.any(Object));
+        expect(display).toEqual(expect.anyNonNullObject());
         expect(display.type).toEqual('table');
       });
 
@@ -122,7 +122,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -136,10 +136,10 @@ exports.execute = function (options) {
         var tuples = page.tuples;
         for (var i = 0; i < limit; i++) {
           var tuple = tuples[i];
-          expect(tuple.displayname.value).toBe(tuple.values[0], 'displayname value missmatch');
-          expect(tuple.displayname.unformatted).toBe(tuple.values[0], 'displayname unformatted missmatch');
-          expect(tuple.rowName.value).toBe(tuple.values[0], 'rowName value missmatch');
-          expect(tuple.rowName.unformatted).toBe(tuple.values[0], 'rowName unformatted missmatch');
+          expect(tuple.displayname.value, 'displayname value missmatch').toBe(tuple.values[0]);
+          expect(tuple.displayname.unformatted, 'displayname unformatted missmatch').toBe(tuple.values[0]);
+          expect(tuple.rowName.value, 'rowName value missmatch').toBe(tuple.values[0]);
+          expect(tuple.rowName.unformatted, 'rowName unformatted missmatch').toBe(tuple.values[0]);
         }
       });
     });
@@ -153,13 +153,13 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             options.ermRest.resolve(table3EntityUri, { cid: 'test' }).then(
               function (response) {
                 reference2 = response;
 
-                expect(reference2).toEqual(jasmine.any(Object));
+                expect(reference2).toEqual(expect.anyNonNullObject());
 
                 done();
               },
@@ -176,7 +176,7 @@ exports.execute = function (options) {
 
       it('reference.display should be an object that is defined and display.type is set to table', function () {
         var display = reference.display;
-        expect(display).toEqual(jasmine.any(Object));
+        expect(display).toEqual(expect.anyNonNullObject());
         expect(display.type).toEqual('table');
       });
 
@@ -185,13 +185,13 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             reference2.read(limit).then(
               function (response) {
                 page2 = response;
 
-                expect(page2).toEqual(jasmine.any(Object));
+                expect(page2).toEqual(expect.anyNonNullObject());
 
                 done();
               },
@@ -210,10 +210,10 @@ exports.execute = function (options) {
         var tuples = page.tuples;
         for (var i = 0; i < limit; i++) {
           var tuple = tuples[i];
-          expect(tuple.displayname.value).toBe(tuple.values[1], 'displayname value missmatch');
-          expect(tuple.displayname.unformatted).toBe(tuple.values[1], 'displayname unformatted missmatch');
-          expect(tuple.rowName.value).toBe(tuple.values[1], 'rowName value missmatch');
-          expect(tuple.rowName.unformatted).toBe(tuple.values[1], 'rowName unformatted missmatch');
+          expect(tuple.displayname.value, 'displayname value missmatch').toBe(tuple.values[1]);
+          expect(tuple.displayname.unformatted, 'displayname unformatted missmatch').toBe(tuple.values[1]);
+          expect(tuple.rowName.value, 'rowName value missmatch').toBe(tuple.values[1]);
+          expect(tuple.rowName.unformatted, 'rowName unformatted missmatch').toBe(tuple.values[1]);
         }
       });
 
@@ -221,10 +221,10 @@ exports.execute = function (options) {
         var tuples = page2.tuples;
         for (var i = 0; i < limit; i++) {
           var tuple = tuples[i];
-          expect(tuple.displayname.value).toBe(tuple.values[1], 'displayname value missmatch');
-          expect(tuple.displayname.unformatted).toBe(tuple.values[1], 'displayname unformatted missmatch');
-          expect(tuple.rowName.value).toBe(tuple.values[1], 'rowName value missmatch');
-          expect(tuple.rowName.unformatted).toBe(tuple.values[1], 'rowName unformatted missmatch');
+          expect(tuple.displayname.value, 'displayname value missmatch').toBe(tuple.values[1]);
+          expect(tuple.displayname.unformatted, 'displayname unformatted missmatch').toBe(tuple.values[1]);
+          expect(tuple.rowName.value, 'rowName value missmatch').toBe(tuple.values[1]);
+          expect(tuple.rowName.unformatted, 'rowName unformatted missmatch').toBe(tuple.values[1]);
         }
       });
     });
@@ -244,10 +244,10 @@ exports.execute = function (options) {
             var tuples = page.tuples;
             for (var i = 0; i < limit; i++) {
               var tuple = tuples[i];
-              expect(tuple.displayname.value).toBe(tuple.data.text_col, 'displayname value missmatch for i=' + i);
-              expect(tuple.displayname.unformatted).toBe(tuple.data.text_col, 'displayname unformatted missmatch for i=' + i);
-              expect(tuple.rowName.value).toBe(tuple.data.text_col, 'rowName value missmatch for i=' + i);
-              expect(tuple.rowName.unformatted).toBe(tuple.data.text_col, 'rowName unformatted missmatch for i=' + i);
+              expect(tuple.displayname.value, 'displayname value missmatch for i=' + i).toBe(tuple.data.text_col);
+              expect(tuple.displayname.unformatted, 'displayname unformatted missmatch for i=' + i).toBe(tuple.data.text_col);
+              expect(tuple.rowName.value, 'rowName value missmatch for i=' + i).toBe(tuple.data.text_col);
+              expect(tuple.rowName.unformatted, 'rowName unformatted missmatch for i=' + i).toBe(tuple.data.text_col);
             }
 
             done();
@@ -267,7 +267,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -279,7 +279,7 @@ exports.execute = function (options) {
 
       it('reference.display should be an object that is defined and display.type is set to table', function () {
         var display = reference.display;
-        expect(display).toEqual(jasmine.any(Object));
+        expect(display).toEqual(expect.anyNonNullObject());
         expect(display.type).toEqual('table');
       });
 
@@ -288,7 +288,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -308,7 +308,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -320,7 +320,7 @@ exports.execute = function (options) {
 
       it('reference.display should be an object that is defined and display.type is set to table', function () {
         var display = reference.display;
-        expect(display).toEqual(jasmine.any(Object));
+        expect(display).toEqual(expect.anyNonNullObject());
         expect(display.type).toEqual('table');
       });
 
@@ -329,7 +329,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -344,10 +344,10 @@ exports.execute = function (options) {
         for (var i = 0; i < limit; i++) {
           var tuple = tuples[i];
           var expected = tuple.values[1] + ' ' + tuple.values[2];
-          expect(tuple.displayname.value).toBe('<strong>' + expected + '</strong>', 'displayname value missmatch');
-          expect(tuple.displayname.unformatted).toBe('**' + expected + '**', 'displayname unformatted missmatch');
-          expect(tuple.rowName.value).toBe('<strong>' + expected + '</strong>', 'rowName value missmatch');
-          expect(tuple.rowName.unformatted).toBe('**' + expected + '**', 'rowName unformatted missmatch');
+          expect(tuple.displayname.value, 'displayname value missmatch').toBe('<strong>' + expected + '</strong>');
+          expect(tuple.displayname.unformatted, 'displayname unformatted missmatch').toBe('**' + expected + '**');
+          expect(tuple.rowName.value, 'rowName value missmatch').toBe('<strong>' + expected + '</strong>');
+          expect(tuple.rowName.unformatted, 'rowName unformatted missmatch').toBe('**' + expected + '**');
         }
       });
     });
@@ -361,7 +361,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -373,7 +373,7 @@ exports.execute = function (options) {
 
       it('reference.display should be an object that is defined and display.type is set to table', function () {
         var display = reference.display;
-        expect(display).toEqual(jasmine.any(Object));
+        expect(display).toEqual(expect.anyNonNullObject());
         expect(display.type).toEqual('table');
       });
 
@@ -382,7 +382,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -398,10 +398,10 @@ exports.execute = function (options) {
           var tuple = tuples[i];
           // if no firstname, just show lastname without a space
           var expected = tuple.values[1] ? tuple.values[1] + ' ' + tuple.values[2] : tuple.values[2];
-          expect(tuple.displayname.value).toBe(expected, 'displayname value missmatch');
-          expect(tuple.displayname.unformatted).toBe(expected, 'displayname unformatted missmatch');
-          expect(tuple.rowName.value).toBe(expected, 'rowName value missmatch');
-          expect(tuple.rowName.unformatted).toBe(expected, 'rowName unformatted missmatch');
+          expect(tuple.displayname.value, 'displayname value missmatch').toBe(expected);
+          expect(tuple.displayname.unformatted, 'displayname unformatted missmatch').toBe(expected);
+          expect(tuple.rowName.value, 'rowName value missmatch').toBe(expected);
+          expect(tuple.rowName.unformatted, 'rowName unformatted missmatch').toBe(expected);
         }
       });
     });
@@ -429,13 +429,11 @@ exports.execute = function (options) {
             tuples = page.tuples;
             tuples.forEach(function (tuple, i) {
               var expected = tuple.values[2];
-              expect(tuple.displayname.value).toBe(
-                '<span class="new-class">' + expected + '</span>',
-                'displayname value missmatch for tuple index=' + i,
+              expect(tuple.displayname.value, 'displayname value missmatch for tuple index=' + i).toBe(
+                '<span class="new-class">' + expected + '</span>'
               );
-              expect(tuple.displayname.unformatted).toBe(
-                ':span:' + expected + ':/span:{.new-class}',
-                'displayname unformatted missmatch for tuple index=' + i,
+              expect(tuple.displayname.unformatted, 'displayname unformatted missmatch for tuple index=' + i).toBe(
+                ':span:' + expected + ':/span:{.new-class}'
               );
             });
             done();
@@ -447,13 +445,11 @@ exports.execute = function (options) {
 
       it('tuple rowName should NOT use row_name/title', function (done) {
         tuples.forEach(function (tuple, i) {
-          expect(tuple.rowName.value).toBe(
-            '<strong>' + tuple.values[1] + ' ' + tuple.values[2] + '</strong>',
-            'rowName value missmatch for tuple index=' + i,
+          expect(tuple.rowName.value, 'rowName value missmatch for tuple index=' + i).toBe(
+            '<strong>' + tuple.values[1] + ' ' + tuple.values[2] + '</strong>'
           );
-          expect(tuple.rowName.unformatted).toBe(
-            '**' + tuple.values[1] + ' ' + tuple.values[2] + '**',
-            'rowName unformatted missmatch for tuple index=' + i,
+          expect(tuple.rowName.unformatted, 'rowName unformatted missmatch for tuple index=' + i).toBe(
+            '**' + tuple.values[1] + ' ' + tuple.values[2] + '**'
           );
         });
         done();
@@ -469,7 +465,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response.contextualize.detailed;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -481,7 +477,7 @@ exports.execute = function (options) {
 
       it('reference.display should be an object that is defined and display.type is set to markdown', function () {
         var display = reference.display;
-        expect(display).toEqual(jasmine.any(Object));
+        expect(display).toEqual(expect.anyNonNullObject());
         expect(display.type).toEqual('markdown');
       });
 
@@ -512,7 +508,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -643,8 +639,8 @@ exports.execute = function (options) {
                   expected[index].rowName +
                   '</a>';
               }
-              expect(t.displayname.value).toEqual(val, 'index= ' + index + '. displayname missmatch.');
-              expect(t.rowName.value).toEqual(val, 'index= ' + index + '. rowName missmatch.');
+              expect(t.displayname.value, 'index= ' + index + '. displayname missmatch.').toEqual(val);
+              expect(t.rowName.value, 'index= ' + index + '. rowName missmatch.').toEqual(val);
             });
             done();
           })
@@ -662,8 +658,8 @@ exports.execute = function (options) {
           .then(function (page) {
             var expected = ['10001: 10001', '10002: 10002', '10003: 10003', '10004: 10004', '10005: 10005', ''];
             page.tuples.forEach(function (t, index) {
-              expect(t.displayname.value).toEqual(expected[index], 'index= ' + index + '. displayname missmatch.');
-              expect(t.rowName.value).toEqual(expected[index], 'index= ' + index + '. rowName missmatch.');
+              expect(t.displayname.value, 'index= ' + index + '. displayname missmatch.').toEqual(expected[index]);
+              expect(t.rowName.value, 'index= ' + index + '. rowName missmatch.').toEqual(expected[index]);
             });
             done();
           })
@@ -681,8 +677,8 @@ exports.execute = function (options) {
           .then(function (page) {
             var expected = ['20001: 20001', '20002: 20002', '20003: 20003', '20004: 20004', '20005: 20005', ''];
             page.tuples.forEach(function (t, index) {
-              expect(t.displayname.value).toEqual(expected[index], 'index= ' + index + '. displayname missmatch.');
-              expect(t.rowName.value).toEqual(expected[index], 'index= ' + index + '. rowName missmatch.');
+              expect(t.displayname.value, 'index= ' + index + '. displayname missmatch.').toEqual(expected[index]);
+              expect(t.rowName.value, 'index= ' + index + '. rowName missmatch.').toEqual(expected[index]);
             });
             done();
           })
@@ -703,7 +699,7 @@ exports.execute = function (options) {
           .then(function (page) {
             var expected = 'catalog_snapshot:' + catalog_id + ', catalog_id:' + catalog_id;
 
-            expect(page.tuples[0].displayname.value).toEqual(expected, 'catalog snapshot displayname mismatch.');
+            expect(page.tuples[0].displayname.value, 'catalog snapshot displayname mismatch.').toEqual(expected);
             done();
           })
           .catch(function (err) {
@@ -718,13 +714,13 @@ exports.execute = function (options) {
           .resolve(tableCompactOptionsEntityUri, { cid: 'test' })
           .then(function (ref) {
             var ref = ref.contextualize.compact;
-            expect(ref.display.collapseToc).toBeTruthy('Collapse ToC compact mismatch');
-            expect(ref.display.hideColumnHeaders).toBeTruthy('Hide Column Headers compact mismatch');
+            expect(ref.display.collapseToc, 'Collapse ToC compact mismatch').toBeTruthy();
+            expect(ref.display.hideColumnHeaders, 'Hide Column Headers compact mismatch').toBeTruthy();
 
             // other contexts should return false values
             ref = ref.contextualize.detailed;
-            expect(ref.display.collapseToc).toBeFalsy('Collapse ToC detailed mismatch');
-            expect(ref.display.hideColumnHeaders).toBeFalsy('Hide Column Headers detailed mismatch');
+            expect(ref.display.collapseToc, 'Collapse ToC detailed mismatch').toBeFalsy();
+            expect(ref.display.hideColumnHeaders, 'Hide Column Headers detailed mismatch').toBeFalsy();
 
             done();
           })
@@ -745,27 +741,27 @@ exports.execute = function (options) {
           .then(function (ref) {
             var ref = ref.contextualize.compact;
             // based on supplied default value
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact mismatch').toBeTruthy();
 
             ref = ref.contextualize.detailed;
             // not available in this context
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open detailed mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open detailed mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelect;
             // based on supplied default value
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelectAssociation;
             // based on inheritence
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select association mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelectAssociationLink;
             // based on inheritence
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select association link mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association link mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelectForeignKey;
             // based on supplied value
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select foreign_key mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select foreign_key mismatch').toBeFalsy();
 
             done();
           })
@@ -783,22 +779,22 @@ exports.execute = function (options) {
           .resolve(tableCompactOptionsEntityUri, { cid: 'test' })
           .then(function (ref) {
             var ref = ref.contextualize.compact;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact mismatch').toBeTruthy();
 
             ref = ref.contextualize.detailed;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open detailed mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open detailed mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelect;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectAssociation;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectAssociationLink;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association link mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association link mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectForeignKey;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select foreign_key mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select foreign_key mismatch').toBeFalsy();
 
             done();
           })
@@ -816,22 +812,22 @@ exports.execute = function (options) {
           .resolve(tableCompactOptionsEntityUri, { cid: 'test' })
           .then(function (ref) {
             var ref = ref.contextualize.compact;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact mismatch').toBeTruthy();
 
             ref = ref.contextualize.detailed;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open detailed mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open detailed mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelect;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelectAssociation;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectAssociationLink;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association link mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association link mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectForeignKey;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select foreign_key mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select foreign_key mismatch').toBeFalsy();
 
             done();
           })
@@ -849,22 +845,22 @@ exports.execute = function (options) {
           .resolve(tableCompactOptionsEntityUri, { cid: 'test' })
           .then(function (ref) {
             var ref = ref.contextualize.compact;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact mismatch').toBeFalsy();
 
             ref = ref.contextualize.detailed;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open detailed mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open detailed mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelect;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectAssociation;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectAssociationLink;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association link mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association link mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectForeignKey;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select foreign_key mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select foreign_key mismatch').toBeTruthy();
 
             done();
           })
@@ -882,22 +878,22 @@ exports.execute = function (options) {
           .resolve(tableCompactOptionsEntityUri, { cid: 'test' })
           .then(function (ref) {
             var ref = ref.contextualize.compact;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact mismatch').toBeFalsy();
 
             ref = ref.contextualize.detailed;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open detailed mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open detailed mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelect;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select mismatch').toBeFalsy();
 
             ref = ref.contextualize.compactSelectAssociation;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectAssociationLink;
-            expect(ref.display.facetPanelOpen).toBeTruthy('Facet Panel Open compact select association link mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select association link mismatch').toBeTruthy();
 
             ref = ref.contextualize.compactSelectForeignKey;
-            expect(ref.display.facetPanelOpen).toBeFalsy('Facet Panel Open compact select foreign_key mismatch');
+            expect(ref.display.facetPanelOpen, 'Facet Panel Open compact select foreign_key mismatch').toBeFalsy();
 
             done();
           })
@@ -916,8 +912,8 @@ exports.execute = function (options) {
           .then(function (ref) {
             refWithHideRowCountAnnot = ref;
 
-            expect(ref.contextualize.compact.display.hideRowCount).toBeFalsy('hide Row Count compact missmatch');
-            expect(ref.contextualize.compactSelect.display.hideRowCount).toBeTruthy('hide Row Count compact/select missmatch');
+            expect(ref.contextualize.compact.display.hideRowCount, 'hide Row Count compact missmatch').toBeFalsy();
+            expect(ref.contextualize.compactSelect.display.hideRowCount, 'hide Row Count compact/select missmatch').toBeTruthy();
 
             done();
           })
@@ -932,8 +928,8 @@ exports.execute = function (options) {
           .then(function (ref) {
             refWithoutHideRowCountAnnot = ref;
 
-            expect(ref.contextualize.compact.display.hideRowCount).toBeTruthy('hide Row Count compact missmatch');
-            expect(ref.contextualize.compactSelect.display.hideRowCount).toBeFalsy('hide Row Count compact/select missmatch');
+            expect(ref.contextualize.compact.display.hideRowCount, 'hide Row Count compact missmatch').toBeTruthy();
+            expect(ref.contextualize.compactSelect.display.hideRowCount, 'hide Row Count compact/select missmatch').toBeFalsy();
 
             done();
           })
@@ -944,8 +940,8 @@ exports.execute = function (options) {
 
       it('should return false if not defined for the context', function () {
         // both are not defined for detailed
-        expect(refWithHideRowCountAnnot.contextualize.detailed.display.hideRowCount).toBeFalsy('missmatch for first reference');
-        expect(refWithoutHideRowCountAnnot.contextualize.detailed.display.hideRowCount).toBeFalsy('missmatch for second reference');
+        expect(refWithHideRowCountAnnot.contextualize.detailed.display.hideRowCount, 'missmatch for first reference').toBeFalsy();
+        expect(refWithoutHideRowCountAnnot.contextualize.detailed.display.hideRowCount, 'missmatch for second reference').toBeFalsy();
       });
     });
 
@@ -1050,63 +1046,62 @@ exports.execute = function (options) {
           ['entry/edit', ref.contextualize.entryEdit],
         ].forEach(([context, contextRef]) => {
           const res = compute(contextRef);
-          expect(res.isHTML).toBe(true, context + ': isHTML mismatch');
-          expect(res.value).toBe(expectedValue, context + ': value mismatch');
+          expect(res.isHTML, context + ': isHTML mismatch').toBe(true);
+          expect(res.value, context + ': value mismatch').toBe(expectedValue);
         });
       });
 
       it('is not defined outside entry contexts', () => {
         // table_w_instructions_all_contexts defines it for `*`, so this also covers the entry context check
         ['table_w_instructions', 'table_w_instructions_all_contexts'].forEach((t) => {
-          expect(refs[t].contextualize.compact.display.instructions).toBeUndefined(t + ': compact mismatch');
-          expect(refs[t].contextualize.detailed.display.instructions).toBeUndefined(t + ': detailed mismatch');
+          expect(refs[t].contextualize.compact.display.instructions, t + ': compact mismatch').toBeUndefined();
+          expect(refs[t].contextualize.detailed.display.instructions, t + ': detailed mismatch').toBeUndefined();
         });
       });
 
       it('supports handlebars', () => {
         const res = compute(refs.table_w_instructions_all_contexts.contextualize.entryCreate);
-        expect(res.value).toBe(html('Catalog ' + catalog_id), 'value mismatch');
+        expect(res.value, 'value mismatch').toBe(html('Catalog ' + catalog_id));
       });
 
       it('ignores invalid definitions', () => {
         const ref = refs.table_w_invalid_instructions;
-        expect(ref.contextualize.entryCreate.display.instructions).toBeUndefined('missing markdown_pattern mismatch');
-        expect(ref.contextualize.entryEdit.display.instructions).toBeUndefined('null instructions mismatch');
-        expect(ref.contextualize.entry.display.instructions).toBeUndefined('empty markdown_pattern mismatch');
+        expect(ref.contextualize.entryCreate.display.instructions, 'missing markdown_pattern mismatch').toBeUndefined();
+        expect(ref.contextualize.entryEdit.display.instructions, 'null instructions mismatch').toBeUndefined();
+        expect(ref.contextualize.entry.display.instructions, 'empty markdown_pattern mismatch').toBeUndefined();
       });
 
       it('ignores show_null when the pattern is empty', () => {
         const ref = refs.table_w_instructions_show_null.contextualize.entry;
-        expect(compute(ref).value).toBe('', 'instructions mismatch');
+        expect(compute(ref).value, 'instructions mismatch').toBe('');
 
         // processMarkdownPattern itself should still use show_null unless asked not to
         const pattern = '{{{missing_var}}}';
-        expect(options.ermRest.processMarkdownPattern(pattern, {}, ref.table, 'entry', {}).value).toBe('N/A', 'without ignoreShowNull mismatch');
-        expect(options.ermRest.processMarkdownPattern(pattern, {}, ref.table, 'entry', { ignoreShowNull: true }).value).toBe(
-          '',
-          'with ignoreShowNull mismatch',
+        expect(options.ermRest.processMarkdownPattern(pattern, {}, ref.table, 'entry', {}).value, 'without ignoreShowNull mismatch').toBe('N/A');
+        expect(options.ermRest.processMarkdownPattern(pattern, {}, ref.table, 'entry', { ignoreShowNull: true }).value, 'with ignoreShowNull mismatch').toBe(
+          ''
         );
       });
 
       it('honors inline no-source conditions', () => {
         const ref = refs.table_w_instructions_inline_condition;
-        expect(compute(ref.contextualize.entryCreate).value).toBe(html('create instructions'), 'user in acl mismatch');
-        expect(compute(ref.contextualize.entryEdit).value).toBe('', 'user not in acl mismatch');
-        expect(compute(ref.contextualize.entry).value).toBe(html('entry instructions'), 'on_empty show mismatch');
+        expect(compute(ref.contextualize.entryCreate).value, 'user in acl mismatch').toBe(html('create instructions'));
+        expect(compute(ref.contextualize.entryEdit).value, 'user not in acl mismatch').toBe('');
+        expect(compute(ref.contextualize.entry).value, 'on_empty show mismatch').toBe(html('entry instructions'));
       });
 
       it('honors condition_key', () => {
         const ref = refs.table_w_instructions_condition_key;
-        expect(compute(ref.contextualize.entryCreate).value).toBe('', 'hide key mismatch');
-        expect(compute(ref.contextualize.entryEdit).value).toBe(html('edit instructions'), 'key over inline condition mismatch');
-        expect(compute(ref.contextualize.entry).value).toBe(html('entry instructions'), 'unknown key mismatch');
+        expect(compute(ref.contextualize.entryCreate).value, 'hide key mismatch').toBe('');
+        expect(compute(ref.contextualize.entryEdit).value, 'key over inline condition mismatch').toBe(html('edit instructions'));
+        expect(compute(ref.contextualize.entry).value, 'unknown key mismatch').toBe(html('entry instructions'));
       });
 
       it('ignores unsupported conditions', () => {
         const ref = refs.table_w_instructions_ignored_condition;
-        expect(compute(ref.contextualize.entryCreate).value).toBe(html('create instructions'), 'with-source mismatch');
-        expect(compute(ref.contextualize.entryEdit).value).toBe(html('edit instructions'), 'empty pattern mismatch');
-        expect(compute(ref.contextualize.entry).value).toBe(html('entry instructions'), 'wait_for without source mismatch');
+        expect(compute(ref.contextualize.entryCreate).value, 'with-source mismatch').toBe(html('create instructions'));
+        expect(compute(ref.contextualize.entryEdit).value, 'empty pattern mismatch').toBe(html('edit instructions'));
+        expect(compute(ref.contextualize.entry).value, 'wait_for without source mismatch').toBe(html('entry instructions'));
       });
     });
   });

@@ -331,9 +331,9 @@ exports.execute = function (options) {
         const checkExporterQueryProcessors = (queryProcessors, expected) => {
             expect(queryProcessors.length).toBe(expected.length);
             queryProcessors.forEach((qp, i) => {
-                expect(qp.processor).toBe(expected[i].processor, `processor missmatch for index=${i}`);
-                expect(qp.processor_params.query_path).toBe(expected[i].query_path, `query_path missmatch for index=${i}`);
-                expect(qp.processor_params.output_path).toBe(expected[i].output_path, `output_path missmatch for index=${i}`);
+                expect(qp.processor, `processor missmatch for index=${i}`).toBe(expected[i].processor);
+                expect(qp.processor_params.query_path, `query_path missmatch for index=${i}`).toBe(expected[i].query_path);
+                expect(qp.processor_params.output_path, `output_path missmatch for index=${i}`).toBe(expected[i].output_path);
             });
         };
 
@@ -351,8 +351,8 @@ exports.execute = function (options) {
                         break;
                 }
                 var templates = ref.getExportTemplates(false);
-                expect(templates.length).toBe(1, "length missmatch");
-                expect(templates[0].displayname).toEqual(expected, "displayname missmatch.");
+                expect(templates.length, "length missmatch").toBe(1);
+                expect(templates[0].displayname, "displayname missmatch.").toEqual(expected);
                 done();
             }).catch(function (err) {
                 done.fail(err);
@@ -408,8 +408,8 @@ exports.execute = function (options) {
 
                 it ("should return the template defined for the given context in table.", function () {
                     var templates = tableAndSchemaWithContextExportReference.contextualize.compact.getExportTemplates();
-                    expect(templates.length).toBe(1, "length missmatch");
-                    expect(templates[0].displayname).toEqual("contextualized table template", "displayname missmatch");
+                    expect(templates.length, "length missmatch").toBe(1);
+                    expect(templates[0].displayname, "displayname missmatch").toEqual("contextualized table template");
                 });
 
                 it ("otherwise, should return the 2016:export on the table.", function (done) {
@@ -435,49 +435,49 @@ exports.execute = function (options) {
 
                     it ("if useDefault is false should return an empty array.", function () {
                         var templates = noAnnotReference.contextualize.detailed.getExportTemplates(false);
-                        expect(templates.length).toBe(0, "missmatch for when annot is not defined at all");
+                        expect(templates.length, "missmatch for when annot is not defined at all").toBe(0);
 
                         templates = tableWithContextExportReference.contextualize.detailed.getExportTemplates();
-                        expect(templates.length).toBe(0, "missmatch for when annot is not defined for the given context.");
+                        expect(templates.length, "missmatch for when annot is not defined for the given context.").toBe(0);
                     });
 
                     describe("if useDefault is true and in detailed context, ", function () {
                         it ("otherwise should return the default export template.", function () {
                             var templates = noAnnotReference.contextualize.detailed.getExportTemplates(true);
-                            expect(templates.length).toBe(1, "length missmatch");
+                            expect(templates.length, "length missmatch").toBe(1);
 
-                            expect(templates[0].displayname).toBe("BDBag", "displayname missmatch");
-                            expect(templates[0].type).toBe("BAG", "type missmatch");
+                            expect(templates[0].displayname, "displayname missmatch").toBe("BDBag");
+                            expect(templates[0].type, "type missmatch").toBe("BAG");
 
                             var defaultOutput = getDefaultOutputs(schemaName1);
 
                             // just to produce a better error message
-                            expect(templates[0].outputs.length).toBe(defaultOutput.length, "outputs length missmatch");
+                            expect(templates[0].outputs.length, "outputs length missmatch").toBe(defaultOutput.length);
                             templates[0].outputs.forEach(function (temp, i) {
                                 var message = "missmatch for index=" + i;
-                                expect(temp.destination.name).toEqual(defaultOutput[i].destination.name, "destination.name "+ message);
-                                expect(temp.destination.type).toEqual(defaultOutput[i].destination.type, "destination.type "+ message);
-                                expect(temp.source.api).toEqual(defaultOutput[i].source.api, "source.api "+ message);
-                                expect(temp.source.path).toEqual(defaultOutput[i].source.path, "source.path "+ message);
+                                expect(temp.destination.name, "destination.name "+ message).toEqual(defaultOutput[i].destination.name);
+                                expect(temp.destination.type, "destination.type "+ message).toEqual(defaultOutput[i].destination.type);
+                                expect(temp.source.api, "source.api "+ message).toEqual(defaultOutput[i].source.api);
+                                expect(temp.source.path, "source.path "+ message).toEqual(defaultOutput[i].source.path);
                             });
                         });
 
                         it ("should return empty if vis-col export context is empty array", function () {
                             var tempRef = emptyVisColExportReference.contextualize.detailed;
-                            expect(tempRef.defaultExportTemplate).toBe(null, "default template missmatch")
-                            expect(tempRef.getExportTemplates(true).length).toBe(0, "templates length missmatch");
+                            expect(tempRef.defaultExportTemplate, "default template missmatch").toBe(null)
+                            expect(tempRef.getExportTemplates(true).length, "templates length missmatch").toBe(0);
                         });
 
                         it ("if default export paths are long, should fall back to entity api.", function () {
                             var templates = tableWithLongDefaultReference.contextualize.detailed.getExportTemplates(true);
-                            expect(templates.length).toBe(1, "length missmatch");
+                            expect(templates.length, "length missmatch").toBe(1);
 
-                            expect(templates[0].displayname).toBe("BDBag", "displayname missmatch");
-                            expect(templates[0].type).toBe("BAG", "type missmatch");
+                            expect(templates[0].displayname, "displayname missmatch").toBe("BDBag");
+                            expect(templates[0].type, "type missmatch").toBe("BAG");
 
-                            expect(templates[0].outputs.length).toBe(1, "outputs length missmatch");
+                            expect(templates[0].outputs.length, "outputs length missmatch").toBe(1);
 
-                            expect(templates[0].outputs[0]).toEqual({
+                            expect(templates[0].outputs[0], "outputs length missmatch").toEqual({
                                 destination: {
                                     name: "table_with_long_default_export",
                                     type: "csv"
@@ -485,7 +485,7 @@ exports.execute = function (options) {
                                 source: {
                                     api: "entity",
                                 }
-                            },"outputs length missmatch");
+                            });
                         });
                     });
                 });
@@ -496,18 +496,18 @@ exports.execute = function (options) {
                     ermRest.resolve(createURL(schemaName2, tableWUsedFragments, {cid: "test"})).then(function (ref) {
                         ref = ref.contextualize.detailed;
                         var templates = ref.getExportTemplates(false);
-                        expect(templates.length).toBe(2, "length missmatch");
+                        expect(templates.length, "length missmatch").toBe(2);
 
                         // first template i using default displayname, but outputs is customized
-                        expect(templates[0].displayname).toEqual("BDBag", "temp 0, displayname");
-                        expect(templates[0].outputs.length).toEqual(1, "temp 0, outputs length");
-                        expect(templates[0].outputs[0].destination.name).toEqual("custom_defined_destination", "temp 0, destination");
+                        expect(templates[0].displayname, "temp 0, displayname").toEqual("BDBag");
+                        expect(templates[0].outputs.length, "temp 0, outputs length").toEqual(1);
+                        expect(templates[0].outputs[0].destination.name, "temp 0, destination").toEqual("custom_defined_destination");
 
                         // second template is using the default template
-                        expect(templates[1].displayname).toEqual("BDBag", "temp 1, displayname");
-                        expect(templates[1].outputs.length).toEqual(1, "temp 1, outputs length");
-                        expect(templates[1].outputs[0].source.path).toEqual("RID;id,col,RCT,RMT,RCB,RMB", "temp 1, source");
-                        expect(templates[1].outputs[0].destination.name).toEqual("table_w_used_fragments", "temp 1, destination");
+                        expect(templates[1].displayname, "temp 1, displayname").toEqual("BDBag");
+                        expect(templates[1].outputs.length, "temp 1, outputs length").toEqual(1);
+                        expect(templates[1].outputs[0].source.path, "temp 1, source").toEqual("RID;id,col,RCT,RMT,RCB,RMB");
+                        expect(templates[1].outputs[0].destination.name, "temp 1, destination").toEqual("table_w_used_fragments");
                         done();
                     }).catch(function (err) {
                         done.fail(err);
@@ -518,7 +518,7 @@ exports.execute = function (options) {
                     ermRest.resolve(createURL(schemaName2, tableWInvalidFragments, {cid: "test"})).then(function (ref) {
                         ref = ref.contextualize.compact;
                         var templates = ref.getExportTemplates(false);
-                        expect(templates.length).toBe(1, "length missmatch");
+                        expect(templates.length, "length missmatch").toBe(1);
 
                         expect(templates[0].displayname).toEqual("compact table template");
                         done();
@@ -531,17 +531,17 @@ exports.execute = function (options) {
                     ermRest.resolve(createURL(schemaName2, tableWCustomizedFragments, {cid: "test"})).then(function (ref) {
                         ref = ref.contextualize.compact;
                         var templates = ref.getExportTemplates(false);
-                        expect(templates.length).toBe(2, "length missmatch");
+                        expect(templates.length, "length missmatch").toBe(2);
 
                         // first template comes from the fragment on table
-                        expect(templates[0].displayname).toEqual("template fragment on table", "temp 0, displayname");
-                        expect(templates[0].outputs.length).toEqual(1, "temp 0, outputs length");
-                        expect(templates[0].outputs[0].destination.name).toEqual("table customized", "temp 0, destination");
+                        expect(templates[0].displayname, "temp 0, displayname").toEqual("template fragment on table");
+                        expect(templates[0].outputs.length, "temp 0, outputs length").toEqual(1);
+                        expect(templates[0].outputs[0].destination.name, "temp 0, destination").toEqual("table customized");
 
                         // second template comes from the export on table
-                        expect(templates[1].displayname).toEqual("compact table template", "temp 1, displayname");
-                        expect(templates[1].outputs.length).toEqual(1, "temp 1, outputs length");
-                        expect(templates[1].outputs[0].destination.name).toEqual("man_bag", "temp 1, destination");
+                        expect(templates[1].displayname, "temp 1, displayname").toEqual("compact table template");
+                        expect(templates[1].outputs.length, "temp 1, outputs length").toEqual(1);
+                        expect(templates[1].outputs[0].destination.name, "temp 1, destination").toEqual("man_bag");
 
                         done();
                     }).catch(function (err) {
@@ -553,20 +553,20 @@ exports.execute = function (options) {
                     ermRest.resolve(createURL(schemaName2, tableWUsedFragments, {cid: "test"})).then(function (ref) {
                         ref = ref.contextualize.compact;
                         var templates = ref.getExportTemplates(false);
-                        expect(templates.length).toBe(2, "length missmatch");
+                        expect(templates.length, "length missmatch").toBe(2);
 
                         // both templates come from the fragment on catalog,
                         // with customized output in schema
 
-                        expect(templates[0].displayname).toEqual("default temp1", "temp 0, displayname");
-                        expect(templates[0].outputs.length).toEqual(2, "temp 0, outputs length");
-                        expect(templates[0].outputs[0].destination.name).toEqual("schema_default_output_1", "temp 0, output 0, destination");
-                        expect(templates[0].outputs[1].destination.name).toEqual("schema_default_output_2", "temp 0, output 1, destination");
+                        expect(templates[0].displayname, "temp 0, displayname").toEqual("default temp1");
+                        expect(templates[0].outputs.length, "temp 0, outputs length").toEqual(2);
+                        expect(templates[0].outputs[0].destination.name, "temp 0, output 0, destination").toEqual("schema_default_output_1");
+                        expect(templates[0].outputs[1].destination.name, "temp 0, output 1, destination").toEqual("schema_default_output_2");
 
-                        expect(templates[1].displayname).toEqual("default temp2", "temp 1, displayname");
-                        expect(templates[1].outputs.length).toEqual(2, "temp 1, outputs length");
-                        expect(templates[1].outputs[0].destination.name).toEqual("schema_default_output_1", "temp 1, output 0, destination");
-                        expect(templates[1].outputs[1].destination.name).toEqual("schema_default_output_2", "temp 1, output 1, destination");
+                        expect(templates[1].displayname, "temp 1, displayname").toEqual("default temp2");
+                        expect(templates[1].outputs.length, "temp 1, outputs length").toEqual(2);
+                        expect(templates[1].outputs[0].destination.name, "temp 1, output 0, destination").toEqual("schema_default_output_1");
+                        expect(templates[1].outputs[1].destination.name, "temp 1, output 1, destination").toEqual("schema_default_output_2");
                         done();
                     }).catch(function (err) {
                         done.fail(err);
@@ -577,23 +577,23 @@ exports.execute = function (options) {
                     ermRest.resolve(createURL(schemaName1, tableWUsedFragments, {cid: "test"})).then(function (ref) {
                         ref = ref.contextualize.compact;
                         var templates = ref.getExportTemplates(false);
-                        expect(templates.length).toBe(3, "length missmatch");
+                        expect(templates.length, "length missmatch").toBe(3);
 
                         // first template is defined on the table export annot
-                        expect(templates[0].displayname).toEqual("compact table template", "temp 0, displayname");
-                        expect(templates[0].outputs.length).toEqual(1, "temp 0, outputs length");
-                        expect(templates[0].outputs[0].destination.name).toEqual("table_man_bag", "temp 0, destination");
+                        expect(templates[0].displayname, "temp 0, displayname").toEqual("compact table template");
+                        expect(templates[0].outputs.length, "temp 0, outputs length").toEqual(1);
+                        expect(templates[0].outputs[0].destination.name, "temp 0, destination").toEqual("table_man_bag");
 
                         // second and third templates are using the fragment on catalog
-                        expect(templates[1].displayname).toEqual("default temp1", "temp 1, displayname");
-                        expect(templates[1].outputs.length).toEqual(2, "temp 1, outputs length");
-                        expect(templates[1].outputs[0].destination.name).toEqual("catalog_default_output_1", "temp 1, output 0, destination");
-                        expect(templates[2].outputs[1].destination.name).toEqual("catalog_default_output_2", "temp 1, output 1, destination");
+                        expect(templates[1].displayname, "temp 1, displayname").toEqual("default temp1");
+                        expect(templates[1].outputs.length, "temp 1, outputs length").toEqual(2);
+                        expect(templates[1].outputs[0].destination.name, "temp 1, output 0, destination").toEqual("catalog_default_output_1");
+                        expect(templates[2].outputs[1].destination.name, "temp 1, output 1, destination").toEqual("catalog_default_output_2");
 
-                        expect(templates[2].displayname).toEqual("default temp2", "temp 2, displayname");
-                        expect(templates[2].outputs.length).toEqual(2, "temp 2, outputs length");
-                        expect(templates[2].outputs[0].destination.name).toEqual("catalog_default_output_1", "temp 2, output 0, destination");
-                        expect(templates[2].outputs[1].destination.name).toEqual("catalog_default_output_2", "temp 2, output 1, destination");
+                        expect(templates[2].displayname, "temp 2, displayname").toEqual("default temp2");
+                        expect(templates[2].outputs.length, "temp 2, outputs length").toEqual(2);
+                        expect(templates[2].outputs[0].destination.name, "temp 2, output 0, destination").toEqual("catalog_default_output_1");
+                        expect(templates[2].outputs[1].destination.name, "temp 2, output 1, destination").toEqual("catalog_default_output_2");
                         done();
                     }).catch(function (err) {
                         done.fail(err);
@@ -624,8 +624,8 @@ exports.execute = function (options) {
                             "RID;id,text_col,lgt" +
                             "?limit=none&accept=csv&uinit=1&cid=test&download=Main%20%2F%20table";
 
-                            expect(reference.contextualize.compact.csvDownloadLink).toEqual(res, "missmatch for compact");
-                expect(reference.contextualize.detailed.csvDownloadLink).toEqual(res, "missmatch for detailed");
+                            expect(reference.contextualize.compact.csvDownloadLink, "missmatch for compact").toEqual(res);
+                expect(reference.contextualize.detailed.csvDownloadLink, "missmatch for detailed").toEqual(res);
             });
 
             it ("should return null if visible-columns is empty", function () {
@@ -639,7 +639,7 @@ exports.execute = function (options) {
 
         it ("templates are properly defined for the rest of test cases", function () {
             var templates = reference.getExportTemplates();
-            expect(templates.length).toBe(3, "length missmatch");
+            expect(templates.length, "length missmatch").toBe(3);
         });
 
         describe("for BDBag template", function () {

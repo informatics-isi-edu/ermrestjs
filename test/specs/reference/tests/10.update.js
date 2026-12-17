@@ -207,8 +207,8 @@ exports.execute = function (options) {
             })
             .then(function (response) {
               response = response.successful;
-              expect(response._data.length).toBe(1, 'response data is not the same size as given.');
-              expect(response.reference._context).toEqual('entry/edit', 'page reference is not in the correct context.');
+              expect(response._data.length, 'response data is not the same size as given.').toBe(1);
+              expect(response.reference._context, 'page reference is not in the correct context.').toEqual('entry/edit');
 
               utils.checkPageValues(response._data, tuples, sortBy);
 
@@ -221,8 +221,8 @@ exports.execute = function (options) {
             .then(function (response) {
               var pageData = response._data[0];
 
-              expect(pageData.ind_key1).toBe(updateData.ind_key1, 'updated data is not correct.');
-              expect(pageData.ind_key1).not.toBe(tuple._oldData.ind_key1, 'data has not been updated.');
+              expect(pageData.ind_key1, 'updated data is not correct.').toBe(updateData.ind_key1);
+              expect(pageData.ind_key1, 'data has not been updated.').not.toBe(tuple._oldData.ind_key1);
 
               done();
             })
@@ -2118,9 +2118,8 @@ exports.execute = function (options) {
           })
           .catch(function (err) {
             expect(err instanceof options.ermRest.NoDataChangedError).toBe(true);
-            expect(err.message).toEqual(
-              'No data was changed in the update request. Please check the form content and resubmit the data.',
-              'Wrong error message was returned',
+            expect(err.message, 'Wrong error message was returned').toEqual(
+              'No data was changed in the update request. Please check the form content and resubmit the data.'
             );
 
             done();
@@ -2152,9 +2151,8 @@ exports.execute = function (options) {
           })
           .catch(function (err) {
             expect(err instanceof options.ermRest.NoDataChangedError).toBe(true);
-            expect(err.message).toEqual(
-              'No data was changed in the update request. Please check the form content and resubmit the data.',
-              'Wrong error message was returned',
+            expect(err.message, 'Wrong error message was returned').toEqual(
+              'No data was changed in the update request. Please check the form content and resubmit the data.'
             );
 
             done();
@@ -2186,9 +2184,8 @@ exports.execute = function (options) {
           })
           .catch(function (err) {
             expect(err instanceof options.ermRest.NoDataChangedError).toBe(true);
-            expect(err.message).toEqual(
-              'No data was changed in the update request. Please check the form content and resubmit the data.',
-              'Wrong error message was returned',
+            expect(err.message, 'Wrong error message was returned').toEqual(
+              'No data was changed in the update request. Please check the form content and resubmit the data.'
             );
 
             done();
@@ -2221,8 +2218,8 @@ exports.execute = function (options) {
           })
           .then(function (response) {
             response = response.successful;
-            expect(response._data.length).toBe(1, 'response data is not the same size as given.');
-            expect(response.reference._context).toEqual('entry/edit', 'page reference is not in the correct context.');
+            expect(response._data.length, 'response data is not the same size as given.').toBe(1);
+            expect(response.reference._context, 'page reference is not in the correct context.').toEqual('entry/edit');
 
             utils.checkPageValues(response._data, tuples, sortBy);
 
@@ -2234,14 +2231,14 @@ exports.execute = function (options) {
           .then(function (response) {
             var pageData = response._data[0];
 
-            expect(pageData['date_col']).toBe(updateData['date_col'], 'updated date is not correct.');
-            expect(pageData['date_col']).not.toBe(tuple._oldData['date_col'], 'date has not been updated.');
+            expect(pageData['date_col'], 'updated date is not correct.').toBe(updateData['date_col']);
+            expect(pageData['date_col'], 'date has not been updated.').not.toBe(tuple._oldData['date_col']);
 
-            expect(pageData['timestamp_col']).toBe(updateData['timestamp_col'], 'updated timestamp is not correct.');
-            expect(pageData['timestamp_col']).not.toBe(tuple._oldData['timestamp_col'], 'timestamp has not been updated.');
+            expect(pageData['timestamp_col'], 'updated timestamp is not correct.').toBe(updateData['timestamp_col']);
+            expect(pageData['timestamp_col'], 'timestamp has not been updated.').not.toBe(tuple._oldData['timestamp_col']);
 
-            expect(pageData['timestamptz_col']).toBe(updateData['timestamptz_col'], 'updated timestamptz is not correct.');
-            expect(pageData['timestamptz_col']).not.toBe(tuple._oldData['timestamptz_col'], 'timestamptz has not been updated.');
+            expect(pageData['timestamptz_col'], 'updated timestamptz is not correct.').toBe(updateData['timestamptz_col']);
+            expect(pageData['timestamptz_col'], 'timestamptz has not been updated.').not.toBe(tuple._oldData['timestamptz_col']);
 
             done();
           })

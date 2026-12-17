@@ -36,27 +36,27 @@ exports.execute = function (options) {
                     displayMode: 'tooltip'
                 };
                 // comment should be the same when fetched with getDisplay function
-                expect(table.getDisplay("detailed").comment).toEqual(expectedComment, "comment from getDisplay is incorrect");
+                expect(table.getDisplay("detailed").comment, "comment from getDisplay is incorrect").toEqual(expectedComment);
                 // should use the default comment display value
-                expect(table.getDisplay("detailed").columnCommentDisplayMode).toBe('tooltip', "default column comment display is incorrect");
-                expect(table.getDisplay("detailed").tableCommentDisplayMode).toBe('tooltip', "default table comment display is incorrect");
+                expect(table.getDisplay("detailed").columnCommentDisplayMode, "default column comment display is incorrect").toBe('tooltip');
+                expect(table.getDisplay("detailed").tableCommentDisplayMode, "default table comment display is incorrect").toBe('tooltip');
             });
 
             it('table_w_contextualized_display_comment should use the contextualized display comment.', function () {
                 var table = schema.tables.get('table_w_contextualized_display_comment');
                 // should use the default values since this context is not defined
-                expect(table.getDisplay("*").columnCommentDisplayMode).toBe('tooltip', "* context, column comment display is incorrect");
-                expect(table.getDisplay("*").tableCommentDisplayMode).toBe('tooltip', "* context, table comment display is incorrect");
+                expect(table.getDisplay("*").columnCommentDisplayMode, "* context, column comment display is incorrect").toBe('tooltip');
+                expect(table.getDisplay("*").tableCommentDisplayMode, "* context, table comment display is incorrect").toBe('tooltip');
 
-                expect(table.getDisplay("detailed").comment).toEqual({
+                expect(table.getDisplay("detailed").comment, 'detailed context, comment is incorrect').toEqual({
                     isHTML: true,
                     value: '<p>detailed comment</p>\n',
                     unformatted: 'detailed comment',
                     displayMode: 'inline'
-                }, 'detailed context, comment is incorrect');
+                });
                 // should use the comment display values from annotation
-                expect(table.getDisplay("detailed").columnCommentDisplayMode).toBe('tooltip', "detailed context, column comment display is incorrect");
-                expect(table.getDisplay("detailed").tableCommentDisplayMode).toBe("inline", "detailed context, table comment display is incorrect");
+                expect(table.getDisplay("detailed").columnCommentDisplayMode, "detailed context, column comment display is incorrect").toBe('tooltip');
+                expect(table.getDisplay("detailed").tableCommentDisplayMode, "detailed context, table comment display is incorrect").toBe("inline");
             });
         });
 

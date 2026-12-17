@@ -8,7 +8,7 @@
  * - Inside tests, `expect` records a failure and continues (like jasmine), so a failing check
  *   inside `.then(success, fail)` fails the test right away instead of hanging until the timeout.
  *   Hooks use the throwing `expect`, since `expect.soft` only works inside a test.
- * - `xit` maps to `it.skip`, and `jasmine.any/objectContaining/arrayContaining` map to the strict helpers.
+ * - `xit` maps to `it.skip`.
  */
 import { beforeEach as rawBeforeEach, expect as hardExpect } from 'vitest';
 import { formatForOutput, readableError } from './errors';
@@ -128,9 +128,3 @@ g.expect = Object.assign(
     !inHook && hardExpect.getState().currentTestName ? hardExpect.soft(actual, message) : hardExpect(actual, message),
   hardExpect,
 );
-
-g.jasmine = {
-  any: (ctor: unknown) => (ctor === Object ? hardExpect.anyNonNullObject() : hardExpect.any(ctor)),
-  objectContaining: (sample: Record<string, unknown>) => hardExpect.strictObjectContaining(sample),
-  arrayContaining: (sample: unknown[]) => hardExpect.strictArrayContaining(sample),
-};

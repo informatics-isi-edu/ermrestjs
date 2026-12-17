@@ -449,7 +449,7 @@ exports.execute = function (options) {
               // asset_no_display does not set allow_empty_file itself, so a true value here
               // proves it was inherited from the catalog-level column-defaults
               const col = response.contextualize.compact.columns.find((c) => c.name === 'asset_no_display');
-              expect(col.allowEmptyFile).toBe(true, 'allowEmptyFile was not inherited from column-defaults');
+              expect(col.allowEmptyFile, 'allowEmptyFile was not inherited from column-defaults').toBe(true);
               // remove the annotation
               return utils.setCatalogAnnotations(options, {});
             })

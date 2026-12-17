@@ -15,7 +15,7 @@ exports.execute = function (options) {
         var cols = reference.contextualize[context].columns.filter(function (col) {
           return col.name === columnName;
         });
-        expect(cols.length).toBe(1, 'could not find column `' + columnName + '`');
+        expect(cols.length, 'could not find column `' + columnName + '`').toBe(1);
         cb(cols[0].display.visibleCellHeight);
         done();
       }).catch(function (err) {
