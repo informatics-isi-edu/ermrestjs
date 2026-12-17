@@ -84,7 +84,7 @@
     "husky": "^9.1.7",
     "nock": "13.5.4",
     "prettier": "^3.9.9",
-    "rollup-plugin-visualizer": "^6.0.3",
+    "rollup-plugin-visualizer": "^7.3.0",
     "typescript-eslint": "^8.71.0",
     "vitest": "^5.1.2"
   }
