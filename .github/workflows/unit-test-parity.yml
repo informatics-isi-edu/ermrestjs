@@ -115,13 +115,7 @@ jobs:
           make dist
           make deps-test
           status=0
-          export ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-base
-          if [ -f test/jasmine-runner.js ]; then
-            # temporary: the merge base still runs jasmine (step 1 of the vitest migration)
-            node -r ../ermrestjs/test/parity/jasmine-reporter.cts test/jasmine-runner.js || status=$?
-          else
-            make test || status=$?
-          fi
+          ERMRESTJS_PARITY_OUT=$RUNNER_TEMP/parity-base make test || status=$?
           echo "base_status=$status" >> "$GITHUB_ENV"
       - name: Run the branch suite
         run: |
