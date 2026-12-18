@@ -1,4 +1,4 @@
-exports.execute = (options) => {
+export const execute = (options) => {
   describe('the fast filter source feature,', () => {
     var chaiseURL = 'https://example.org/chaise',
       recordURL = chaiseURL + '/record',
@@ -48,7 +48,7 @@ exports.execute = (options) => {
 
     const testFastFilterObject = (obj, expectedProps) => {
       for (const k in expectedProps) {
-        expect(obj[k]).toEqual(expectedProps[k], `missmatch for ${k}`);
+        expect(obj[k], `missmatch for ${k}`).toEqual(expectedProps[k]);
       }
     };
 
@@ -275,7 +275,7 @@ exports.execute = (options) => {
               sourceRef
                 .read(25)
                 .then(function (page) {
-                  expect(page.length).toBe(0, 'page length missmatch');
+                  expect(page.length, 'page length missmatch').toBe(0);
 
                   done();
                 })

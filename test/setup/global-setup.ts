@@ -5,7 +5,7 @@
 import { execSync, spawnSync } from 'node:child_process';
 import axios from 'axios';
 import { importData, tear } from '@isrd-isi-edu/ermrest-data-utils';
-import { installConsoleFilter, installOutputFilter, readableError } from './errors';
+import { installConsoleFilter, installOutputFilter, readableError } from '@isrd-isi-edu/ermrestjs/test/setup/errors';
 
 const authnSessionURL = () => (process.env.ERMREST_URL as string).replace('ermrest', 'authn') + '/session';
 

@@ -1,6 +1,6 @@
-const utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
-exports.execute = (options) =>{
+export const execute = (options) =>{
 
   describe("bulk create foreign key APIs for recordedit with prefill using heuristics", () => {
 

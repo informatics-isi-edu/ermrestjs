@@ -1,4 +1,4 @@
-exports.execute = (options) => {
+export const execute = (options) => {
     describe('Catalog class', () => {
 
         describe('snapshot related APIs, ', () => {

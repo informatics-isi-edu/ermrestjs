@@ -1,6 +1,6 @@
-var nock = require('nock');
+import nock from 'nock';
 
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("For determining http 400 error behaviour when Query timeout occurs,", function () {
         var server, ermRest, url,

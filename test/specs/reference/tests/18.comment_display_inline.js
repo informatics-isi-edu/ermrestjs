@@ -1,4 +1,4 @@
-const utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * For testing comment and comment_display using the visible columns annotation, fk annotation, and table annotation.
@@ -42,7 +42,7 @@ const utils = require("../../../utils/utilities.js");
  * 7. multi_leaf_comment with comment in display annotation on table
  *
  **/
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("comment annotations usage in visible columns,", () => {
 
@@ -79,7 +79,7 @@ exports.execute = function (options) {
                 // Fetch the entities beforehand
                 options.ermRest.resolve(commentSimpleFKUri, {cid: "test"}).then(function (response) {
                     simpleReference = response.contextualize.detailed;
-                    expect(simpleReference).toEqual(jasmine.any(Object));
+                    expect(simpleReference).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -145,7 +145,7 @@ exports.execute = function (options) {
                 // Fetch the entities beforehand
                 options.ermRest.resolve(commentPBUri, {cid: "test"}).then(function (response) {
                     pBReference = response.contextualize.detailed;
-                    expect(pBReference).toEqual(jasmine.any(Object));
+                    expect(pBReference).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -212,7 +212,7 @@ exports.execute = function (options) {
                 // Fetch the entities beforehand
                 options.ermRest.resolve(commentPBUri, {cid: "test"}).then(function (response) {
                     multiHopReference = response.contextualize.detailed;
-                    expect(multiHopReference).toEqual(jasmine.any(Object));
+                    expect(multiHopReference).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {

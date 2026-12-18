@@ -1,6 +1,6 @@
-var moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   var catalog_id = process.env.DEFAULT_CATALOG,
     schemaName = 'source_definitions_schema',
     tableNameMain = 'main',
@@ -14,28 +14,28 @@ exports.execute = function (options) {
     tableMainSources;
 
   var testColumns = function (cols, expectedNames) {
-    expect(cols.length).toBe(expectedNames.length, 'length missmatch');
+    expect(cols.length, 'length missmatch').toBe(expectedNames.length);
     for (var i = 0; i < cols.length; i++) {
-      expect(cols[i].name).toEqual(expectedNames[i], 'element index=' + i + ' missmatch');
+      expect(cols[i].name, 'element index=' + i + ' missmatch').toEqual(expectedNames[i]);
     }
   };
 
   var testForeignKeys = function (fkeys, expectedNames) {
-    expect(fkeys.length).toBe(expectedNames.length, 'fkeys length missmatch.');
+    expect(fkeys.length, 'fkeys length missmatch.').toBe(expectedNames.length);
     expect(
       fkeys.map(function (fk) {
         return fk.constraint_names[0];
-      }),
-    ).toEqual(jasmine.arrayContaining(expectedNames), 'fkeys elements missmatch.');
+      }), 'fkeys elements missmatch.',
+    ).toEqual(expect.strictArrayContaining(expectedNames));
   };
 
   var testSourceWrapperAPIs = function (obj, reverse, isLeft, outAlias, expectedString, expectedRawSource, message) {
     var addedMessage = message ? message : '';
-    expect(obj.toString(reverse, isLeft, outAlias)).toEqual(expectedString, 'toString missmatch ' + addedMessage);
+    expect(obj.toString(reverse, isLeft, outAlias), 'toString missmatch ' + addedMessage).toEqual(expectedString);
 
     if (expectedRawSource) {
       var src = obj.getRawSourcePath(reverse, outAlias);
-      expect(JSON.stringify(src)).toEqual(JSON.stringify(expectedRawSource), 'rawSource missmatch' + addedMessage);
+      expect(JSON.stringify(src), 'rawSource missmatch' + addedMessage).toEqual(JSON.stringify(expectedRawSource));
     }
   };
 
@@ -481,17 +481,17 @@ exports.execute = function (options) {
             if (!expectedSources.hasOwnProperty(key)) continue;
 
             const s = tableMain.sourceDefinitions.getSource(key);
-            expect(s).toBeDefined('key `' + key + '`: missing from sources');
+            expect(s, 'key `' + key + '`: missing from sources').toBeDefined();
             var expectedS = expectedSources[key];
-            expect(s.column.name).toBe(expectedS.columnName, 'key `' + key + '`: columnName missmatch.');
+            expect(s.column.name, 'key `' + key + '`: columnName missmatch.').toBe(expectedS.columnName);
             // expect(s.column.table.name).toBe(expectedS.tableName, "key `" + key + "`: tableName missmatch.")
             // eslint-disable-next-line no-loop-func -- the callback runs right away, inside this iteration
             ['name', 'isHash', 'hasPath', 'hasInbound', 'isEntityMode', 'foreignKeyPathLength', 'isFiltered'].forEach(function (attr) {
               if (!(attr in expectedS)) return;
-              expect(s[attr]).toBe(expectedS[attr], 'key `' + key + '`: ' + attr + ' missmatch.');
+              expect(s[attr], 'key `' + key + '`: ' + attr + ' missmatch.').toBe(expectedS[attr]);
             });
           }
-          expect(Object.keys(tableMainSources).length).toBe(Object.keys(expectedSources).length, 'keys length missmatch.');
+          expect(Object.keys(tableMainSources).length, 'keys length missmatch.').toBe(Object.keys(expectedSources).length);
         });
 
         it('sourceMapping should be defined properly.', function () {
@@ -530,12 +530,12 @@ exports.execute = function (options) {
 
           for (var key in expectedSourceMapping) {
             if (!expectedSourceMapping.hasOwnProperty(key)) continue;
-            expect(key in tableMainMapping).toBe(true, 'key `' + key + '`: missing from source mapping.');
-            expect(tableMainMapping[key].length).toBe(expectedSourceMapping[key].length, 'key `' + key + '`: length missmatch.');
+            expect(key in tableMainMapping, 'key `' + key + '`: missing from source mapping.').toBe(true);
+            expect(tableMainMapping[key].length, 'key `' + key + '`: length missmatch.').toBe(expectedSourceMapping[key].length);
 
             // eslint-disable-next-line no-loop-func -- the callback runs right away, inside this iteration
             expectedSourceMapping[key].forEach(function (val, index) {
-              expect(tableMainMapping[key].indexOf(val)).not.toBe(-1, 'key `' + key + '`: name `' + val + "` doesn't exist.");
+              expect(tableMainMapping[key].indexOf(val), 'key `' + key + '`: name `' + val + "` doesn't exist.").not.toBe(-1);
             });
           }
         });
@@ -962,9 +962,9 @@ exports.execute = function (options) {
           // parser enforces in core.js:1750-1753.
           var assertSourcekeyCondition = function (key, expectedSourcekey) {
             var c = sds.getCondition(key);
-            expect(c).toBeDefined('condition `' + key + '` not parsed');
-            expect(c.sourcekey).toBe(expectedSourcekey, 'sourcekey mismatch for `' + key + '`');
-            expect(sds.getSource(expectedSourcekey)).toBeDefined('sourcekey `' + expectedSourcekey + '` does not resolve');
+            expect(c, 'condition `' + key + '` not parsed').toBeDefined();
+            expect(c.sourcekey, 'sourcekey mismatch for `' + key + '`').toBe(expectedSourcekey);
+            expect(sds.getSource(expectedSourcekey), 'sourcekey `' + expectedSourcekey + '` does not resolve').toBeDefined();
           };
 
           it('should accept sourcekey to a local column source.', function () {
@@ -1011,7 +1011,7 @@ exports.execute = function (options) {
             var c = sds.getCondition('cond_inline_col');
             expect(c).toBeDefined();
             expect(c.source).toBe('col');
-            expect(c.sourcekey).toBeUndefined('inline condition should not have sourcekey');
+            expect(c.sourcekey, 'inline condition should not have sourcekey').toBeUndefined();
           });
 
           it('should accept inline source as a path array (entity mode).', function () {
@@ -1049,7 +1049,7 @@ exports.execute = function (options) {
           it('should preserve condition_pattern as a string.', function () {
             var c = sds.getCondition('cond_pattern_default');
             expect(c.condition_pattern).toBe('{{#if $self}}show{{/if}}');
-            expect(c.template_engine).toBeUndefined('template_engine should default to undefined');
+            expect(c.template_engine, 'template_engine should default to undefined').toBeUndefined();
           });
 
           it('should preserve template_engine when specified.', function () {
@@ -1091,9 +1091,9 @@ exports.execute = function (options) {
         describe('no-source condition (pattern-only), ', function () {
           it('should accept a condition with only `condition_pattern` (no source/sourcekey).', function () {
             var c = sds.getCondition('cond_no_source_pattern');
-            expect(c).toBeDefined('no-source condition with pattern should parse');
-            expect(c.source).toBeUndefined('source should be absent');
-            expect(c.sourcekey).toBeUndefined('sourcekey should be absent');
+            expect(c, 'no-source condition with pattern should parse').toBeDefined();
+            expect(c.source, 'source should be absent').toBeUndefined();
+            expect(c.sourcekey, 'sourcekey should be absent').toBeUndefined();
             expect(c.condition_pattern).toBe('show');
           });
 

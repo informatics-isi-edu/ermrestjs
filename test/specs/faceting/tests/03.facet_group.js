@@ -1,4 +1,4 @@
-const { appLinkFn, resolveURL } = require('./../../../utils/utilities');
+import { appLinkFn, resolveURL } from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * structure:
@@ -13,7 +13,7 @@ const { appLinkFn, resolveURL } = require('./../../../utils/utilities');
  *
  */
 
-exports.execute = (options) => {
+export const execute = (options) => {
   const SCHEMA_NAME = 'facet_group_schema';
 
   let mainRef, mainRefWPreFacets, mainStructure, mainRefWAddedFacets;
@@ -111,7 +111,7 @@ exports.execute = (options) => {
             expect(res.facetColumnsStructure.length).toBe(7);
             testMainRefFacetStructure(ref);
 
-            expect(ref.location.facets).toBeDefined('facets is undefined.');
+            expect(ref.location.facets, 'facets is undefined.').toBeDefined();
             expect(ref.location.ermrestCompactPath).toBe(
               [
                 'M:=facet_group_schema:main/(id)=(facet_group_schema:outbound1:outbound1_id)/outbound1_id=5/$M',
@@ -147,23 +147,23 @@ exports.execute = (options) => {
         });
 
         it('should filter out child facets whose no-source condition evaluates to hide', () => {
-          expect(groupRef.facetColumns.length).toBe(3, 'facetColumns length mismatch');
-          expect(groupRef.facetColumnsStructure.length).toBe(1, 'facetColumnsStructure length mismatch');
+          expect(groupRef.facetColumns.length, 'facetColumns length mismatch').toBe(3);
+          expect(groupRef.facetColumnsStructure.length, 'facetColumnsStructure length mismatch').toBe(1);
 
           const names = groupRef.facetColumns.map((fc) => fc.displayname.unformatted);
-          expect(names[0]).toBe('no_cond', 'facet index=0 should be no_cond');
-          expect(names[1]).toBe('inline_show', 'facet index=1 should be inline_show');
-          expect(names[2]).toBe('key_show', 'facet index=2 should be key_show');
-          expect(names.indexOf('inline_hide')).toBe(-1, 'inline-hide facet should be filtered out');
-          expect(names.indexOf('key_hide')).toBe(-1, 'condition_key=hide facet should be filtered out');
+          expect(names[0], 'facet index=0 should be no_cond').toBe('no_cond');
+          expect(names[1], 'facet index=1 should be inline_show').toBe('inline_show');
+          expect(names[2], 'facet index=2 should be key_show').toBe('key_show');
+          expect(names.indexOf('inline_hide'), 'inline-hide facet should be filtered out').toBe(-1);
+          expect(names.indexOf('key_hide'), 'condition_key=hide facet should be filtered out').toBe(-1);
 
           const group = groupRef.facetColumnsStructure[0];
-          expect(group.children).toEqual([0, 1, 2], 'group children indices should be [0,1,2] after filtering');
+          expect(group.children, 'group children indices should be [0,1,2] after filtering').toEqual([0, 1, 2]);
         });
 
         it('should preserve the group header when some children are hidden', () => {
           const group = groupRef.facetColumnsStructure[0];
-          expect(group.displayname.unformatted).toBe('Group w/ conditions', 'group displayname mismatch');
+          expect(group.displayname.unformatted, 'group displayname mismatch').toBe('Group w/ conditions');
         });
       });
 
@@ -186,10 +186,9 @@ exports.execute = (options) => {
               const group = mainRefWPreFacets.facetColumnsStructure[0];
               expect(group.children).toEqual([0, 1]);
 
-              expect(mainRefWPreFacets.location.facets).toBeDefined('facets is undefined.');
-              expect(mainRefWPreFacets.location.ermrestCompactPath).toBe(
-                'M:=facet_group_schema:main_preselected_facets/(fk_to_outbound1)=(facet_group_schema:outbound1:outbound1_id)/outbound1_id=any(1,3)/$M',
-                'path missmatch.',
+              expect(mainRefWPreFacets.location.facets, 'facets is undefined.').toBeDefined();
+              expect(mainRefWPreFacets.location.ermrestCompactPath, 'path missmatch.').toBe(
+                'M:=facet_group_schema:main_preselected_facets/(fk_to_outbound1)=(facet_group_schema:outbound1:outbound1_id)/outbound1_id=any(1,3)/$M'
               );
 
               done();
@@ -224,10 +223,9 @@ exports.execute = (options) => {
               expect(structure[0].children).toEqual([0, 1]);
               expect(structure[1]).toBe(2);
 
-              expect(reference.location.facets).toBeDefined('facets is undefined.');
-              expect(reference.location.ermrestCompactPath).toBe(
-                'M:=facet_group_schema:main_preselected_facets/(fk_to_outbound1)=(facet_group_schema:outbound1:outbound1_id)/outbound1_id=5/$M/col1=10/$M',
-                'path missmatch.',
+              expect(reference.location.facets, 'facets is undefined.').toBeDefined();
+              expect(reference.location.ermrestCompactPath, 'path missmatch.').toBe(
+                'M:=facet_group_schema:main_preselected_facets/(fk_to_outbound1)=(facet_group_schema:outbound1:outbound1_id)/outbound1_id=5/$M/col1=10/$M'
               );
 
               done();

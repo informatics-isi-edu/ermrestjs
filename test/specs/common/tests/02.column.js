@@ -1,8 +1,8 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var formattedValue;
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('About the Column class, ', function () {
     var schemaName2 = 'common_schema_2',
       columnName = 'table_1_text',
@@ -34,21 +34,21 @@ exports.execute = function (options) {
         expect(column.name).toBe(columnName);
         expect(column.RID).toBeDefined();
 
-        expect(column.type).toEqual(jasmine.any(Object));
+        expect(column.type).toEqual(expect.anyNonNullObject());
         expect(column.type.name).toBe('text');
 
         expect(column.nullok).toBeTruthy();
         expect(column.comment).toBeNull();
         expect(column.ignore).toBeFalsy();
-        expect(column.annotations).toEqual(jasmine.any(Object));
+        expect(column.annotations).toEqual(expect.anyNonNullObject());
 
         expect(column.displayname.isHTML).toBeFalsy();
         expect(column.displayname.value).toBe(columnName);
         expect(column.displayname.unformatted).toBe(columnName);
 
-        expect(column.memberOfKeys).toEqual(jasmine.any(Array));
+        expect(column.memberOfKeys).toEqual(expect.any(Array));
         expect(column.memberOfKeys.length).toBe(0);
-        expect(column.memberOfForeignKeys).toEqual(jasmine.any(Array));
+        expect(column.memberOfForeignKeys).toEqual(expect.any(Array));
         expect(column.memberOfForeignKeys.length).toBe(0);
       });
 
@@ -116,7 +116,7 @@ exports.execute = function (options) {
 
       describe('the .formatvalue property, ', function () {
         var testFormatvalue = function (colName, value, expected, errMessage) {
-          expect(table1_schema2.columns.get(colName).formatvalue(value)).toEqual(expected, errMessage ? errMessage : '');
+          expect(table1_schema2.columns.get(colName).formatvalue(value), errMessage ? errMessage : '').toEqual(expected);
         };
 
         describe('when column value is null, ', function () {
@@ -130,7 +130,7 @@ exports.execute = function (options) {
 
           function runShowNullTestCases(column, testCases) {
             for (var key in testCases) {
-              expect(column.formatvalue(null, key)).toBe(testCases[key], 'missmatch for context=' + key);
+              expect(column.formatvalue(null, key), 'missmatch for context=' + key).toBe(testCases[key]);
             }
           }
           it('should return the value that is defined in its `show_null` display annotation based on context.', function () {
@@ -166,9 +166,9 @@ exports.execute = function (options) {
 
         it('should not format the value if column is part of a simple key.', function () {
           var col = table1_schema2.columns.get('table_1_int_key');
-          expect(col.formatvalue('1234567')).toBe('1234567', 'int missmatch.');
+          expect(col.formatvalue('1234567'), 'int missmatch.').toBe('1234567');
           col = table1_schema2.columns.get('table_1_serial_key');
-          expect(col.formatvalue('1234567')).toBe('1234567', 'int missmatch.');
+          expect(col.formatvalue('1234567'), 'int missmatch.').toBe('1234567');
         });
 
         describe('should call printText() to format,', function () {
@@ -191,7 +191,7 @@ exports.execute = function (options) {
           });
 
           afterEach(function () {
-            expect(formattedValue).toEqual(jasmine.any(String));
+            expect(formattedValue).toEqual(expect.any(String));
             formattedValue = undefined;
           });
         });
@@ -202,7 +202,7 @@ exports.execute = function (options) {
             var col = table1_schema2.columns.get('table_1_date');
             var formattedValue = col.formatvalue(testVal);
 
-            expect(formattedValue).toEqual(jasmine.any(String));
+            expect(formattedValue).toEqual(expect.any(String));
             expect(formattedValue).toBe('2016-05-02');
           });
         });
@@ -212,11 +212,11 @@ exports.execute = function (options) {
             var col = table1_schema2.columns.get('table_1_boolean');
 
             var trueBoolean = col.formatvalue(true);
-            expect(trueBoolean).toEqual(jasmine.any(String));
+            expect(trueBoolean).toEqual(expect.any(String));
             expect(trueBoolean).toBe('true');
 
             var falseBoolean = col.formatvalue(false);
-            expect(falseBoolean).toEqual(jasmine.any(String));
+            expect(falseBoolean).toEqual(expect.any(String));
             expect(falseBoolean).toBe('false');
           });
         });
@@ -227,7 +227,7 @@ exports.execute = function (options) {
             var col = table1_schema2.columns.get('table_1_timestamp');
             var formattedValue = col.formatvalue(testVal);
 
-            expect(formattedValue).toEqual(jasmine.any(String));
+            expect(formattedValue).toEqual(expect.any(String));
             expect(formattedValue).toBe(moment(testVal).format('YYYY-MM-DD HH:mm:ss'));
           });
         });
@@ -251,7 +251,7 @@ exports.execute = function (options) {
           });
 
           afterEach(function () {
-            expect(formattedValue).toEqual(jasmine.any(String));
+            expect(formattedValue).toEqual(expect.any(String));
             formattedValue = undefined;
           });
         });
@@ -285,7 +285,7 @@ exports.execute = function (options) {
           });
 
           afterEach(function () {
-            expect(formattedValue).toEqual(jasmine.any(String));
+            expect(formattedValue).toEqual(expect.any(String));
             formattedValue = undefined;
           });
         });
@@ -296,7 +296,7 @@ exports.execute = function (options) {
             var col = table1_schema2.columns.get('table_1_markdown');
             var formattedValue = col.formatvalue(testVal);
 
-            expect(formattedValue).toEqual(jasmine.any(String));
+            expect(formattedValue).toEqual(expect.any(String));
             expect(formattedValue).toBe('*taylor ^swift^*');
           });
         });
@@ -307,15 +307,15 @@ exports.execute = function (options) {
             var col = table1_schema2.columns.get('table_1_gene_sequence');
             var formattedValue = col.formatvalue(testVal);
 
-            expect(formattedValue).toEqual(jasmine.any(String));
+            expect(formattedValue).toEqual(expect.any(String));
             expect(formattedValue).toBe('<code>GATCGATCGC GTATT</code>');
           });
 
           it('gene_sequence presentation as HTML.', function () {
             var col = table1_schema2.columns.get('table_1_gene_sequence');
             var pres = col.formatPresentation({ table_1_gene_sequence: 'GATCGATCGCGTATT' }, 'detailed');
-            expect(pres.isHTML).toBe(true, 'isHTML');
-            expect(pres.value).toBe('<code>GATCGATCGC GTATT</code>', 'value');
+            expect(pres.isHTML, 'isHTML').toBe(true);
+            expect(pres.value, 'value').toBe('<code>GATCGATCGC GTATT</code>');
           });
         });
 
@@ -438,7 +438,7 @@ exports.execute = function (options) {
             // eslint-disable-next-line no-loop-func -- the test reads table when it runs, after beforeAll set it
             it('for column `' + columnName + '`, default should be null', function (done) {
               var column = table.columns.get(columnName);
-              expect(column.default).toBeNull('default is not set properly');
+              expect(column.default, 'default is not set properly').toBeNull();
               done();
             });
           })(nullColumns[i]);
@@ -449,7 +449,7 @@ exports.execute = function (options) {
             // eslint-disable-next-line no-loop-func -- the test reads table when it runs, after beforeAll set it
             it('for column `' + columnName + '`, default should not be null', function (done) {
               var column = table.columns.get(columnName);
-              expect(column.default).not.toBeNull('default is not set properly');
+              expect(column.default, 'default is not set properly').not.toBeNull();
               done();
             });
           })(notNullColumns[i]);
@@ -468,14 +468,13 @@ exports.execute = function (options) {
 
         it('should have a default comment.', function () {
           for (var i = 0; i < systemColumns.length; i++) {
-            expect(table1_schema2.columns.get(systemColumns[i]).comment).toEqual(
+            expect(table1_schema2.columns.get(systemColumns[i]).comment, 'Column ' + systemColumns[i] + " doesn't have the correct default comment.").toEqual(
               {
                 isHTML: false,
                 unformatted: comments[systemColumns[i]],
                 value: comments[systemColumns[i]],
                 displayMode: 'tooltip',
-              },
-              'Column ' + systemColumns[i] + " doesn't have the correct default comment.",
+              }
             );
           }
         });
@@ -572,7 +571,7 @@ exports.execute = function (options) {
           Object.keys(expected).forEach((name) => {
             const col = getColumn('common_schema_2', 'table_w_asset_1', name);
             Object.keys(expected[name]).forEach((prop) => {
-              expect(col[prop]).toBe(expected[name][prop], `missmatch for ${name}`);
+              expect(col[prop], `missmatch for ${name}`).toBe(expected[name][prop]);
             });
           });
         });

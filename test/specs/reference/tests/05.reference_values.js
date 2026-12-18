@@ -1,8 +1,8 @@
-var moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var url;
-exports.execute = function (options) {
+export const execute = function (options) {
   describe("For determining 'tag:isrd.isi.edu,2016:column-display' presentation,", function () {
     var catalog_id = process.env.DEFAULT_CATALOG,
       schemaName = 'reference_schema',
@@ -246,14 +246,14 @@ exports.execute = function (options) {
         .resolve(multipleEntityUri, { cid: 'test' })
         .then(function (response) {
           reference = response;
-          expect(reference).toEqual(jasmine.any(Object));
+          expect(reference).toEqual(expect.anyNonNullObject());
           return reference.read(limit);
         })
         .then(
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page._data.length).toBe(limit);
 
             expect(page.tuples).toBeDefined();
@@ -470,14 +470,14 @@ exports.execute = function (options) {
         .resolve(multipleEntityUri)
         .then(function (response) {
           reference = response;
-          expect(reference).toEqual(jasmine.any(Object));
+          expect(reference).toEqual(expect.anyNonNullObject());
           return reference.read(limit);
         })
         .then(
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page._data.length).toBe(limit);
 
             expect(page.tuples).toBeDefined();
@@ -500,13 +500,12 @@ exports.execute = function (options) {
     it('JSON column should display pre tags without markdown and should not append pre tag with markdown', function () {
       for (const [i, expected] of expectedValues.entries()) {
         const values = tuples[i].values;
-        expect(values[0]).toBe(`<pre>${expected.json_col}</pre>`, 'Mismatch in tuple with index = ' + i + ', column= json_col');
-        expect(values[1]).toBe(`<pre>${expected.jsonb_col}</pre>`, 'Mismatch in tuple with index = ' + i + ', column= jsonb_col');
-        expect(values[2]).toBe(
-          expected.json_col_with_markdownpattern,
-          'Mismatch in tuple with index = ' + i + ', column= json_col_with_markdownpattern',
+        expect(values[0], 'Mismatch in tuple with index = ' + i + ', column= json_col').toBe(`<pre>${expected.json_col}</pre>`);
+        expect(values[1], 'Mismatch in tuple with index = ' + i + ', column= jsonb_col').toBe(`<pre>${expected.jsonb_col}</pre>`);
+        expect(values[2], 'Mismatch in tuple with index = ' + i + ', column= json_col_with_markdownpattern').toBe(
+          expected.json_col_with_markdownpattern
         );
-        expect(values[3]).toBe(expected.col_markdown_blankable, 'Mismatch in tuple with index = ' + i + ', column= col_markdown_blankable');
+        expect(values[3], 'Mismatch in tuple with index = ' + i + ', column= col_markdown_blankable').toBe(expected.col_markdown_blankable);
       }
     });
   });
@@ -526,8 +525,8 @@ exports.execute = function (options) {
           c.values.forEach(function (v, rowIndex) {
             it('for row index=`' + rowIndex + '` should be as expected.', function () {
               var tuple = tuples[rowIndex];
-              expect(tuple.isHTML[colIndex]).toBe(v != '' && v != null, 'isHTML missmatch.');
-              expect(tuple.values[colIndex]).toEqual(v, 'value missmatch.');
+              expect(tuple.isHTML[colIndex], 'isHTML missmatch.').toBe(v != '' && v != null);
+              expect(tuple.values[colIndex], 'value missmatch.').toEqual(v);
             });
           });
         });
@@ -535,11 +534,11 @@ exports.execute = function (options) {
     };
 
     var testValuesByIndex = function (colIndex, expectedValues) {
-      expect(tuples.length).toBe(expectedValues.length, 'tuple length missmatch.');
+      expect(tuples.length, 'tuple length missmatch.').toBe(expectedValues.length);
       tuples.forEach(function (t, rowIndex) {
         var v = expectedValues[rowIndex];
-        expect(t.values[colIndex]).toEqual(v, 'value missmatch for row index=' + rowIndex);
-        expect(t.isHTML[colIndex]).toBe(v != '' && v != null, 'isHTML missmatch for row index=' + rowIndex);
+        expect(t.values[colIndex], 'value missmatch for row index=' + rowIndex).toEqual(v);
+        expect(t.isHTML[colIndex], 'isHTML missmatch for row index=' + rowIndex).toBe(v != '' && v != null);
       });
     };
 
@@ -553,18 +552,18 @@ exports.execute = function (options) {
         .resolve(tableWArrayUri)
         .then(function (response) {
           reference = response;
-          expect(reference).toEqual(jasmine.any(Object), 'reference is not defined.');
+          expect(reference, 'reference is not defined.').toEqual(expect.anyNonNullObject());
           return reference.read(limit);
         })
         .then(
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object), 'page not defined.');
-            expect(page._data.length).toBe(limit, 'page length invalid');
+            expect(page, 'page not defined.').toEqual(expect.anyNonNullObject());
+            expect(page._data.length, 'page length invalid').toBe(limit);
 
             tuples = page.tuples;
-            expect(tuples.length).toBe(limit, 'tuples length invalid');
+            expect(tuples.length, 'tuples length invalid').toBe(limit);
 
             done();
           },

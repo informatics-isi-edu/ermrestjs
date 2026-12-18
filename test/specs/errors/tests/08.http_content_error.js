@@ -1,6 +1,6 @@
-var nock = require('nock');
+import nock from 'nock';
 
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("For determining HTTP response objects with content type including HTML,", function () {
         var server, url, catalog,
@@ -36,8 +36,8 @@ exports.execute = function (options) {
 
             server.catalogs.get(id).then(null, function(err) {
                 expect(err.code).toBe(500);
-                expect(err.message).toBe(internalServerErrorMessage, "message missmatch");
-                expect(err.subMessage).toBe(htmlResponseMessage, "subMessage missmatch");
+                expect(err.message, "message missmatch").toBe(internalServerErrorMessage);
+                expect(err.subMessage, "subMessage missmatch").toBe(htmlResponseMessage);
                 done();
             }).catch(function() {
                 expect(false).toBe(true);

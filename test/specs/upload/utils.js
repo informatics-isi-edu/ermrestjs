@@ -1,5 +1,5 @@
-const { resolve } = require('path');
-const fs = require('fs');
+import { resolve } from 'path';
+import fs from 'fs';
 
 /**
  * Mock File object to mimic browser File API for Node.js testing
@@ -55,7 +55,7 @@ function getMimeType(filename) {
   return mimeTypes[ext] || 'application/octet-stream';
 }
 
-exports.createMockFile = createMockFile;
+export { createMockFile };
 
 /**
  * @param {File} file - the file object to be uploaded
@@ -68,33 +68,33 @@ exports.createMockFile = createMockFile;
  * This function is to be used onlly with the `upload` schema
  * It relies on the structure of the file_update_table
  **/
-exports.uploadFileForTests = function (file, fileNumber, validRow, uploadURL, uploadObj, options) {
+export const uploadFileForTests = function (file, fileNumber, validRow, uploadURL, uploadObj, options) {
   return new Promise((resolve, reject) => {
-    expect(uploadObj instanceof options.ermRest.Upload).toBe(true, "Upload object is not of type 'ermrest.Upload'");
+    expect(uploadObj instanceof options.ermRest.Upload, "Upload object is not of type 'ermrest.Upload'").toBe(true);
 
     uploadObj
       .calculateChecksum(validRow)
       .then(function (url) {
-        expect(url).toBe(uploadURL, 'File generated url is not the same after calculating the checksum');
+        expect(url, 'File generated url is not the same after calculating the checksum').toBe(uploadURL);
 
-        expect(validRow['file' + fileNumber + '_name']).toBe(file.name, 'file.name is not the same');
-        expect(validRow['file' + fileNumber + '_bytes']).toBe(file.size, 'file.size is not the same');
-        expect(validRow['file' + fileNumber + '_MD5']).toBe(file.hash, 'file.hash is not the same');
+        expect(validRow['file' + fileNumber + '_name'], 'file.name is not the same').toBe(file.name);
+        expect(validRow['file' + fileNumber + '_bytes'], 'file.size is not the same').toBe(file.size);
+        expect(validRow['file' + fileNumber + '_MD5'], 'file.hash is not the same').toBe(file.hash);
 
         return uploadObj.createUploadJob();
       })
       .then(function (url) {
-        expect(url).toBeDefined('Chunk url not returned');
+        expect(url, 'Chunk url not returned').toBeDefined();
 
         return uploadObj.start();
       })
       .then(function (url) {
-        expect(url).toBe(uploadURL, 'File url is not the same during upload');
+        expect(url, 'File url is not the same during upload').toBe(uploadURL);
 
         return uploadObj.completeUpload();
       })
       .then(function (url) {
-        expect(url).toContain(uploadURL, 'File url is not the same after upload has completed');
+        expect(url, 'File url is not the same after upload has completed').toContain(uploadURL);
 
         resolve({ url: url, validRow: validRow });
       })
@@ -110,7 +110,7 @@ exports.uploadFileForTests = function (file, fileNumber, validRow, uploadURL, up
  * @param {string} name - the name of the file
  * @param {number} size - the size of the file in bytes
  */
-exports.createTestFile = (name, size) => {
+export const createTestFile = (name, size) => {
   const path = `test/specs/upload/files/${name}`;
   fs.writeFileSync(path, Buffer.alloc(size, 1));
   return { path, file: createMockFile(path) };
@@ -120,27 +120,27 @@ exports.createTestFile = (name, size) => {
  * Removes the file that was created by createTestFile.
  * @param {string} path - the path of the file
  */
-exports.removeTestFile = (path) => {
+export const removeTestFile = (path) => {
   fs.rmSync(path, { force: true });
 };
 
 /**
  * @param {number} ms - the number of milliseconds to wait
  */
-exports.delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Waits until the given condition is true. Rejects if it takes longer than the timeout.
  * @param {() => boolean} condition - the condition that should become true
  * @param {number} timeout - the maximum time to wait in milliseconds
  */
-exports.waitFor = async (condition, timeout = 5000) => {
+export const waitFor = async (condition, timeout = 5000) => {
   const startTime = Date.now();
   while (!condition()) {
     if (Date.now() - startTime > timeout) {
       throw new Error(`Condition was not met after ${timeout}ms`);
     }
-    await exports.delay(10);
+    await delay(10);
   }
 };
 
@@ -149,7 +149,7 @@ exports.waitFor = async (condition, timeout = 5000) => {
  * It also handles the rejection, so a promise that is expected to never settle won't cause an unhandled rejection.
  * @param {Promise} promise - the promise to track
  */
-exports.trackPromise = (promise) => {
+export const trackPromise = (promise) => {
   const tracked = { state: 'pending' };
   promise.then(
     () => {

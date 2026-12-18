@@ -1,4 +1,4 @@
-const utils = require('./../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var mainEntityUri;
@@ -6,7 +6,7 @@ var mainEntityUri;
 /**
  * All the test cases related to the ReferenceColumn object.
  */
-exports.execute = function (options) {
+export const execute = function (options) {
     describe('ReferenceColumn, ', function () {
 
         var catalog_id = process.env.DEFAULT_CATALOG,
@@ -148,17 +148,17 @@ exports.execute = function (options) {
             it('for PseudoColumns should return true.', function () {
                 let i;
                 for (i = 0; i < 5; i++) {
-                    expect(compactColumns[i].isPseudo).toBe(true, "problem with Outbound FKs, index=" + i);
+                    expect(compactColumns[i].isPseudo, "problem with Outbound FKs, index=" + i).toBe(true);
                 }
                 for (i = 16; i < 21; i++) {
-                    expect(compactColumns[i].isPseudo).toBe(true, "problem with Outbound FKs, index=" + i);
+                    expect(compactColumns[i].isPseudo, "problem with Outbound FKs, index=" + i).toBe(true);
                 }
 
                 [4, 6, 7, 8, 10].forEach((i) => {
-                    expect(assetRefCompactCols[i].isPseudo).toBe(true, "problem with Asset index=" + i);
+                    expect(assetRefCompactCols[i].isPseudo, "problem with Asset index=" + i).toBe(true);
                 });
 
-                expect(detailedColumns[3].isPseudo).toBe(true, "problem with Inbound FKs.");
+                expect(detailedColumns[3].isPseudo, "problem with Inbound FKs.").toBe(true);
 
             });
 
@@ -200,16 +200,16 @@ exports.execute = function (options) {
 
         describe('.isAsset, ', function () {
             it ('for PseudoColumns that are asset should return true.', function () {
-                expect(assetRefCompactCols[4].isAsset).toBe(true, "invalid isAsset for index=4");
+                expect(assetRefCompactCols[4].isAsset, "invalid isAsset for index=4").toBe(true);
 
                 [0, 4, 6, 7, 8, 10].forEach((i) => {
-                    expect(assetRefCompactCols[i].isAsset).toBe(true, "invalid isAsset for index="+ i);
+                    expect(assetRefCompactCols[i].isAsset, "invalid isAsset for index="+ i).toBe(true);
                 });
             });
 
             it ('for other columns should return undefined.', function () {
                 for (var i = 1; i <=3; i++) {
-                    expect(assetRefCompactCols[i].isAsset).toBe(undefined, "invalid isAsset for index="+ i);
+                    expect(assetRefCompactCols[i].isAsset, "invalid isAsset for index="+ i).toBe(undefined);
                 }
             });
         });
@@ -259,7 +259,7 @@ exports.execute = function (options) {
         describe("compressedDataSource, ", function () {
             it ("should return the correct value for all the different column types.", function () {
                 compactColumns.forEach(function (col, index) {
-                    expect(col.compressedDataSource).toEqual(expectedCompressedDataSources[index], "missmatch for index=" + index);
+                    expect(col.compressedDataSource, "missmatch for index=" + index).toEqual(expectedCompressedDataSources[index]);
                 });
             });
         })
@@ -267,13 +267,13 @@ exports.execute = function (options) {
         describe('.name, ', function () {
             it('for pseudoColumns, should return a unique and deterministic string.', function () {
                 //ref_table_outbound_fks_key
-                expect(compactColumns[0].name).toBe("l-7AKq6z2IDzE63S0vQNPg", "name missmatch for compact, index=0");
+                expect(compactColumns[0].name, "name missmatch for compact, index=0").toBe("l-7AKq6z2IDzE63S0vQNPg");
                 //outbound_fk_8
-                expect(compactColumns[18].name).toBe("Q5M6jdxFlTp2p682Kn-2UQ", "name missmatch for compact, index=13");
+                expect(compactColumns[18].name, "name missmatch for compact, index=13").toBe("Q5M6jdxFlTp2p682Kn-2UQ");
                 //inbound_related_to_columns_table_2_fkey
-                expect(detailedColumns[3].name).toBe("tKEjVbHI9RPuBFya-7_j6Q", "name missmatch for detailed, index=3");
+                expect(detailedColumns[3].name, "name missmatch for detailed, index=3").toBe("tKEjVbHI9RPuBFya-7_j6Q");
                 //outbound_fk_7
-                expect(compactColumns[19].name).toBe("kAAK8J6ar0hTrADb36nOIw", "name missmatch for compact, index=14");
+                expect(compactColumns[19].name, "name missmatch for compact, index=14").toBe("kAAK8J6ar0hTrADb36nOIw");
             });
 
             it('for other columns should return the base column\'s name.', function () {
@@ -397,11 +397,11 @@ exports.execute = function (options) {
 
                 it ('otherwise, if any of its columns have nullok=true, should return true.', () => {
                     // simple fk
-                    expect(compactColumns[2].nullok).toBe(true, 'index=2');
+                    expect(compactColumns[2].nullok, 'index=2').toBe(true);
                     // composite fk, all true
-                    expect(compactColumns[19].nullok).toBe(true, 'index=15');
+                    expect(compactColumns[19].nullok, 'index=15').toBe(true);
                     // composite fk, one true
-                    expect(compactColumns[16].nullok).toBe(true, 'index=16');
+                    expect(compactColumns[16].nullok, 'index=16').toBe(true);
                 });
 
                 it ('otherwise should return false.', () => {
@@ -526,13 +526,13 @@ exports.execute = function (options) {
 
                 describe("for assets,", function () {
                     it ("if url_pattern is invalid, return true.", function () {
-                        expect(assetRefEntryCols[4].isAsset).toBe(true, "isAsset invalid");
-                        expect(assetRefEntryCols[4].inputDisabled).toBe(true, "inputDisabled invalid");
+                        expect(assetRefEntryCols[4].isAsset, "isAsset invalid").toBe(true);
+                        expect(assetRefEntryCols[4].inputDisabled, "inputDisabled invalid").toBe(true);
                     });
 
                     it ("otherwise return the base column's result.", function () {
-                        expect(assetRefEntryCols[5].inputDisabled).toBe(true, "input disabled invalid for col_asset_2");
-                        expect(assetRefEntryCols[6].inputDisabled).toBe(false, "input disabled invalid for col_asset_3");
+                        expect(assetRefEntryCols[5].inputDisabled, "input disabled invalid for col_asset_2").toBe(true);
+                        expect(assetRefEntryCols[6].inputDisabled, "input disabled invalid for col_asset_3").toBe(false);
                     });
                 });
 
@@ -605,20 +605,20 @@ exports.execute = function (options) {
                 mainEntityUri = schemaUri  + mainEntityTableName;
 
             var testFilteredRef = function (ref, tableName, ermrestPath, displayname) {
-                expect(ref.table.name).toBe(tableName, "table name missmatch");
+                expect(ref.table.name, "table name missmatch").toBe(tableName);
 
                 if (ermrestPath == "" || ermrestPath == null) {
-                    expect(ref.uri).toBe(schemaUri + tableName, "uri missmatch.");
+                    expect(ref.uri, "uri missmatch.").toBe(schemaUri + tableName);
                 } else {
-                    expect(ref.location.filter).not.toBeTruthy("fitler defined.");
-                    expect(ref.location.customFacets).toBeTruthy("custom facet undefiend");
-                    expect(ref.location.customFacets.ermrestPath).toBe(ermrestPath, "ermrestPath missmatch");
+                    expect(ref.location.filter, "fitler defined.").not.toBeTruthy();
+                    expect(ref.location.customFacets, "custom facet undefiend").toBeTruthy();
+                    expect(ref.location.customFacets.ermrestPath, "ermrestPath missmatch").toBe(ermrestPath);
                     if (displayname) {
-                        expect(ref.location.customFacets.displayname.value).toEqual(displayname, "displayname missmatch");
+                        expect(ref.location.customFacets.displayname.value, "displayname missmatch").toEqual(displayname);
                     } else {
-                        expect(ref.location.customFacets.displayname).not.toBeDefined("displayname missmatch");
+                        expect(ref.location.customFacets.displayname, "displayname missmatch").not.toBeDefined();
                     }
-                    expect(ref.location.customFacets.removable).toEqual(false, "removable missmatch");
+                    expect(ref.location.customFacets.removable, "removable missmatch").toEqual(false);
                 }
 
             };
@@ -653,11 +653,11 @@ exports.execute = function (options) {
                     it ('hasDomainFilter should return the proper values.', () => {
                         expect(mainEntityColumns.map(function (col) {
                             return !!col.hasDomainFilter;
-                        })).toEqual(jasmine.arrayContaining([false, false, true, true, false, true, true, true]), "fkeys elements missmatch.");
+                        }), "fkeys elements missmatch.").toEqual(expect.strictArrayContaining([false, false, true, true, false, true, true, true]));
                     });
 
                     it ('domainFilterRawString should return the proper values.', () => {
-                        expect(mainEntityColumns.map(col => col.domainFilterRawString)).toEqual(jasmine.arrayContaining([
+                        expect(mainEntityColumns.map(col => col.domainFilterRawString)).toEqual(expect.strictArrayContaining([
                             undefined, '',
                             'fk2={{{_fk1}}}', 'position_type_col=fixed', undefined,
                             'position_type_col={{{_position_text_col}}}', 'fk2={{{_fk1}}}&position_col={{{_position_text_col}}}',
@@ -811,12 +811,12 @@ exports.execute = function (options) {
                 data = {"id": 1, "col_3": "v3", "col_4": "v4", "col 5": "v5", "col_6": "v6"};
 
             var testDefaultDisplay = function (result, rowname, values, refUri) {
-                expect(result.rowname.value).toEqual(rowname, "rowname missmatch.");
-                expect(result.values).toEqual(values, "values missmatch.");
+                expect(result.rowname.value, "rowname missmatch.").toEqual(rowname);
+                expect(result.values, "values missmatch.").toEqual(values);
                 if (refUri == null) {
-                    expect(result.reference).toEqual(null, "reference missmatch.");
+                    expect(result.reference, "reference missmatch.").toEqual(null);
                 } else {
-                    expect(result.reference.uri).toEqual(refUri, "reference.uri missmatch.");
+                    expect(result.reference.uri, "reference.uri missmatch.").toEqual(refUri);
                 }
             };
 
@@ -848,9 +848,9 @@ exports.execute = function (options) {
             });
 
             it ("should not be available for other column types.", function () {
-                expect(compactColumns[0].getDefaultDisplay).toBe(undefined, "missmatch for index=0");
+                expect(compactColumns[0].getDefaultDisplay, "missmatch for index=0").toBe(undefined);
                 for (var i = 5; i < 16; i++) {
-                    expect(compactColumns[i].getDefaultDisplay).toBe(undefined, "missmatch for index=" + i);
+                    expect(compactColumns[i].getDefaultDisplay, "missmatch for index=" + i).toBe(undefined);
                 }
             });
         });
@@ -910,8 +910,8 @@ exports.execute = function (options) {
 
                         it('escapes the key values in the caption.', function () {
                             val = compactBriefRef.columns[0].formatPresentation({"col_3":"<b>", "col_6":"6"}, "compact/brief", {"col_3":"<b>", "col_6":"6"}).value;
-                            expect(val).toContain('>&lt;b&gt;:6</a>', 'caption');
-                            expect(val).not.toContain('<b>', 'raw value');
+                            expect(val, 'caption').toContain('>&lt;b&gt;:6</a>');
+                            expect(val, 'raw value').not.toContain('<b>');
                         });
 
                         it('should not add link if the key columns produce a link.', function () {
@@ -939,53 +939,53 @@ exports.execute = function (options) {
                         describe('otherwise should create a download link,', () => {
                             it ('filename should be used as caption if it\'s defined and has non-empty value', () => {
                                 val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com", "col_filename": "filename"}).value;
-                                expect(val).toEqual('<a href="https://example.com" download="" class="external-link-icon external-link">filename</a>', "value missmatch.");
+                                expect(val, "value missmatch.").toEqual('<a href="https://example.com" download="" class="external-link-icon external-link">filename</a>');
 
                                 val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com?query=1&v=1", "col_filename": "filename"}).value;
                                 //NOTE this is the output but it will be displayed correctly.
-                                expect(val).toEqual('<a href="https://example.com?query=1&amp;v=1" download="" class="external-link-icon external-link">filename</a>', "couldn't handle having query params in the url.");
+                                expect(val, "couldn't handle having query params in the url.").toEqual('<a href="https://example.com?query=1&amp;v=1" download="" class="external-link-icon external-link">filename</a>');
                             });
 
                             it('shows the caption as text and keeps the url as is.', () => {
                                 val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com/a_(1).png", "col_filename": "__init__ & <b>.py"}).value;
-                                expect(val).toEqual('<a href="https://example.com/a_(1).png" download="" class="external-link-icon external-link">__init__ &amp; &lt;b&gt;.py</a>', "special characters");
+                                expect(val, "special characters").toEqual('<a href="https://example.com/a_(1).png" download="" class="external-link-icon external-link">__init__ &amp; &lt;b&gt;.py</a>');
 
                                 val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com?query=1&amp;v=1", "col_filename": "filename"}).value;
-                                expect(val).toEqual('<a href="https://example.com?query=1&amp;v=1" download="" class="external-link-icon external-link">filename</a>', "entity in the url");
+                                expect(val, "entity in the url").toEqual('<a href="https://example.com?query=1&amp;v=1" download="" class="external-link-icon external-link">filename</a>');
                             });
 
                             it ("if url matches the expected hatrac format, extract the filename and use it as caption.", function () {
                                 var hatracSampleURL = "/hatrac/Zf/ZfDsy20170915D/file-test.csv:2J7IIX63WQRUDIALUGYDKDO36A";
                                 var expectedValue = '<a href="' + hatracSampleURL +'?uinit=1&amp;cid=test" download="" class="asset-permission">file-test.csv</a>';
                                 val = assetRefCompactCols[6].formatPresentation({"col_asset_1": hatracSampleURL}).value;
-                                expect(val).toEqual(expectedValue, "value missmatch.");
+                                expect(val, "value missmatch.").toEqual(expectedValue);
 
                                 // has filenameColumn but its value is null
                                 val = assetRefCompactCols[4].formatPresentation({"col_asset_3": hatracSampleURL, "col_filename": null}).value;
-                                expect(val).toEqual(expectedValue, "value missmatch.");
+                                expect(val, "value missmatch.").toEqual(expectedValue);
                             });
 
                             it ("if context is detailed and url is absolute, use last part of url as caption and add origin beside the button.", function () {
                                 var url = "http://example.com/folder/next/folder/image.png";
                                 val = assetRefCompactCols[6].formatPresentation({"col_asset_1": url}, "detailed").value;
-                                expect(val).toEqual('<a href="' + url +'" download="" class="external-link-icon external-link">image.png</a><span class="asset-source-description">(source: example.com)</span>', "value missmatch for detailed");
+                                expect(val, "value missmatch for detailed").toEqual('<a href="' + url +'" download="" class="external-link-icon external-link">image.png</a><span class="asset-source-description">(source: example.com)</span>');
                             });
 
                             it ("otherwise, use the last part of url for caption without any origin information.", function () {
                                 // has filenameColumn but its value is null
                                 val = assetRefCompactCols[4].formatPresentation({"col_asset_3": "https://example.com/asset.png", "col_filename": null}).value;
-                                expect(val).toEqual('<a href="https://example.com/asset.png" download="" class="external-link-icon external-link">asset.png</a>', "value missmatch.");
+                                expect(val, "value missmatch.").toEqual('<a href="https://example.com/asset.png" download="" class="external-link-icon external-link">asset.png</a>');
 
                                 var url = "http://example.com/folder/next/folder/image.png";
                                 val = assetRefCompactCols[6].formatPresentation({"col_asset_1": url}, "compact").value;
-                                expect(val).toEqual('<a href="' + url +'" download="" class="external-link-icon external-link">image.png</a>', "value missmatch for compact");
+                                expect(val, "value missmatch for compact").toEqual('<a href="' + url +'" download="" class="external-link-icon external-link">image.png</a>');
 
                                 val = assetRefCompactCols[6].formatPresentation({"col_asset_1": url}, "compact/brief").value;
-                                expect(val).toEqual('<a href="' + url +'" download="" class="external-link-icon external-link">image.png</a>', "value missmatch for compact/brief");
+                                expect(val, "value missmatch for compact/brief").toEqual('<a href="' + url +'" download="" class="external-link-icon external-link">image.png</a>');
 
                                 // detailed but relative url
                                 val = assetRefCompactCols[6].formatPresentation({"col_asset_1": "go/to/file.png"}, "detailed").value;
-                                expect(val).toEqual('<a href="go/to/file.png?uinit=1&amp;cid=test" download="" class="asset-permission">file.png</a>', "value missmatch for detailed context");
+                                expect(val, "value missmatch for detailed context").toEqual('<a href="go/to/file.png?uinit=1&amp;cid=test" download="" class="asset-permission">file.png</a>');
                             })
                         });
                     });
@@ -1091,33 +1091,33 @@ exports.execute = function (options) {
 
             describe("for assets, ", function () {
                 it ("should return the defined column_order on the column.", function () {
-                    expect(assetRefCompactCols[7].sortable).toBe(true, "sortable missmatch, index=9.");
-                    expect(assetRefCompactCols[7]._sortColumns.length).toBe(2, "sort column length missmatch, index=9.");
+                    expect(assetRefCompactCols[7].sortable, "sortable missmatch, index=9.").toBe(true);
+                    expect(assetRefCompactCols[7]._sortColumns.length, "sort column length missmatch, index=9.").toBe(2);
                     expect(assetRefCompactCols[7]._sortColumns.map(function (col) {
                         return col.column.name
-                    })).toEqual(['col_asset_2', 'col_filename'], "sort columns missmatch, index=9.");
+                    }), "sort columns missmatch, index=9.").toEqual(['col_asset_2', 'col_filename']);
                 });
 
                 it ("otherwise if filename column is defined should return it", function () {
-                    expect(assetRefCompactCols[4].sortable).toBe(true, "sortable missmatch, index=10.");
-                    expect(assetRefCompactCols[4]._sortColumns.length).toBe(1, "sort column length missmatch, index=10.");
+                    expect(assetRefCompactCols[4].sortable, "sortable missmatch, index=10.").toBe(true);
+                    expect(assetRefCompactCols[4]._sortColumns.length, "sort column length missmatch, index=10.").toBe(1);
                     expect(assetRefCompactCols[4]._sortColumns.map(function (col) {
                         return col.column.name
-                    })).toEqual(['col_filename'], "sort columns missmatch, index=10.");
+                    }), "sort columns missmatch, index=10.").toEqual(['col_filename']);
 
-                    expect(assetRefCompactCols[8].sortable).toBe(true, "sortable missmatch, index=11.");
-                    expect(assetRefCompactCols[8]._sortColumns.length).toBe(1, "sort column length missmatch, index=11.");
+                    expect(assetRefCompactCols[8].sortable, "sortable missmatch, index=11.").toBe(true);
+                    expect(assetRefCompactCols[8]._sortColumns.length, "sort column length missmatch, index=11.").toBe(1);
                     expect(assetRefCompactCols[8]._sortColumns.map(function (col) {
                         return col.column.name
-                    })).toEqual(['col_asset_4_filename'], "sort columns missmatch, index=11.");
+                    }), "sort columns missmatch, index=11.").toEqual(['col_asset_4_filename']);
                 });
 
                 it ("otherwise should return the url column.", function () {
-                    expect(assetRefCompactCols[6].sortable).toBe(true, "sortable missmatch, index=8.");
-                    expect(assetRefCompactCols[6]._sortColumns.length).toBe(1, "sort column length missmatch, index=8.");
+                    expect(assetRefCompactCols[6].sortable, "sortable missmatch, index=8.").toBe(true);
+                    expect(assetRefCompactCols[6]._sortColumns.length, "sort column length missmatch, index=8.").toBe(1);
                     expect(assetRefCompactCols[6]._sortColumns.map(function (col) {
                         return col.column.name
-                    })).toEqual(['col_asset_1'], "sort columns missmatch, index=8.");
+                    }), "sort columns missmatch, index=8.").toEqual(['col_asset_1']);
                 });
             });
 
@@ -1138,9 +1138,9 @@ exports.execute = function (options) {
                 });
 
                 it ("if column defined in `column_order` is json or jsonb, should ignore those.", function () {
-                    expect(diffColTypeColumns[0].sortable).toBe(true, "sortable missmatch.");
-                    expect(compactColumns[0]._sortColumns.length).toBe(1, "sort column length missmatch.");
-                    expect(compactColumns[0]._sortColumns[0].column.name).toBe("id", "sort column name missmatch.");
+                    expect(diffColTypeColumns[0].sortable, "sortable missmatch.").toBe(true);
+                    expect(compactColumns[0]._sortColumns.length, "sort column length missmatch.").toBe(1);
+                    expect(compactColumns[0]._sortColumns[0].column.name, "sort column name missmatch.").toBe("id");
                 });
 
                 it("when column doesn't have `column_order ` annotation, should return true and use the presented column for sort.", function () {
@@ -1153,10 +1153,10 @@ exports.execute = function (options) {
                 });
 
                 it ("when column doesn't have `column_order ` annotation, should return false if it's json or jsonb.", function () {
-                    expect(diffColTypeColumns[8].sortable).toBe(false, "sortable missmatch, index=8.");
-                    expect(diffColTypeColumns[8]._sortColumns.length).toBe(0, "sort column length missmatch, index=8.");
-                    expect(diffColTypeColumns[9].sortable).toBe(false, "sortable missmatch, index=9.");
-                    expect(diffColTypeColumns[9]._sortColumns.length).toBe(0, "sort column length missmatch, index=9.");
+                    expect(diffColTypeColumns[8].sortable, "sortable missmatch, index=8.").toBe(false);
+                    expect(diffColTypeColumns[8]._sortColumns.length, "sort column length missmatch, index=8.").toBe(0);
+                    expect(diffColTypeColumns[9].sortable, "sortable missmatch, index=9.").toBe(false);
+                    expect(diffColTypeColumns[9]._sortColumns.length, "sort column length missmatch, index=9.").toBe(0);
                 });
             });
         });
@@ -1172,8 +1172,8 @@ exports.execute = function (options) {
 
             describe(".templateEngine", function () {
                 it ("should return the defined template_engine", function () {
-                    expect(assetRefCompactCols[7].templateEngine).toBe("", "missmatch for index=9");
-                    expect(assetRefCompactCols[4].templateEngine).toBe("handlebars", "missmatch for index=10");
+                    expect(assetRefCompactCols[7].templateEngine, "missmatch for index=9").toBe("");
+                    expect(assetRefCompactCols[4].templateEngine, "missmatch for index=10").toBe("handlebars");
                 });
             });
 
@@ -1214,7 +1214,7 @@ exports.execute = function (options) {
 
             describe('.filenameExtFilter', function() {
                 it('should return empty array if file_name_ext is not present.', function () {
-                    expect(assetRefCompactCols[7].filenameExtFilter.length).toBe(0, "Returned value is not an empty array");
+                    expect(assetRefCompactCols[7].filenameExtFilter.length, "Returned value is not an empty array").toBe(0);
                 });
 
                 it('otherwise should return the defined array of file name extensions.', function () {
@@ -1224,7 +1224,7 @@ exports.execute = function (options) {
 
             describe('.filenameExtRegexp', function() {
                 it('should return empty array if file_name_ext is not present.', function () {
-                    expect(assetRefCompactCols[7].filenameExtFilter.length).toBe(0, "Returned value is not an empty array");
+                    expect(assetRefCompactCols[7].filenameExtFilter.length, "Returned value is not an empty array").toBe(0);
                 });
 
                 it('otherwise should return the defined array of file name extensions.', function () {
@@ -1236,31 +1236,31 @@ exports.execute = function (options) {
                 var testMetadata = function (col, data, context, message, expectedCaption, expectedHostInformation, expectedSameOrigin, expectedFilename, expectedByte, expectedMd5, expectedSha256) {
                     var m = col.getMetadata(data, context);
                     if (expectedCaption != null) {
-                        expect(m.caption).toBe(expectedCaption, "caption missmatch for " + message);
+                        expect(m.caption, "caption missmatch for " + message).toBe(expectedCaption);
                     }
 
                     if (expectedFilename != null) {
-                        expect(m.filename).toBe(expectedFilename, "filename missmatch for " + message);
+                        expect(m.filename, "filename missmatch for " + message).toBe(expectedFilename);
                     }
 
                     if (expectedByte != null) {
-                        expect(m.byteCount).toEqual(expectedByte, "byteCount missmatch for " + message);
+                        expect(m.byteCount, "byteCount missmatch for " + message).toEqual(expectedByte);
                     }
 
                     if (expectedMd5 != null) {
-                        expect(m.md5).toBe(expectedMd5, "md5 missmatch for " + message);
+                        expect(m.md5, "md5 missmatch for " + message).toBe(expectedMd5);
                     }
 
                     if (expectedSha256 != null) {
-                        expect(m.sha256).toBe(expectedSha256, "sha256 missmatch for " + message);
+                        expect(m.sha256, "sha256 missmatch for " + message).toBe(expectedSha256);
                     }
 
                     if (expectedHostInformation != null) {
-                        expect(m.hostInformation).toBe(expectedHostInformation, "origin missmatch for " + message);
+                        expect(m.hostInformation, "origin missmatch for " + message).toBe(expectedHostInformation);
                     }
 
                     if (expectedSameOrigin != null) {
-                        expect(m.sameHost).toBe(expectedSameOrigin, "origin missmatch for " + message);
+                        expect(m.sameHost, "origin missmatch for " + message).toBe(expectedSameOrigin);
                     }
                 };
 
@@ -1322,10 +1322,10 @@ exports.execute = function (options) {
 
                 it ('otherwise should return false.', function () {
                     [0, 4, 6, 7, 8].forEach((i) => {
-                        expect(assetRefCompactCols[i].displayImagePreview).toBe(false, "invalid isAsset for index="+ i);
+                        expect(assetRefCompactCols[i].displayImagePreview, "invalid isAsset for index="+ i).toBe(false);
                     });
 
-                    expect(assetRefCompactCols[10].displayImagePreview).toBe(false, "invalid isAsset for index=14");
+                    expect(assetRefCompactCols[10].displayImagePreview, "invalid isAsset for index=14").toBe(false);
                 });
             });
 
@@ -1346,8 +1346,8 @@ exports.execute = function (options) {
                 it ('otherwise should return an object with the default values', () => {
                     [0, 4, 6].forEach((i) => {
                         const val = assetRefCompactCols[i].filePreview;
-                        expect(val).toBeDefined(`filePreview should be defined for index=${i}`);
-                        expect(val.showCsvHeader).toBe(false, `showCsvHeader missmatch for index=${i}`);
+                        expect(val, `filePreview should be defined for index=${i}`).toBeDefined();
+                        expect(val.showCsvHeader, `showCsvHeader missmatch for index=${i}`).toBe(false);
                     });
                 });
             });
@@ -1355,7 +1355,7 @@ exports.execute = function (options) {
 
         describe("Inbound Foreign key related properties, ", function () {
             it('.reference should return the related reference.', function () {
-                expect(detailedColumns[3].reference).toBeDefined("reference was not defined.");
+                expect(detailedColumns[3].reference, "reference was not defined.").toBeDefined();
                 var relatedURI = options.url + "/catalog/" + catalog_id + "/entity/" + schemaName + ":" + tableName;
                 relatedURI += "/id=1/(id)=(columns_schema:inbound_related_to_columns_table_2:id)";
                 expect(detailedColumns[3].reference.uri).toEqual(relatedURI);

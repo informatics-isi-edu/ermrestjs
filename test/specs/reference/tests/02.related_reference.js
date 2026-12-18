@@ -1,8 +1,8 @@
-var utils = require('./../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var content;
-exports.execute = function(options) {
+export const execute = function(options) {
     describe('.related, ', function() {
         var catalog_id = process.env.DEFAULT_CATALOG,
             schemaName = "reference_schema",
@@ -67,15 +67,15 @@ exports.execute = function(options) {
             tesCases.forEach(function(test){
                 expect(test.ref.columns.map(function(col){
                     return (col.isKey || col.isForeignKey || col.isInboundForeignKey) ? col._constraintName : col.displayname.value;
-                })).toEqual(test.expected, "missmatch for " + test.title);
+                }), "missmatch for " + test.title).toEqual(test.expected);
             });
         }
 
         function checkRelated (ref, schema, table, facet, ermrestCompactPath) {
-            expect(ref.table.schema.name).toBe(schema, "schema missmatch.");
-            expect(ref.table.name).toBe(table, "table missmatch.");
+            expect(ref.table.schema.name, "schema missmatch.").toBe(schema);
+            expect(ref.table.name, "table missmatch.").toBe(table);
             if (facet) {
-                expect(ref.location.facets.decoded).toEqual(facet, "facet missmatch.");
+                expect(ref.location.facets.decoded, "facet missmatch.").toEqual(facet);
             }
 
             if (ermrestCompactPath) {
@@ -85,18 +85,18 @@ exports.execute = function(options) {
 
         function checkUri (index, expectedTable, expectedFacets) {
             var loc = relatedWithTuple[index].location;
-            expect(loc.facets).not.toBeNull("facets was null for tuple index=" + index);
-            expect(JSON.stringify(loc.facets.decoded['and'], null, 0)).toEqual(JSON.stringify(expectedFacets, null, 0), "facets was not as expected for tuple index="+ index);
-            expect(loc.tableName).toBe(expectedTable, "table name was not as expected for tuple index="+ index);
+            expect(loc.facets, "facets was null for tuple index=" + index).not.toBeNull();
+            expect(JSON.stringify(loc.facets.decoded['and'], null, 0), "facets was not as expected for tuple index="+ index).toEqual(JSON.stringify(expectedFacets, null, 0));
+            expect(loc.tableName, "table name was not as expected for tuple index="+ index).toBe(expectedTable);
         }
 
         function checkFilterProps (rel, hasRootFilter, hasFilterInBetween, leafFilterString, message) {
-            expect(rel.pseudoColumn).toBeDefined(true, message + ': isFiltered undefined');
-            expect(rel.pseudoColumn.isFiltered).toBe(true, message + ': isFiltered missmatch');
-            expect(rel.pseudoColumn.filterProps).toBeDefined(message + ': filterProps undefined');
-            expect(rel.pseudoColumn.filterProps.hasRootFilter).toEqual(hasRootFilter, message + ': hasRootFilter missmatch');
-            expect(rel.pseudoColumn.filterProps.hasFilterInBetween).toEqual(hasFilterInBetween, message + ': hasFilterInBetween missmatch');
-            expect(rel.pseudoColumn.filterProps.leafFilterString).toEqual(leafFilterString, message + ': leafFilterString missmatch');
+            expect(rel.pseudoColumn, message + ': isFiltered undefined').toBeDefined();
+            expect(rel.pseudoColumn.isFiltered, message + ': isFiltered missmatch').toBe(true);
+            expect(rel.pseudoColumn.filterProps, message + ': filterProps undefined').toBeDefined();
+            expect(rel.pseudoColumn.filterProps.hasRootFilter, message + ': hasRootFilter missmatch').toEqual(hasRootFilter);
+            expect(rel.pseudoColumn.filterProps.hasFilterInBetween, message + ': hasFilterInBetween missmatch').toEqual(hasFilterInBetween);
+            expect(rel.pseudoColumn.filterProps.leafFilterString, message + ': leafFilterString missmatch').toEqual(leafFilterString);
         };
 
         beforeAll(function(done) {
@@ -181,18 +181,18 @@ exports.execute = function(options) {
                     }).then((response) => {
                         response = response.contextualize.detailed;
 
-                        expect(response.related.length).toBe(0, 'related length missmatch');
+                        expect(response.related.length, 'related length missmatch').toBe(0);
 
                         // just a sanity check that the visible-columns is correctly added.
                         // the actual tests for .columns API are done in a separate spec
-                        expect(response.columns.length).toBe(3, 'columns length missmatch');
+                        expect(response.columns.length, 'columns length missmatch').toBe(3);
                         expect(response.columns.map((col) => {
                             return col._constraintName ? col._constraintName : col.name
-                        })).toEqual([
+                        }), 'colum names mismatch').toEqual([
                             'id',
                             ['reference_schema_2', 'inbound_related_to_table_w_vis_fks_fk1'].join('_'),
                             ['reference_schema_2', 'assoc_table_to_table_w_vis_fks_fk1'].join('_'),
-                        ], 'colum names mismatch');
+                        ]);
 
                         done();
                     }).catch((err) => done.fail(err));
@@ -372,7 +372,7 @@ exports.execute = function(options) {
                     ]
                 ];
                 related.forEach(function (rel, i) {
-                    expect(related[i].compressedDataSource).toEqual(expectedCompressedDataSources[i], "missmatch for index=" + i);
+                    expect(related[i].compressedDataSource, "missmatch for index=" + i).toEqual(expectedCompressedDataSources[i]);
                 });
             });
 
@@ -420,10 +420,10 @@ exports.execute = function(options) {
                         var expVal = expectedCompressedDataSources[i];
                         if (!expVal) {
                             // we cannot easily test the expected value, so just make sure it's not throwing any errors.
-                            expect(rel.compressedDataSource).toBeDefined("missmatch for index=" + i);
+                            expect(rel.compressedDataSource, "missmatch for index=" + i).toBeDefined();
                         }
                         else {
-                            expect(rel.compressedDataSource).toEqual(expVal, "missmatch for index=" + i);
+                            expect(rel.compressedDataSource, "missmatch for index=" + i).toEqual(expVal);
                         }
                     });
                 });
@@ -540,12 +540,12 @@ exports.execute = function(options) {
                         related[1].sort([{"column":"id", "descending":false}]).read(limit),
                     ]).then(function(pages) {
                         page = pages[0];
-                        expect(page).toEqual(jasmine.any(Object));
+                        expect(page).toEqual(expect.anyNonNullObject());
                         expect(page._data[0].id).toBe(relatedEntityWithToNameId.toString());
                         expect(page._data.length).toBe(limit);
 
                         page = pages[1];
-                        expect(page).toEqual(jasmine.any(Object));
+                        expect(page).toEqual(expect.anyNonNullObject());
                         expect(page._data[0].id).toBe(relatedEntityId.toString());
                         expect(page._data.length).toBe(limit);
 
@@ -566,17 +566,17 @@ exports.execute = function(options) {
                 var pageWithToName, pageWithID;
 
                 it('should have the correct catalog, schema, and table.', function (){
-                    expect(related[2]._location.catalog).toBe(catalog_id.toString(), "missmatch for catalog index=2");
-                    expect(related[2]._table.name).toBe(inboundTableName, "missmatch for table index=2");
+                    expect(related[2]._location.catalog, "missmatch for catalog index=2").toBe(catalog_id.toString());
+                    expect(related[2]._table.name, "missmatch for table index=2").toBe(inboundTableName);
 
-                    expect(related[3]._location.catalog).toBe(catalog_id.toString(), "missmatch for catalog index=3");
-                    expect(related[3]._table.name).toBe(inboundTableName, "missmatch for table index=3");
+                    expect(related[3]._location.catalog, "missmatch for catalog index=3").toBe(catalog_id.toString());
+                    expect(related[3]._table.name, "missmatch for table index=3").toBe(inboundTableName);
 
-                    expect(related[4]._location.catalog).toBe(catalog_id.toString(), "missmatch for catalog index=4");
-                    expect(related[4]._table.name).toBe(inboundTableName, "missmatch for table index=4 (table with system column fk)");
+                    expect(related[4]._location.catalog, "missmatch for catalog index=4").toBe(catalog_id.toString());
+                    expect(related[4]._table.name, "missmatch for table index=4 (table with system column fk)").toBe(inboundTableName);
 
-                    expect(related[6]._location.catalog).toBe(catalog_id.toString(), "missmatch for catalog index=6");
-                    expect(related[6]._table.name).toBe("table_w_only_composite_key", "missmatch for table index=6 (table with system column fk)");
+                    expect(related[6]._location.catalog, "missmatch for catalog index=6").toBe(catalog_id.toString());
+                    expect(related[6]._table.name, "missmatch for table index=6 (table with system column fk)").toBe("table_w_only_composite_key");
                 });
 
                 describe('.displayname, ', function () {
@@ -633,7 +633,7 @@ exports.execute = function(options) {
                     related[2].sort([{"column":"id", "descending":false}]).read(limit).then(function(response) {
                         pageWithToName = response;
 
-                        expect(pageWithToName).toEqual(jasmine.any(Object));
+                        expect(pageWithToName).toEqual(expect.anyNonNullObject());
                         expect(pageWithToName._data[0].id).toBe("1");
                         expect(pageWithToName._data.length).toBe(limit);
 
@@ -641,7 +641,7 @@ exports.execute = function(options) {
                         related[3].sort([{"column":"id", "descending":false}]).read(limit).then(function(response) {
                             pageWithID = response;
 
-                            expect(pageWithID).toEqual(jasmine.any(Object));
+                            expect(pageWithID).toEqual(expect.anyNonNullObject());
                             expect(pageWithID._data[0].id).toBe("2");
                             expect(pageWithID._data.length).toBe(limit);
 
@@ -678,12 +678,12 @@ exports.execute = function(options) {
             describe('filter in source related APIs, ', function () {
                 it ('should return falsy values for related references without filter in source.', function () {
                     related.forEach((rel, i) => {
-                        expect(rel.pseudoColumn && rel.isFiltered).toBeFalsy('related isFiltered missmatch for index=' + i);
+                        expect(rel.pseudoColumn && rel.isFiltered, 'related isFiltered missmatch for index=' + i).toBeFalsy();
                     });
 
                     pathRelatedWithTuple.forEach((rel, i) => {
                         if (i >= 6) return;
-                        expect(rel.pseudoColumn && rel.isFiltered).toBeFalsy('path-related isFiltered missmatch for index=' + i);
+                        expect(rel.pseudoColumn && rel.isFiltered, 'path-related isFiltered missmatch for index=' + i).toBeFalsy();
                     });
                 });
 
@@ -722,7 +722,7 @@ exports.execute = function(options) {
                 var testPageContent = function (ref, pageSize, content, done) {
                     options.ermRest.appLinkFn(appLinkFn);
                     ref.read(pageSize).then(function (page) {
-                        expect(page.content).toEqual(content, "page.content invalid for related");
+                        expect(page.content, "page.content invalid for related").toEqual(content);
                         done();
                     }).catch(function (err) {
                         done.fail(err);
@@ -784,8 +784,8 @@ exports.execute = function(options) {
                     });
 
                     it('should include both related references and tables', () => {
-                        expect(usedRefForCascading.related.length).toBe(6, 'related length missmatch');
-                        expect(usedRefForCascading.columns.length).toBe(4, 'related length missmatch');
+                        expect(usedRefForCascading.related.length, 'related length missmatch').toBe(6);
+                        expect(usedRefForCascading.columns.length, 'related length missmatch').toBe(4);
 
                         const expectedVals = [
                             { type: 'RelatedReference', displayname: 'vis col inbound related' },
@@ -798,10 +798,10 @@ exports.execute = function(options) {
                             { type: 'Table', displayname: 'inbound_2_to_table_w_inbound_cascade_delete' }
                         ];
                         const items = usedRefForCascading.cascadingDeletedItems;
-                        expect(items.length).toBe(expectedVals.length, 'cascadingDeletedItems length missmatch');
+                        expect(items.length, 'cascadingDeletedItems length missmatch').toBe(expectedVals.length);
                         items.forEach((item, index) => {
-                            expect(item.constructor.name).toEqual(expectedVals[index].type, `type missmatch for i=${index}`);
-                            expect(item.displayname.value).toEqual(expectedVals[index].displayname, `displayname missmatch for i=${index}`);
+                            expect(item.constructor.name, `type missmatch for i=${index}`).toEqual(expectedVals[index].type);
+                            expect(item.displayname.value, `displayname missmatch for i=${index}`).toEqual(expectedVals[index].displayname);
                         });
                     });
 
@@ -812,7 +812,7 @@ exports.execute = function(options) {
                         ];
                         usedRefForCascading.related.forEach((r, rIndex) => {
                             const items = r.cascadingDeletedItems;
-                            expect(items.length).toBe(expectedVals[rIndex].length, 'cascadingDeletedItems length missmatch');
+                            expect(items.length, 'cascadingDeletedItems length missmatch').toBe(expectedVals[rIndex].length);
                             items.forEach((item, itemIndex) => {
                                 expect(item.constructor.name).toEqual(expectedVals[rIndex][itemIndex].type);
                                 expect(item.displayname.value).toEqual(expectedVals[rIndex][itemIndex].displayname);
@@ -827,7 +827,7 @@ exports.execute = function(options) {
                         ];
                         usedRefForCascading.columns.forEach((c, rIndex) => {
                             const items = c.reference.cascadingDeletedItems;
-                            expect(items.length).toBe(expectedVals[rIndex].length, 'cascadingDeletedItems length missmatch');
+                            expect(items.length, 'cascadingDeletedItems length missmatch').toBe(expectedVals[rIndex].length);
                             items.forEach((item, itemIndex) => {
                                 expect(item.constructor.name).toEqual(expectedVals[rIndex][itemIndex].type);
                                 expect(item.displayname.value).toEqual(expectedVals[rIndex][itemIndex].displayname);
@@ -861,10 +861,10 @@ exports.execute = function(options) {
                     return rel.table && rel.table.name;
                 });
 
-                expect(related.length).toBe(2, 'related length missmatch');
-                expect(tableNames[0]).toBe('inbound_to_main_w_no_cond', 'related index=0 should be inbound_to_main_w_no_cond');
-                expect(tableNames[1]).toBe('inbound_to_main_w_cond_show', 'related index=1 should be inbound_to_main_w_cond_show');
-                expect(tableNames.indexOf('inbound_to_main_w_cond_hide')).toBe(-1, 'hide-gated inbound should be filtered out');
+                expect(related.length, 'related length missmatch').toBe(2);
+                expect(tableNames[0], 'related index=0 should be inbound_to_main_w_no_cond').toBe('inbound_to_main_w_no_cond');
+                expect(tableNames[1], 'related index=1 should be inbound_to_main_w_cond_show').toBe('inbound_to_main_w_cond_show');
+                expect(tableNames.indexOf('inbound_to_main_w_cond_hide'), 'hide-gated inbound should be filtered out').toBe(-1);
             });
         });
     });

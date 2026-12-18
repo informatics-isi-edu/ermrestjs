@@ -1,6 +1,6 @@
-var utils = require('./../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('For alternative tables,', function () {
     var catalog_id = process.env.DEFAULT_CATALOG,
       schemaName = 'reference schema altTables',
@@ -265,7 +265,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -302,7 +302,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -336,10 +336,10 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
 
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -361,7 +361,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -394,9 +394,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -418,7 +418,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -451,9 +451,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -474,7 +474,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -511,7 +511,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -545,9 +545,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -569,7 +569,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -602,9 +602,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -626,7 +626,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -659,9 +659,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -682,7 +682,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -719,7 +719,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -753,9 +753,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -777,7 +777,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -814,9 +814,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -838,7 +838,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -874,9 +874,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -897,7 +897,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -934,7 +934,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -968,9 +968,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -992,7 +992,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1025,9 +1025,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1049,7 +1049,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1082,9 +1082,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1105,7 +1105,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1140,7 +1140,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1174,9 +1174,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1199,7 +1199,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1232,9 +1232,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1257,7 +1257,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1290,9 +1290,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1313,7 +1313,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1348,7 +1348,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1382,9 +1382,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1407,7 +1407,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1440,9 +1440,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1465,7 +1465,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1498,9 +1498,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1521,7 +1521,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1557,7 +1557,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1592,9 +1592,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -1617,7 +1617,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1654,9 +1654,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -1679,7 +1679,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1715,9 +1715,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -1738,7 +1738,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1773,7 +1773,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1807,9 +1807,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1832,7 +1832,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1865,9 +1865,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1890,7 +1890,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1923,9 +1923,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -1946,7 +1946,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -1981,7 +1981,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2015,9 +2015,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2040,7 +2040,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2073,9 +2073,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2098,7 +2098,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2131,9 +2131,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2154,7 +2154,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2189,7 +2189,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2223,9 +2223,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2248,7 +2248,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2281,9 +2281,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2306,7 +2306,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2339,9 +2339,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2362,7 +2362,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2398,7 +2398,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2433,9 +2433,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -2457,7 +2457,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2494,9 +2494,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -2518,7 +2518,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2554,9 +2554,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12 }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12 }));
 
             done();
           },
@@ -2577,7 +2577,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2612,7 +2612,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2646,9 +2646,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2670,7 +2670,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2703,9 +2703,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2727,7 +2727,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2760,9 +2760,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2783,7 +2783,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2820,7 +2820,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2854,9 +2854,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2878,7 +2878,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2911,9 +2911,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2935,7 +2935,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -2968,9 +2968,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -2992,7 +2992,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3025,9 +3025,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -3048,7 +3048,7 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object));
+            expect(reference).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3085,7 +3085,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3119,9 +3119,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -3143,7 +3143,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3176,9 +3176,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -3200,7 +3200,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3233,9 +3233,9 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
             expect(page.tuples.length).toBe(1);
-            expect(page.tuples[0]._data).toEqual(jasmine.objectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
+            expect(page.tuples[0]._data).toEqual(expect.strictObjectContaining({ id: '00001', name: 'Hank', value: 12, fk_to_related: '1' }));
 
             done();
           },
@@ -3256,9 +3256,9 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object), 'reference is not an object.');
-            expect(reference._table.name).toBe(baseTable1, 'table name missmatch.');
-            expect(reference._table._baseTable.name).toBe(baseTable1, 'baseTable missmatch.');
+            expect(reference, 'reference is not an object.').toEqual(expect.anyNonNullObject());
+            expect(reference._table.name, 'table name missmatch.').toBe(baseTable1);
+            expect(reference._table._baseTable.name, 'baseTable missmatch.').toBe(baseTable1);
 
             done();
           },
@@ -3270,26 +3270,26 @@ exports.execute = function (options) {
       });
 
       it('15.2 base table should be properly defined', function () {
-        expect(reference._table.name).toBe(baseTable1, 'table name missmatch.');
-        expect(reference._table._alternatives.detailed.name).toBe(altDetailedTable1, 'detailed alternative table missmatch.');
-        expect(reference._table._alternatives.compact.name).toBe(altCompactTable1, 'compact alternative table missmatch.');
-        expect(reference._table._baseTable.name).toBe(baseTable1, 'base table name missmatch.');
+        expect(reference._table.name, 'table name missmatch.').toBe(baseTable1);
+        expect(reference._table._alternatives.detailed.name, 'detailed alternative table missmatch.').toBe(altDetailedTable1);
+        expect(reference._table._alternatives.compact.name, 'compact alternative table missmatch.').toBe(altCompactTable1);
+        expect(reference._table._baseTable.name, 'base table name missmatch.').toBe(baseTable1);
       });
 
       it('15.3. reference should be properly defined', function () {
-        expect(reference._location.uri).toBe(uri15, 'uri missmatch.');
-        expect(reference._location.schemaName).toBe(schemaName, 'schema missmatch.');
-        expect(reference._location.tableName).toBe(baseTable1, 'table name missmatch');
+        expect(reference._location.uri, 'uri missmatch.').toBe(uri15);
+        expect(reference._location.schemaName, 'schema missmatch.').toBe(schemaName);
+        expect(reference._location.tableName, 'table name missmatch').toBe(baseTable1);
       });
 
       it('15.A contextualize entry/create should return a new reference with base table', function () {
         reference2 = reference.contextualize.entryCreate;
-        expect(reference2._table.name).toBe(baseTable1, 'table name missmatch.');
+        expect(reference2._table.name, 'table name missmatch.').toBe(baseTable1);
       });
 
       it('15.A.0 returned reference should have correct facets.', function () {
-        expect(reference2.location.facets).toBeDefined('facets was not defined.');
-        expect(JSON.stringify(reference2.location.facets.decoded)).toEqual(JSON.stringify(facetObject15), 'facets missmatch.');
+        expect(reference2.location.facets, 'facets was not defined.').toBeDefined();
+        expect(JSON.stringify(reference2.location.facets.decoded), 'facets missmatch.').toEqual(JSON.stringify(facetObject15));
       });
 
       it('15.A.1 read should return a Page object that is defined.', function (done) {
@@ -3297,7 +3297,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3310,19 +3310,19 @@ exports.execute = function (options) {
 
       it('15.A.2 page data should be the values from base table.', function () {
         expect(page._ref).toBe(reference2);
-        expect(page._data.length).toBe(1, 'page length missmatch.');
+        expect(page._data.length, 'page length missmatch.').toBe(1);
 
         tuple = page.tuples[0];
         expect(tuple._pageRef).toBe(reference2);
-        expect(tuple._data.id).toBe('00002', 'first data missmatch.');
-        expect(tuple._data.name).toBe('Harold', 'first name missmatch.');
-        expect(tuple._data.value).toBe(17, 'first value missmatch.');
+        expect(tuple._data.id, 'first data missmatch.').toBe('00002');
+        expect(tuple._data.name, 'first name missmatch.').toBe('Harold');
+        expect(tuple._data.value, 'first value missmatch.').toBe(17);
       });
 
       it('15.A.3 tuple reference should be on the base table with correct filter', function () {
-        expect(tuple.reference).toBeDefined('reference not defined.');
-        expect(tuple.reference._table.name).toBe(baseTable1, 'table name missmatch.');
-        expect(tuple.reference._location.path).toBe(secondRowPathWithRID, 'location missmatch.');
+        expect(tuple.reference, 'reference not defined.').toBeDefined();
+        expect(tuple.reference._table.name, 'table name missmatch.').toBe(baseTable1);
+        expect(tuple.reference._location.path, 'location missmatch.').toBe(secondRowPathWithRID);
       });
 
       it('15.A.4 tuple read should return correct data from base table', function (done) {
@@ -3330,11 +3330,10 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object), 'page is not an Object.');
-            expect(page.tuples.length).toBe(1, 'length missmatch.');
-            expect(page.tuples[0]._data).toEqual(
-              jasmine.objectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' }),
-              'data missmatch.',
+            expect(page, 'page is not an Object.').toEqual(expect.anyNonNullObject());
+            expect(page.tuples.length, 'length missmatch.').toBe(1);
+            expect(page.tuples[0]._data, 'data missmatch.').toEqual(
+              expect.strictObjectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' })
             );
 
             done();
@@ -3348,8 +3347,8 @@ exports.execute = function (options) {
 
       it('15.B contextualize detailed should return a new reference with alternative table.', function () {
         reference2 = reference.contextualize.detailed;
-        expect(reference2._table.name).toBe(altDetailedTable1, 'table missmatch.');
-        expect(reference2.displayname.value).toBe(altDetailedTable1, 'displayname missmatch.');
+        expect(reference2._table.name, 'table missmatch.').toBe(altDetailedTable1);
+        expect(reference2.displayname.value, 'displayname missmatch.').toBe(altDetailedTable1);
       });
 
       it('15.B.0 returned reference should have correct facets.', function () {
@@ -3368,8 +3367,8 @@ exports.execute = function (options) {
             },
           ],
         };
-        expect(reference2.location.facets).toBeDefined('facets was not defined.');
-        expect(JSON.stringify(reference2.location.facets.decoded)).toEqual(JSON.stringify(newFacetObject), 'facets missmatch.');
+        expect(reference2.location.facets, 'facets was not defined.').toBeDefined();
+        expect(JSON.stringify(reference2.location.facets.decoded), 'facets missmatch.').toEqual(JSON.stringify(newFacetObject));
       });
 
       it('15.B.1 read should return a Page object that is defined.', function (done) {
@@ -3377,7 +3376,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3389,17 +3388,17 @@ exports.execute = function (options) {
       });
 
       it('15.B.2 page data should be the values from alternative table.', function () {
-        expect(page._data.length).toBe(1, 'page length missmatch.');
+        expect(page._data.length, 'page length missmatch.').toBe(1);
 
         tuple = page.tuples[0];
-        expect(tuple._data['id x']).toBe('00002', 'id x missmatch.');
-        expect(tuple._data.details).toBe('Harold, Male 67', 'details missmatch.');
+        expect(tuple._data['id x'], 'id x missmatch.').toBe('00002');
+        expect(tuple._data.details, 'details missmatch.').toBe('Harold, Male 67');
       });
 
       it('15.B.3 tuple reference should be on the base table with correct filter', function () {
-        expect(tuple.reference).toBeDefined('reference not defined.');
-        expect(tuple.reference._table.name).toBe(baseTable1, 'table name missmatch.');
-        expect(tuple.reference._location.path).toBe(secondRowPathWithID, 'location missmatch.');
+        expect(tuple.reference, 'reference not defined.').toBeDefined();
+        expect(tuple.reference._table.name, 'table name missmatch.').toBe(baseTable1);
+        expect(tuple.reference._location.path, 'location missmatch.').toBe(secondRowPathWithID);
       });
 
       it('15.B.4 tuple read should return correct data from base table', function (done) {
@@ -3407,11 +3406,10 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object), 'page is not an Object.');
-            expect(page.tuples.length).toBe(1, 'length missmatch.');
-            expect(page.tuples[0]._data).toEqual(
-              jasmine.objectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' }),
-              'data missmatch.',
+            expect(page, 'page is not an Object.').toEqual(expect.anyNonNullObject());
+            expect(page.tuples.length, 'length missmatch.').toBe(1);
+            expect(page.tuples[0]._data, 'data missmatch.').toEqual(
+              expect.strictObjectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' })
             );
 
             done();
@@ -3433,9 +3431,9 @@ exports.execute = function (options) {
           function (response) {
             reference = response;
 
-            expect(reference).toEqual(jasmine.any(Object), 'reference is not an object.');
-            expect(reference._table.name).toBe(altDetailedTable1, 'table name missmatch.');
-            expect(reference._table._baseTable.name).toBe(baseTable1, 'baseTable missmatch.');
+            expect(reference, 'reference is not an object.').toEqual(expect.anyNonNullObject());
+            expect(reference._table.name, 'table name missmatch.').toBe(altDetailedTable1);
+            expect(reference._table._baseTable.name, 'baseTable missmatch.').toBe(baseTable1);
 
             done();
           },
@@ -3447,19 +3445,19 @@ exports.execute = function (options) {
       });
 
       it('16.2 alternative table should be properly defined', function () {
-        expect(reference._location.uri).toBe(uri16, 'uri missmatch.');
-        expect(reference._table.name).toBe(altDetailedTable1, 'table name missmatch.');
-        expect(reference._table._baseTable.name).toBe(baseTable1, 'base table name missmatch.');
+        expect(reference._location.uri, 'uri missmatch.').toBe(uri16);
+        expect(reference._table.name, 'table name missmatch.').toBe(altDetailedTable1);
+        expect(reference._table._baseTable.name, 'base table name missmatch.').toBe(baseTable1);
       });
 
       it('16.3. reference should be properly defined', function () {
-        expect(reference._location.schemaName).toBe(schemaName, 'schema missmatch.');
-        expect(reference._location.tableName).toBe(altDetailedTable1, 'table name missmatch');
+        expect(reference._location.schemaName, 'schema missmatch.').toBe(schemaName);
+        expect(reference._location.tableName, 'table name missmatch').toBe(altDetailedTable1);
       });
 
       it('16.A contextualize entry/create should return a new reference with base table', function () {
         reference2 = reference.contextualize.entryCreate;
-        expect(reference2._table.name).toBe(baseTable1, 'table name missmatch.');
+        expect(reference2._table.name, 'table name missmatch.').toBe(baseTable1);
       });
 
       it('16.A.0 returned reference should have correct facets.', function () {
@@ -3477,8 +3475,8 @@ exports.execute = function (options) {
             },
           ],
         };
-        expect(reference2.location.facets).toBeDefined('facets was not defined.');
-        expect(JSON.stringify(reference2.location.facets.decoded)).toEqual(JSON.stringify(newFacetObject), 'facets missmatch.');
+        expect(reference2.location.facets, 'facets was not defined.').toBeDefined();
+        expect(JSON.stringify(reference2.location.facets.decoded), 'facets missmatch.').toEqual(JSON.stringify(newFacetObject));
       });
 
       it('16.A.1 read should return a Page object that is defined.', function (done) {
@@ -3486,7 +3484,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3498,18 +3496,18 @@ exports.execute = function (options) {
       });
 
       it('16.A.2 page data should be the values from base table.', function () {
-        expect(page._data.length).toBe(1, 'page length missmatch.');
+        expect(page._data.length, 'page length missmatch.').toBe(1);
 
         tuple = page.tuples[0];
-        expect(tuple._data.id).toBe('00002', 'first data missmatch.');
-        expect(tuple._data.name).toBe('Harold', 'first name missmatch.');
-        expect(tuple._data.value).toBe(17, 'first value missmatch.');
+        expect(tuple._data.id, 'first data missmatch.').toBe('00002');
+        expect(tuple._data.name, 'first name missmatch.').toBe('Harold');
+        expect(tuple._data.value, 'first value missmatch.').toBe(17);
       });
 
       it('16.A.3 tuple reference should be on the base table with correct filter', function () {
-        expect(tuple.reference).toBeDefined('reference not defined.');
-        expect(tuple.reference._table.name).toBe(baseTable1, 'table name missmatch.');
-        expect(tuple.reference._location.path).toBe(secondRowPathWithRID, 'location missmatch.');
+        expect(tuple.reference, 'reference not defined.').toBeDefined();
+        expect(tuple.reference._table.name, 'table name missmatch.').toBe(baseTable1);
+        expect(tuple.reference._location.path, 'location missmatch.').toBe(secondRowPathWithRID);
       });
 
       it('16.A.4 tuple read should return correct data from base table', function (done) {
@@ -3517,11 +3515,10 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object), 'page is not an Object.');
-            expect(page.tuples.length).toBe(1, 'length missmatch.');
-            expect(page.tuples[0]._data).toEqual(
-              jasmine.objectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' }),
-              'data missmatch.',
+            expect(page, 'page is not an Object.').toEqual(expect.anyNonNullObject());
+            expect(page.tuples.length, 'length missmatch.').toBe(1);
+            expect(page.tuples[0]._data, 'data missmatch.').toEqual(
+              expect.strictObjectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' })
             );
 
             done();
@@ -3535,7 +3532,7 @@ exports.execute = function (options) {
 
       it('16.B contextualize compact should return a new reference with alternative table.', function () {
         reference2 = reference.contextualize.compact;
-        expect(reference2._table.name).toBe(altCompactTable1, 'table missmatch.');
+        expect(reference2._table.name, 'table missmatch.').toBe(altCompactTable1);
       });
 
       it('16.B.0 returned reference should have correct facets.', function () {
@@ -3561,8 +3558,8 @@ exports.execute = function (options) {
             },
           ],
         };
-        expect(reference2.location.facets).toBeDefined('facets was not defined.');
-        expect(JSON.stringify(reference2.location.facets.decoded)).toEqual(JSON.stringify(newFacetObject), 'facets missmatch.');
+        expect(reference2.location.facets, 'facets was not defined.').toBeDefined();
+        expect(JSON.stringify(reference2.location.facets.decoded), 'facets missmatch.').toEqual(JSON.stringify(newFacetObject));
       });
 
       it('16.B.1 read should return a Page object that is defined.', function (done) {
@@ -3570,7 +3567,7 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object));
+            expect(page).toEqual(expect.anyNonNullObject());
 
             done();
           },
@@ -3582,17 +3579,17 @@ exports.execute = function (options) {
       });
 
       it('16.B.2 page data should be the values from base table.', function () {
-        expect(page._data.length).toBe(1, 'page length missmatch.');
+        expect(page._data.length, 'page length missmatch.').toBe(1);
 
         tuple = page.tuples[0];
-        expect(tuple._data['id y']).toBe('00002', 'id y missmatch.');
-        expect(tuple._data.summary).toBe('Harold 67', 'summary missmatch.');
+        expect(tuple._data['id y'], 'id y missmatch.').toBe('00002');
+        expect(tuple._data.summary, 'summary missmatch.').toBe('Harold 67');
       });
 
       it('16.B.3 tuple reference should be on the base table with correct filter', function () {
-        expect(tuple.reference).toBeDefined('reference not defined.');
-        expect(tuple.reference._table.name).toBe(baseTable1, 'table name missmatch.');
-        expect(tuple.reference._location.path).toBe(secondRowPathWithID, 'location missmatch.');
+        expect(tuple.reference, 'reference not defined.').toBeDefined();
+        expect(tuple.reference._table.name, 'table name missmatch.').toBe(baseTable1);
+        expect(tuple.reference._location.path, 'location missmatch.').toBe(secondRowPathWithID);
       });
 
       it('16.B.4 tuple read should return correct data from base table', function (done) {
@@ -3600,11 +3597,10 @@ exports.execute = function (options) {
           function (response) {
             page = response;
 
-            expect(page).toEqual(jasmine.any(Object), 'page is not an Object.');
-            expect(page.tuples.length).toBe(1, 'length missmatch.');
-            expect(page.tuples[0]._data).toEqual(
-              jasmine.objectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' }),
-              'data missmatch.',
+            expect(page, 'page is not an Object.').toEqual(expect.anyNonNullObject());
+            expect(page.tuples.length, 'length missmatch.').toBe(1);
+            expect(page.tuples[0]._data, 'data missmatch.').toEqual(
+              expect.strictObjectContaining({ id: '00002', name: 'Harold', value: 17, fk_to_related: '2' })
             );
 
             done();

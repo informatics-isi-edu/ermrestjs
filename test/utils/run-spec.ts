@@ -2,17 +2,15 @@
  * Registers one spec: imports its schemas into the shared catalog, then runs its test cases in order.
  * Replaces the jasmine-era starter.spec.js and keeps its behavior.
  */
-import { createRequire } from 'node:module';
 import type * as ERMrestAPI from '@isrd-isi-edu/ermrestjs/src/index';
-import { formatForOutput, readableError } from '../setup/errors';
-
-// the case-facing helpers are still JavaScript, and must load through `require` like the cases do (one instance each)
-const require = createRequire(import.meta.url);
+import { formatForOutput, readableError } from '@isrd-isi-edu/ermrestjs/test/setup/errors';
+import { init } from '@isrd-isi-edu/ermrestjs/test/utils/ermrest-init';
+import type * as ImportUtils from '@isrd-isi-edu/ermrestjs/test/utils/ermrest-import';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type TestOptions = {
-  includes: any;
-  importUtils: any;
+  includes: ReturnType<typeof init>;
+  importUtils: typeof ImportUtils;
   description: string;
   schemaConfs: string[] | undefined;
   ermRest: typeof ERMrestAPI;
@@ -68,8 +66,8 @@ type SpecOptions = {
 };
 
 export const runSpec = ({ description, testCases, schemaConfigurations }: SpecOptions): void => {
-  // ermrest-init loads a fresh copy of dist/ermrest.js for this spec
-  const includes = require('./ermrest-init.js').init();
+  // a fresh copy of dist/ermrest.js for this spec
+  const includes = init();
   const importUtils = includes.importUtils;
   const testOptions = {
     includes,
@@ -85,14 +83,14 @@ export const runSpec = ({ description, testCases, schemaConfigurations }: SpecOp
     beforeAll(async () => {
       testOptions.server = testOptions.ermRest.ermrestFactory.getServer(testOptions.url, { cid: 'test' });
 
-      const res = await step<{ catalogId: string; entities: any }>('importing the schemas', () =>
+      const res = await step('importing the schemas', () =>
         withImportProgress(description, async () => {
           const imported = await importUtils.importSchemas(schemaConfigurations || [], process.env.DEFAULT_CATALOG);
           console.log('Data imported with catalogId ' + imported.catalogId);
           return imported;
         }),
       );
-      testOptions.catalogId = res.catalogId;
+      testOptions.catalogId = res.catalogId as string;
       testOptions.entities = res.entities;
 
       testOptions.catalog = await step<any>('reading the catalog', () => testOptions.server.catalogs.get(process.env.DEFAULT_CATALOG));

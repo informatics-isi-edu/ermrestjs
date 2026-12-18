@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
   describe('input_iframe property', () => {
     const expectedColumns = [
@@ -80,14 +80,14 @@ exports.execute = function (options) {
 
       columns.forEach((col, i) => {
         if (i >= expectedColumns.length) return;
-        expect(col.name).toBe(expectedColumns[i].name, `missmatch for name=${col.name}`);
+        expect(col.name, `missmatch for name=${col.name}`).toBe(expectedColumns[i].name);
       });
     });
 
     it('isInputIframe should return the proper values.', () => {
       columns.forEach((col, i) => {
         if (i >= expectedColumns.length) return;
-        expect(col.isInputIframe).toBe(expectedColumns[i].isInputIframe, `missmatch for name=${col.name}`);
+        expect(col.isInputIframe, `missmatch for name=${col.name}`).toBe(expectedColumns[i].isInputIframe);
       });
     });
 
@@ -97,27 +97,27 @@ exports.execute = function (options) {
         const expectedCol = expectedColumns[i];
 
         if (!expectedCol.inputIframeProps) {
-          expect(col.inputIframeProps).toBeFalsy(`missmatch inputIframeProps for name=${col.name}`);
+          expect(col.inputIframeProps, `missmatch inputIframeProps for name=${col.name}`).toBeFalsy();
 
           return;
         }
 
-        expect(col.inputIframeProps).toBeTruthy(`missmatch inputIframeProps name=${col.name}`);
+        expect(col.inputIframeProps, `missmatch inputIframeProps name=${col.name}`).toBeTruthy();
 
         // .urlPattern
-        expect(col.inputIframeProps.urlPattern).toEqual(expectedCol.inputIframeProps.urlPattern, `urlPattern missmatch for name=${col.name}`);
+        expect(col.inputIframeProps.urlPattern, `urlPattern missmatch for name=${col.name}`).toEqual(expectedCol.inputIframeProps.urlPattern);
 
         // .emptyFieldConfirmMessage
-        expect(col.inputIframeProps.emptyFieldConfirmMessage).toEqual(expectedCol.inputIframeProps.emptyFieldConfirmMessage, `emptyFieldConfirmMessage missmatch for name=${col.name}`);
+        expect(col.inputIframeProps.emptyFieldConfirmMessage, `emptyFieldConfirmMessage missmatch for name=${col.name}`).toEqual(expectedCol.inputIframeProps.emptyFieldConfirmMessage);
 
 
         // .columns
         const mappedCols = col.inputIframeProps.columns;
         const expectedMappedColNames = expectedCol.inputIframeProps.columnNames;
-        expect(mappedCols.length).toBe(expectedMappedColNames.length, `missmatch columns length for name=${col.name}`);
+        expect(mappedCols.length, `missmatch columns length for name=${col.name}`).toBe(expectedMappedColNames.length);
         mappedCols.forEach((mappedCol, j) => {
           if (j >= expectedMappedColNames.length) return;
-          expect(mappedCol.name).toBe(expectedMappedColNames[j], `missmatch columnnames name=${col.name}, mapped col=${mappedCol.name}`);
+          expect(mappedCol.name, `missmatch columnnames name=${col.name}, mapped col=${mappedCol.name}`).toBe(expectedMappedColNames[j]);
         });
 
         // .fieldMapping
@@ -127,16 +127,16 @@ exports.execute = function (options) {
         const expectedFieldMapping = expectedCol.inputIframeProps.fieldMapping;
         const expectedFieldNames = Object.keys(expectedFieldMapping);
 
-        expect(fieldNames.length).toBe(expectedFieldNames.length, `missmatch fieldMapping length for name=${col.name}`);
+        expect(fieldNames.length, `missmatch fieldMapping length for name=${col.name}`).toBe(expectedFieldNames.length);
         fieldNames.forEach((fieldName, j) => {
           if (j >= expectedFieldNames.length) return;
-          expect(fieldName).toBe(expectedFieldNames[j], `missmatch fieldMapping for name=${col.name}, fieldname=${fieldName.name}`);
+          expect(fieldName, `missmatch fieldMapping for name=${col.name}, fieldname=${fieldName.name}`).toBe(expectedFieldNames[j]);
 
-          expect(fieldMapping[fieldName].name).toBe(expectedFieldMapping[expectedFieldNames[j]], `missmatch fieldMapping for name=${col.name}, mapped fieldname=${fieldName.name}`);
+          expect(fieldMapping[fieldName].name, `missmatch fieldMapping for name=${col.name}, mapped fieldname=${fieldName.name}`).toBe(expectedFieldMapping[expectedFieldNames[j]]);
         });
 
         // .optionalFieldNames
-        expect(col.inputIframeProps.optionalFieldNames).toEqual(expectedCol.inputIframeProps.optionalFieldNames, `optionalFieldNames missmatch for i=${i}, name=${col.name}`);
+        expect(col.inputIframeProps.optionalFieldNames, `optionalFieldNames missmatch for i=${i}, name=${col.name}`).toEqual(expectedCol.inputIframeProps.optionalFieldNames);
 
       });
     });

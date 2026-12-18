@@ -1,6 +1,6 @@
-import { runSpec } from '../../utils/run-spec';
-import * as referenceGoogleDataset from './tests/01.reference_google_dataset.js';
-import * as jsonLdValidator from './tests/02.json_ld_validator.js';
+import { runSpec } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
+import * as referenceGoogleDataset from '@isrd-isi-edu/ermrestjs/test/specs/json_ld/tests/01.reference_google_dataset.js';
+import * as jsonLdValidator from '@isrd-isi-edu/ermrestjs/test/specs/json_ld/tests/02.json_ld_validator.js';
 
 runSpec({
   description: 'In annotations, ',

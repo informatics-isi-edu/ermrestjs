@@ -1,6 +1,6 @@
-var utils = require('./../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
     var catalog_id = process.env.DEFAULT_CATALOG,
         schemaName = "active_list_schema",
         tableName = "main", // the main table that this test is based on
@@ -191,16 +191,16 @@ exports.execute = function (options) {
             })
 
             it (".waitFor should return the correct values.", function () {
-                expect(citation).not.toBe(null, "citation was null.");
-                expect(citation.waitFor.length).toBe(3, "citation was null.");
+                expect(citation, "citation was null.").not.toBe(null);
+                expect(citation.waitFor.length, "citation was null.").toBe(3);
                 expect(citation.waitFor.map(function (wf) {
                     return reverseColumnMapping[wf.name];
-                })).toEqual(["all_outbound_entity_o3_o1", "array_d_entity_i5", "entity_set_i4"], "waitfor missmatch");
+                }), "waitfor missmatch").toEqual(["all_outbound_entity_o3_o1", "array_d_entity_i5", "entity_set_i4"]);
             });
 
             it ("hasWaitFor and hasWaitForAggregate should return the correct values.", function () {
-                expect(citation.hasWaitFor).toBe(true, "hasWaitFor missmatch");
-                expect(citation.hasWaitForAggregate).toBe(true, "hasWaitForAggregate missmatch");
+                expect(citation.hasWaitFor, "hasWaitFor missmatch").toBe(true);
+                expect(citation.hasWaitForAggregate, "hasWaitForAggregate missmatch").toBe(true);
             });
 
             // more in depth test can be found in citation spec and chaise
@@ -214,51 +214,51 @@ exports.execute = function (options) {
 
             it ("should parse valid conditions from the annotation.", function () {
                 var cond = sds.getCondition("cond_has_inbound1");
-                expect(cond).toBeDefined("cond_has_inbound1 not found");
-                expect(cond.sourcekey).toBe("cnt_i1", "sourcekey missmatch");
-                expect(cond.on_empty).toBe("hide", "on_empty missmatch");
-                expect(cond.condition_pattern).toBeUndefined("condition_pattern should be undefined");
+                expect(cond, "cond_has_inbound1 not found").toBeDefined();
+                expect(cond.sourcekey, "sourcekey missmatch").toBe("cnt_i1");
+                expect(cond.on_empty, "on_empty missmatch").toBe("hide");
+                expect(cond.condition_pattern, "condition_pattern should be undefined").toBeUndefined();
             });
 
             it ("should parse on_empty='show' correctly.", function () {
                 var cond = sds.getCondition("cond_has_inbound1_show");
-                expect(cond).toBeDefined("cond_has_inbound1_show not found");
-                expect(cond.sourcekey).toBe("cnt_i1", "sourcekey missmatch");
-                expect(cond.on_empty).toBe("show", "on_empty missmatch");
+                expect(cond, "cond_has_inbound1_show not found").toBeDefined();
+                expect(cond.sourcekey, "sourcekey missmatch").toBe("cnt_i1");
+                expect(cond.on_empty, "on_empty missmatch").toBe("show");
             });
 
             it ("should parse condition_pattern correctly.", function () {
                 var cond = sds.getCondition("cond_with_pattern");
-                expect(cond).toBeDefined("cond_with_pattern not found");
-                expect(cond.condition_pattern).toBe("{{#if $self}}show{{/if}}", "condition_pattern missmatch");
+                expect(cond, "cond_with_pattern not found").toBeDefined();
+                expect(cond.condition_pattern, "condition_pattern missmatch").toBe("{{#if $self}}show{{/if}}");
             });
 
             it ("should not parse invalid conditions (missing source/sourcekey).", function () {
                 var cond = sds.getCondition("cond_invalid_no_source");
-                expect(cond).toBeUndefined("invalid condition should not be parsed");
+                expect(cond, "invalid condition should not be parsed").toBeUndefined();
             });
 
             it ("should return undefined for non-existent condition keys.", function () {
                 var cond = sds.getCondition("non_existent_condition");
-                expect(cond).toBeUndefined("non-existent condition should return undefined");
+                expect(cond, "non-existent condition should return undefined").toBeUndefined();
             });
 
             it ("should parse wait_for in condition definitions.", function () {
                 var cond = sds.getCondition("cond_with_wait_for");
-                expect(cond).toBeDefined("cond_with_wait_for not found");
-                expect(cond.sourcekey).toBe("cnt_i1", "sourcekey missmatch");
-                expect(cond.condition_pattern).toBe("{{#if cnt_i2}}show{{/if}}", "condition_pattern missmatch");
-                expect(Array.isArray(cond.wait_for)).toBe(true, "wait_for should be an array");
-                expect(cond.wait_for.length).toBe(1, "wait_for length missmatch");
-                expect(cond.wait_for[0]).toBe("cnt_i2", "wait_for[0] missmatch");
+                expect(cond, "cond_with_wait_for not found").toBeDefined();
+                expect(cond.sourcekey, "sourcekey missmatch").toBe("cnt_i1");
+                expect(cond.condition_pattern, "condition_pattern missmatch").toBe("{{#if cnt_i2}}show{{/if}}");
+                expect(Array.isArray(cond.wait_for), "wait_for should be an array").toBe(true);
+                expect(cond.wait_for.length, "wait_for length missmatch").toBe(1);
+                expect(cond.wait_for[0], "wait_for[0] missmatch").toBe("cnt_i2");
             });
 
             it ("should parse a no-source condition (pattern-only) from the annotation.", function () {
                 var cond = sds.getCondition("cond_no_source_show");
-                expect(cond).toBeDefined("cond_no_source_show not found");
-                expect(cond.source).toBeUndefined("source should be absent on a no-source condition");
-                expect(cond.sourcekey).toBeUndefined("sourcekey should be absent on a no-source condition");
-                expect(cond.condition_pattern).toBe("show", "condition_pattern missmatch");
+                expect(cond, "cond_no_source_show not found").toBeDefined();
+                expect(cond.source, "source should be absent on a no-source condition").toBeUndefined();
+                expect(cond.sourcekey, "sourcekey should be absent on a no-source condition").toBeUndefined();
+                expect(cond.condition_pattern, "condition_pattern missmatch").toBe("show");
             });
         });
 
@@ -266,28 +266,28 @@ exports.execute = function (options) {
             it ("should have inline condition on the sourceObject.", function () {
                 // conditioned_col_inline in detailed context
                 var col = detailedColumns[31];
-                expect(col.displayname.value).toContain("conditioned_col_inline", "wrong column at index 31");
+                expect(col.displayname.value, "wrong column at index 31").toContain("conditioned_col_inline");
                 var sow = col.sourceObjectWrapper;
-                expect(sow).toBeDefined("sourceObjectWrapper not defined");
-                expect(sow.sourceObject.condition).toBeDefined("condition not defined on sourceObject");
-                expect(sow.sourceObject.condition.sourcekey).toBe("cnt_i1", "sourcekey missmatch");
+                expect(sow, "sourceObjectWrapper not defined").toBeDefined();
+                expect(sow.sourceObject.condition, "condition not defined on sourceObject").toBeDefined();
+                expect(sow.sourceObject.condition.sourcekey, "sourcekey missmatch").toBe("cnt_i1");
             });
 
             it ("should have condition_key on the sourceObject.", function () {
                 // conditioned_col_key in detailed context
                 var col = detailedColumns[32];
-                expect(col.displayname.value).toContain("conditioned_col_key", "wrong column at index 32");
+                expect(col.displayname.value, "wrong column at index 32").toContain("conditioned_col_key");
                 var sow = col.sourceObjectWrapper;
-                expect(sow).toBeDefined("sourceObjectWrapper not defined");
-                expect(sow.sourceObject.condition_key).toBeDefined("condition_key not defined on sourceObject");
+                expect(sow, "sourceObjectWrapper not defined").toBeDefined();
+                expect(sow.sourceObject.condition_key, "condition_key not defined on sourceObject").toBeDefined();
             });
 
             it ("should have condition on sourceObject in non-detailed context too.", function () {
                 var col = compactColumns[28];
-                expect(col.displayname.value).toContain("conditioned_col_inline", "wrong column at index 28");
+                expect(col.displayname.value, "wrong column at index 28").toContain("conditioned_col_inline");
                 var sow = col.sourceObjectWrapper;
                 if (sow) {
-                    expect(sow.sourceObject.condition).toBeDefined("condition should be on sourceObject");
+                    expect(sow.sourceObject.condition, "condition should be on sourceObject").toBeDefined();
                 }
             });
         });
@@ -303,15 +303,15 @@ exports.execute = function (options) {
                     {"waitFor": [], "hasWaitFor": false}
                 ];
                 var related = mainRefDetailed.related;
-                expect(related.length).toBe(expectedRelatedEntitiesWaitFor.length, "list length missmatch");
+                expect(related.length, "list length missmatch").toBe(expectedRelatedEntitiesWaitFor.length);
                 expectedRelatedEntitiesWaitFor.forEach(function (exp, i) {
-                    expect(related[i].display.sourceWaitFor.length).toBe(exp.waitFor.length, "waitfor length missmatch for index=" + i);
+                    expect(related[i].display.sourceWaitFor.length, "waitfor length missmatch for index=" + i).toBe(exp.waitFor.length);
                     if (exp.waitFor.length > 0) {
                         expect(related[i].display.sourceWaitFor.map(function (wf) {
                             return reverseColumnMapping[wf.name];
-                        })).toEqual(exp.waitFor, "waifor list missmatch for index=" + i);
+                        }), "waifor list missmatch for index=" + i).toEqual(exp.waitFor);
                     }
-                    expect(related[i].display.sourceHasWaitFor).toBe(exp.hasWaitFor, "hasWaitFor missmatch for index=" + i);
+                    expect(related[i].display.sourceHasWaitFor, "hasWaitFor missmatch for index=" + i).toBe(exp.hasWaitFor);
                 });
             });
         });
@@ -367,17 +367,17 @@ exports.execute = function (options) {
 
             describe("conditionalGroups, ", function () {
                 it ("should be empty for compact (non-detailed) context.", function () {
-                    expect(compactActiveList.conditionalGroups).toBeDefined("conditionalGroups not defined");
-                    expect(compactActiveList.conditionalGroups.length).toBe(0, "should be empty for compact");
+                    expect(compactActiveList.conditionalGroups, "conditionalGroups not defined").toBeDefined();
+                    expect(compactActiveList.conditionalGroups.length, "should be empty for compact").toBe(0);
                 });
 
                 it ("should be empty for entry/create context.", function () {
-                    expect(createActiveList.conditionalGroups).toBeDefined("conditionalGroups not defined");
-                    expect(createActiveList.conditionalGroups.length).toBe(0, "should be empty for create");
+                    expect(createActiveList.conditionalGroups, "conditionalGroups not defined").toBeDefined();
+                    expect(createActiveList.conditionalGroups.length, "should be empty for create").toBe(0);
                 });
 
                 it ("should return the correct number of conditional groups for detailed context.", function () {
-                    expect(detailedActiveList.conditionalGroups).toBeDefined("conditionalGroups not defined");
+                    expect(detailedActiveList.conditionalGroups, "conditionalGroups not defined").toBeDefined();
                     // Option B: every conditioned item gets a group, sync or async.
                     // 4 conditioned vis-cols (conditioned_col_inline, _key, _pattern, _outbound)
                     // + 1 conditioned vis-fk (entity_set_i5).
@@ -388,8 +388,7 @@ exports.execute = function (options) {
                     //   group 3: conditioned_col_pattern  (async, source=cnt_i1, inline pattern + wait_for)
                     //   group 4: entity_set_i5 vis-fk     (async, condition_key=cond_has_inbound1)
                     //   group 5: entity_set_i8 vis-fk     (async, condition_key=cond_self_i8 — source is itself)
-                    expect(detailedActiveList.conditionalGroups.length).toBe(6,
-                        "should have 6 conditional groups (4 columns + 2 related)");
+                    expect(detailedActiveList.conditionalGroups.length, "should have 6 conditional groups (4 columns + 2 related)").toBe(6);
                 });
 
                 it ("each group should have a condition with the expected source column.", function () {
@@ -406,11 +405,10 @@ exports.execute = function (options) {
                         columnMapping["entity_set_i8"]
                     ];
                     groups.forEach(function (g, i) {
-                        expect(g.condition).toBeDefined("condition not defined for group index=" + i);
-                        expect(g.condition.column).toBeDefined("condition.column not defined for group index=" + i);
-                        expect(g.condition.column.name).toBe(
-                            expectedSources[i],
-                            "condition column name missmatch for group index=" + i
+                        expect(g.condition, "condition not defined for group index=" + i).toBeDefined();
+                        expect(g.condition.column, "condition.column not defined for group index=" + i).toBeDefined();
+                        expect(g.condition.column.name, "condition column name missmatch for group index=" + i).toBe(
+                            expectedSources[i]
                         );
                     });
                 });
@@ -423,16 +421,13 @@ exports.execute = function (options) {
                     // identity lives on `conditionedItems` (not dependentRequests), so chaise
                     // can still gate the column's visibility.
                     groups.forEach(function (g, i) {
-                        expect(Array.isArray(g.dependentRequests)).toBe(true,
-                            "dependentRequests not an array for group index=" + i);
+                        expect(Array.isArray(g.dependentRequests), "dependentRequests not an array for group index=" + i).toBe(true);
                     });
-                    expect(groups[0].dependentRequests.length).toBe(0,
-                        "group 0 (sync outbound on plain column) should have empty deps");
+                    expect(groups[0].dependentRequests.length, "group 0 (sync outbound on plain column) should have empty deps").toBe(0);
                     // groups 1-3 wrap aggregate columns whose sources are exclusively conditional,
                     // so they keep a deferred dependent fetch.
                     [1, 2, 3].forEach(function (i) {
-                        expect(groups[i].dependentRequests.length).toBeGreaterThan(0,
-                            "dependentRequests should not be empty for group index=" + i);
+                        expect(groups[i].dependentRequests.length, "dependentRequests should not be empty for group index=" + i).toBeGreaterThan(0);
                     });
                     // group 4 (cond_has_inbound1) gates the entity_set_i5 vis-fk and the
                     // conditioned_col_shared_w_fk column, but both their sources are ALSO needed
@@ -440,39 +435,33 @@ exports.execute = function (options) {
                     // and the group keeps no deferred fetch. group 5 (cond_self_i8) is the same:
                     // its display is promoted to main, leaving no deps.
                     [4, 5].forEach(function (i) {
-                        expect(groups[i].dependentRequests.length).toBe(0,
-                            "deps should be empty for group index=" + i + " (sources folded to main)");
+                        expect(groups[i].dependentRequests.length, "deps should be empty for group index=" + i + " (sources folded to main)").toBe(0);
                     });
                 });
 
                 it ("groups should also track the items they gate via conditionedItems.", function () {
                     var groups = detailedActiveList.conditionalGroups;
                     groups.forEach(function (g, i) {
-                        expect(Array.isArray(g.conditionedItems)).toBe(true,
-                            "conditionedItems not an array for group index=" + i);
-                        expect(g.conditionedItems.length).toBeGreaterThan(0,
-                            "conditionedItems should not be empty for group index=" + i);
+                        expect(Array.isArray(g.conditionedItems), "conditionedItems not an array for group index=" + i).toBe(true);
+                        expect(g.conditionedItems.length, "conditionedItems should not be empty for group index=" + i).toBeGreaterThan(0);
                     });
                     // groups 0-3 are columns. Group 4 (cond_has_inbound1) gates BOTH the
                     // entity_set_i5 vis-fk AND the dedup-test conditioned_col_shared_w_fk
                     // — so it has two items, in arrival order: related first, then column.
-                    expect(groups[0].conditionedItems[0].column).toBe(true, "group 0 should be a column item");
-                    expect(groups[4].conditionedItems.length).toBe(2,
-                        "group 4 should hold both the vis-fk and the shared-key column");
+                    expect(groups[0].conditionedItems[0].column, "group 0 should be a column item").toBe(true);
+                    expect(groups[4].conditionedItems.length, "group 4 should hold both the vis-fk and the shared-key column").toBe(2);
                     var hasRelated = groups[4].conditionedItems.some(function (it) { return it.related === true; });
                     var hasColumn = groups[4].conditionedItems.some(function (it) { return it.column === true; });
-                    expect(hasRelated).toBe(true, "group 4 should still gate the entity_set_i5 vis-fk");
-                    expect(hasColumn).toBe(true, "group 4 should also gate the conditioned_col_shared_w_fk column");
+                    expect(hasRelated, "group 4 should still gate the entity_set_i5 vis-fk").toBe(true);
+                    expect(hasColumn, "group 4 should also gate the conditioned_col_shared_w_fk column").toBe(true);
                 });
 
                 it ("conditions without wait_for should have empty waitFor list.", function () {
                     var groups = detailedActiveList.conditionalGroups;
                     // groups 0 (sync outbound), 1 (cnt_i1 inline no wait_for), 4 (cond_has_inbound1)
                     [0, 1, 4].forEach(function (i) {
-                        expect(groups[i].condition.hasWaitFor).toBe(false,
-                            "group " + i + " should not have waitFor");
-                        expect(groups[i].condition.waitFor.length).toBe(0,
-                            "group " + i + " waitFor length");
+                        expect(groups[i].condition.hasWaitFor, "group " + i + " should not have waitFor").toBe(false);
+                        expect(groups[i].condition.waitFor.length, "group " + i + " waitFor length").toBe(0);
                     });
                 });
 
@@ -481,13 +470,10 @@ exports.execute = function (options) {
                     // group 2 (cond_has_inbound1_show, wait_for cnt_i2) and
                     // group 3 (conditioned_col_pattern inline with wait_for cnt_i2)
                     [2, 3].forEach(function (i) {
-                        expect(groups[i].condition.hasWaitFor).toBe(true,
-                            "group " + i + " should have waitFor");
-                        expect(groups[i].condition.waitFor.length).toBe(1,
-                            "group " + i + " waitFor length");
-                        expect(groups[i].condition.waitFor[0].name).toBe(
-                            columnMapping["cnt_i2"],
-                            "group " + i + " waitFor[0] should be cnt_i2"
+                        expect(groups[i].condition.hasWaitFor, "group " + i + " should have waitFor").toBe(true);
+                        expect(groups[i].condition.waitFor.length, "group " + i + " waitFor length").toBe(1);
+                        expect(groups[i].condition.waitFor[0].name, "group " + i + " waitFor[0] should be cnt_i2").toBe(
+                            columnMapping["cnt_i2"]
                         );
                     });
                 });
@@ -497,13 +483,13 @@ exports.execute = function (options) {
                     var cnt_i2_req = detailedActiveList.requests.find(function (r) {
                         return r.column && r.column.name === columnMapping["cnt_i2"];
                     });
-                    expect(cnt_i2_req).toBeDefined("cnt_i2 should be in requests");
+                    expect(cnt_i2_req, "cnt_i2 should be in requests").toBeDefined();
                     var condObjects = cnt_i2_req.objects.filter(function (obj) {
                         return obj.condition;
                     });
-                    expect(condObjects.length).toBe(2, "cnt_i2 should have 2 condition objects");
-                    expect(condObjects[0].index).toBe(2, "first condition object should be for group 2");
-                    expect(condObjects[1].index).toBe(3, "second condition object should be for group 3");
+                    expect(condObjects.length, "cnt_i2 should have 2 condition objects").toBe(2);
+                    expect(condObjects[0].index, "first condition object should be for group 2").toBe(2);
+                    expect(condObjects[1].index, "second condition object should be for group 3").toBe(3);
                 });
             });
 
@@ -515,8 +501,7 @@ exports.execute = function (options) {
                     var standalone = detailedActiveList.requests.filter(function (r) {
                         return r.entityset === true;
                     });
-                    expect(standalone.length).toBe(0,
-                        "no standalone entityset requests should remain after consolidation");
+                    expect(standalone.length, "no standalone entityset requests should remain after consolidation").toBe(0);
                 });
 
                 it ("no two top-level requests share a source hash", function () {
@@ -526,9 +511,8 @@ exports.execute = function (options) {
                     detailedActiveList.requests.forEach(function (r, i) {
                         var hash = (r.inline || r.related) ? r.entitysetSourceName : (r.column && r.column.name);
                         if (!hash) return;
-                        expect(hash in seen).toBe(false,
-                            "duplicate source hash `" + (reverseColumnMapping[hash] || hash) +
-                            "` at requests index " + i + " (also at " + seen[hash] + ")");
+                        expect(hash in seen, "duplicate source hash `" + (reverseColumnMapping[hash] || hash) +
+                            "` at requests index " + i + " (also at " + seen[hash] + ")").toBe(false);
                         seen[hash] = i;
                     });
                 });
@@ -541,30 +525,29 @@ exports.execute = function (options) {
                     var display = detailedActiveList.requests.find(function (r) {
                         return r.related === true && r.entitysetSourceName === i8Hash;
                     });
-                    expect(display).toBeDefined("entity_set_i8 display should be a main request");
-                    expect(Array.isArray(display.objects)).toBe(true, "i8 display should carry folded consumers");
+                    expect(display, "entity_set_i8 display should be a main request").toBeDefined();
+                    expect(Array.isArray(display.objects), "i8 display should carry folded consumers").toBe(true);
                     var condObj = (display.objects || []).find(function (o) { return o.condition === true; });
-                    expect(condObj).toBeDefined("i8 display should carry a condition consumer object");
+                    expect(condObj, "i8 display should carry a condition consumer object").toBeDefined();
 
                     // the self-ref group must NOT also keep the display in its dependentRequests
                     var group = detailedActiveList.conditionalGroups.find(function (g) {
                         return g.condition.conditionKey === "cond_self_i8";
                     });
-                    expect(group).toBeDefined("cond_self_i8 group should exist");
-                    expect(condObj.index).toBe(
-                        detailedActiveList.conditionalGroups.indexOf(group),
-                        "condition object index should point at the cond_self_i8 group"
+                    expect(group, "cond_self_i8 group should exist").toBeDefined();
+                    expect(condObj.index, "condition object index should point at the cond_self_i8 group").toBe(
+                        detailedActiveList.conditionalGroups.indexOf(group)
                     );
                     var depDisplay = group.dependentRequests.find(function (r) {
                         return r.related === true && r.index === display.index;
                     });
-                    expect(depDisplay).toBeUndefined("self-ref display should not be duplicated in dependentRequests");
+                    expect(depDisplay, "self-ref display should not be duplicated in dependentRequests").toBeUndefined();
 
                     // and no standalone entityset request for entity_set_i8
                     var standalone = detailedActiveList.requests.find(function (r) {
                         return r.entityset === true && r.column && r.column.name === i8Hash;
                     });
-                    expect(standalone).toBeUndefined("entity_set_i8 should not have a standalone entityset request");
+                    expect(standalone, "entity_set_i8 should not have a standalone entityset request").toBeUndefined();
                 });
             });
         });
@@ -618,13 +601,13 @@ exports.execute = function (options) {
             it ("should return empty result for the columns with secondary request wait_for.", function (done) {
                 mainRefCompact.read(pageLen).then(function (page) {
                     mainRefCompactPage = page;
-                    expect(page.tuples[0].values.length).toEqual(expectedCompactColumns.length, "length missmatch");
+                    expect(page.tuples[0].values.length, "length missmatch").toEqual(expectedCompactColumns.length);
                     page.tuples[0].values.forEach(function (v, i) {
                         var expectedVal = expectedCompactColumns[i].value;
                         if (expectedCompactColumns[i].hasWaitFor) {
                             expectedVal = "";
                         }
-                        expect(v).toEqual(expectedVal, "value missmatch for `" + expectedCompactColumns[i].title + "`");
+                        expect(v, "value missmatch for `" + expectedCompactColumns[i].title + "`").toEqual(expectedVal);
                     });
                     done();
                 }).catch(catchError(done));
@@ -633,9 +616,9 @@ exports.execute = function (options) {
             it ("should work properly when fkeys is empty.", function (done) {
                 mainEmptFkRefCompact.read(1).then(function (response) {
                     mainEmptyFkPage = response;
-                    expect(mainEmptyFkPage.tuples[0].values.length).toEqual(2, "length missmatch");
-                    expect(mainEmptyFkPage.tuples[0].values[0]).toEqual("01", "first value missmatch.");
-                    expect(mainEmptyFkPage.tuples[0].values[1]).toEqual("main_empty_fkeys one", "second value missmatch.");
+                    expect(mainEmptyFkPage.tuples[0].values.length, "length missmatch").toEqual(2);
+                    expect(mainEmptyFkPage.tuples[0].values[0], "first value missmatch.").toEqual("01");
+                    expect(mainEmptyFkPage.tuples[0].values[1], "second value missmatch.").toEqual("main_empty_fkeys one");
                     done();
                 }).catch(catchError(done));
             });
@@ -649,17 +632,17 @@ exports.execute = function (options) {
                 // those values are not added to the original templateVariables object
                 // and are modifying a local variable instead.
                 var tv = mainRefCompactPage.templateVariables;
-                expect(tv.length).toBe(pageLen, "length missmatch");
+                expect(tv.length, "length missmatch").toBe(pageLen);
                 tv.forEach(function (v, i) {
-                    expect(v.values.$_self).toBeFalsy("$_self exists for index=" + i);
-                    expect(v.values.$self).toBeFalsy("$self exists for index=" + i);
+                    expect(v.values.$_self, "$_self exists for index=" + i).toBeFalsy();
+                    expect(v.values.$self, "$self exists for index=" + i).toBeFalsy();
                 });
             });
 
             it ("should not include outbound fks if they are inivisble and source definitions fkeys is empty.", function () {
                 var res = mainEmptyFkPage.templateVariables[0];
-                expect(res.rowName).toBe("main_empty_fkeys one", "rowname missmatch");
-                expect(res.uri.detailed).toContain("active_list_schema:main_empty_fkeys/RID=" + utils.findEntityRID(options, schemaName, "main_empty_fkeys", "main_empty_fkeys_id", "01"), "uri missmatch");
+                expect(res.rowName, "rowname missmatch").toBe("main_empty_fkeys one");
+                expect(res.uri.detailed, "uri missmatch").toContain("active_list_schema:main_empty_fkeys/RID=" + utils.findEntityRID(options, schemaName, "main_empty_fkeys", "main_empty_fkeys_id", "01"));
                 var expectedValues = {
                     rowname_col: "main_empty_fkeys one",
                     _rowname_col: "main_empty_fkeys one",
@@ -669,9 +652,9 @@ exports.execute = function (options) {
                     _main_empty_fkeys_id: "01"
                 };
 
-                expect(Object.keys(res.values).length).toBe(Object.keys(expectedValues).length, "keys length missmatch");
+                expect(Object.keys(res.values).length, "keys length missmatch").toBe(Object.keys(expectedValues).length);
                 for (var k in expectedValues) {
-                    expect(res.values[k]).toEqual(expectedValues[k], "value missmatch for variable " + k);
+                    expect(res.values[k], "value missmatch for variable " + k).toEqual(expectedValues[k]);
                 }
 
             });
@@ -692,28 +675,28 @@ exports.execute = function (options) {
                 var groups = detailedActiveList.conditionalGroups;
                 var condition = groups[1].condition;
                 var result = condition.evaluateCondition({}, null, null);
-                expect(result.shouldShow).toBe(false, "should hide when empty and on_empty=hide");
+                expect(result.shouldShow, "should hide when empty and on_empty=hide").toBe(false);
             });
 
             it ("should return shouldShow=true when condition source is empty and on_empty='show'.", function () {
                 var groups = detailedActiveList.conditionalGroups;
                 var condition = groups[2].condition;
                 var result = condition.evaluateCondition({}, null, null);
-                expect(result.shouldShow).toBe(true, "should show when empty and on_empty=show");
+                expect(result.shouldShow, "should show when empty and on_empty=show").toBe(true);
             });
 
             it ("should return shouldShow=true when condition source has data and on_empty='hide'.", function () {
                 var groups = detailedActiveList.conditionalGroups;
                 var condition = groups[1].condition;
                 var result = condition.evaluateCondition({}, {value: "5", templateVariables: {$self: "5"}}, null);
-                expect(result.shouldShow).toBe(true, "should show when has data and on_empty=hide");
+                expect(result.shouldShow, "should show when has data and on_empty=hide").toBe(true);
             });
 
             it ("should return shouldShow=false when condition source has data and on_empty='show'.", function () {
                 var groups = detailedActiveList.conditionalGroups;
                 var condition = groups[2].condition;
                 var result = condition.evaluateCondition({}, {value: "5", templateVariables: {$self: "5"}}, null);
-                expect(result.shouldShow).toBe(false, "should hide when has data and on_empty=show");
+                expect(result.shouldShow, "should hide when has data and on_empty=show").toBe(false);
             });
         });
 
@@ -724,8 +707,8 @@ exports.execute = function (options) {
                 // group 1: conditioned_col_inline   (inline)
                 // group 3: conditioned_col_pattern  (inline w/ pattern)
                 [0, 1, 3].forEach(function (i) {
-                    expect(groups[i].condition.conditionKey).toBeUndefined(
-                        "group " + i + " conditionKey should be undefined for inline conditions");
+                    expect(groups[i].condition.conditionKey, "group " + i + " conditionKey should be undefined for inline conditions").toBeUndefined(
+                        );
                 });
             });
 
@@ -741,16 +724,14 @@ exports.execute = function (options) {
         describe("ActiveListCondition.isAsync, ", function () {
             it ("should be false for sync condition sources (all-outbound entity).", function () {
                 // group 0: condition source = outbound_entity_o1 (all-outbound, no inbound, no aggregate)
-                expect(detailedActiveList.conditionalGroups[0].condition.isAsync).toBe(false,
-                    "group 0 (outbound_entity_o1) should be sync");
+                expect(detailedActiveList.conditionalGroups[0].condition.isAsync, "group 0 (outbound_entity_o1) should be sync").toBe(false);
             });
 
             it ("should be true for async condition sources (inbound aggregate).", function () {
                 // groups 1-4 all use cnt_i1 (inbound + cnt aggregate → async);
                 // group 5 (cond_self_i8) uses the entity_set_i8 inbound entityset → also async.
                 [1, 2, 3, 4, 5].forEach(function (i) {
-                    expect(detailedActiveList.conditionalGroups[i].condition.isAsync).toBe(true,
-                        "group " + i + " should be async");
+                    expect(detailedActiveList.conditionalGroups[i].condition.isAsync, "group " + i + " should be async").toBe(true);
                 });
             });
         });
@@ -765,7 +746,7 @@ exports.execute = function (options) {
                 mainRefDetailed.read(2).then(function (page) {
                     var condition = detailedActiveList.conditionalGroups[0].condition;
                     var result = condition.evaluateCondition({}, null, page.tuples[0]);
-                    expect(result.shouldShow).toBe(true, "row 1 (FK populated) should show");
+                    expect(result.shouldShow, "row 1 (FK populated) should show").toBe(true);
                     done();
                 }).catch(catchError(done));
             });
@@ -774,7 +755,7 @@ exports.execute = function (options) {
                 mainRefDetailed.read(2).then(function (page) {
                     var condition = detailedActiveList.conditionalGroups[0].condition;
                     var result = condition.evaluateCondition({}, null, page.tuples[1]);
-                    expect(result.shouldShow).toBe(false, "row 2 (FK empty) should hide");
+                    expect(result.shouldShow, "row 2 (FK empty) should hide").toBe(false);
                     done();
                 }).catch(catchError(done));
             });
@@ -796,20 +777,20 @@ exports.execute = function (options) {
             it ("should show when condition_pattern renders non-empty.", function () {
                 var condition = detailedActiveList.conditionalGroups[3].condition;
                 var result = condition.evaluateCondition({cnt_i2: 5}, aggValueStub, null);
-                expect(result.shouldShow).toBe(true, "pattern rendered \"show\" → shouldShow=true");
+                expect(result.shouldShow, "pattern rendered \"show\" → shouldShow=true").toBe(true);
             });
 
             it ("should hide when condition_pattern renders to empty string.", function () {
                 var condition = detailedActiveList.conditionalGroups[3].condition;
                 // 0 is falsy in handlebars #if → render is "" → empty → hide
                 var result = condition.evaluateCondition({cnt_i2: 0}, aggValueStub, null);
-                expect(result.shouldShow).toBe(false, "pattern rendered \"\" → shouldShow=false");
+                expect(result.shouldShow, "pattern rendered \"\" → shouldShow=false").toBe(false);
             });
 
             it ("should hide when wait_for variable is missing from templateVariables.", function () {
                 var condition = detailedActiveList.conditionalGroups[3].condition;
                 var result = condition.evaluateCondition({}, aggValueStub, null);
-                expect(result.shouldShow).toBe(false, "cnt_i2 missing → render empty → hide");
+                expect(result.shouldShow, "cnt_i2 missing → render empty → hide").toBe(false);
             });
         });
 
@@ -822,47 +803,45 @@ exports.execute = function (options) {
             });
 
             it ("should treat null/undefined conditionValue as empty.", function () {
-                expect(condition.evaluateCondition({}, null, null).shouldShow).toBe(false,
-                    "null conditionValue → empty → hide");
-                expect(condition.evaluateCondition({}, undefined, null).shouldShow).toBe(false,
-                    "undefined conditionValue → empty → hide");
+                expect(condition.evaluateCondition({}, null, null).shouldShow, "null conditionValue → empty → hide").toBe(false);
+                expect(condition.evaluateCondition({}, undefined, null).shouldShow, "undefined conditionValue → empty → hide").toBe(false);
             });
 
             it ("should treat page-shape with length=0 as empty (entityset).", function () {
                 var result = condition.evaluateCondition({}, {length: 0, tuples: []}, null);
-                expect(result.shouldShow).toBe(false, "empty page → hide");
+                expect(result.shouldShow, "empty page → hide").toBe(false);
             });
 
             it ("should treat page-shape with length>0 as non-empty (entityset).", function () {
                 var result = condition.evaluateCondition({}, {length: 3, tuples: [{}, {}, {}]}, null);
-                expect(result.shouldShow).toBe(true, "non-empty page → show");
+                expect(result.shouldShow, "non-empty page → show").toBe(true);
             });
 
             it ("should treat aggregate value=0 (number) as empty.", function () {
                 var result = condition.evaluateCondition({}, {value: 0, templateVariables: {}}, null);
-                expect(result.shouldShow).toBe(false, "value=0 (count-style) → empty");
+                expect(result.shouldShow, "value=0 (count-style) → empty").toBe(false);
             });
 
             it ("should treat aggregate value='0' (numeric string) as empty (count-style coercion).", function () {
                 // covers the Number() coercion branch — count aggregates often serialize as "0"
                 var result = condition.evaluateCondition({}, {value: "0", templateVariables: {}}, null);
-                expect(result.shouldShow).toBe(false, "value='0' should coerce to 0 → empty");
+                expect(result.shouldShow, "value='0' should coerce to 0 → empty").toBe(false);
             });
 
             it ("should treat aggregate value='' (empty string) as empty.", function () {
                 var result = condition.evaluateCondition({}, {value: "", templateVariables: {}}, null);
-                expect(result.shouldShow).toBe(false, "value='' → empty");
+                expect(result.shouldShow, "value='' → empty").toBe(false);
             });
 
             it ("should treat aggregate value=5 (non-zero number) as non-empty.", function () {
                 var result = condition.evaluateCondition({}, {value: 5, templateVariables: {$self: "5"}}, null);
-                expect(result.shouldShow).toBe(true, "value=5 → not empty");
+                expect(result.shouldShow, "value=5 → not empty").toBe(true);
             });
 
             it ("should treat aggregate value='abc' (non-numeric string) as non-empty.", function () {
                 // Number("abc") = NaN → !isNaN check fails → falls through to "not empty"
                 var result = condition.evaluateCondition({}, {value: "abc", templateVariables: {}}, null);
-                expect(result.shouldShow).toBe(true, "value='abc' → !isNaN(NaN)=false → not empty");
+                expect(result.shouldShow, "value='abc' → !isNaN(NaN)=false → not empty").toBe(true);
             });
         });
 
@@ -881,18 +860,18 @@ exports.execute = function (options) {
             });
 
             it ("should show when the entityset $self has rows.", function () {
-                expect(selfCondition).toBeTruthy("cond_self_i8 condition should exist");
+                expect(selfCondition, "cond_self_i8 condition should exist").toBeTruthy();
                 // page-shaped value: templateVariables is the bare row array (Page.templateVariables)
                 var pageWithRows = { length: 2, templateVariables: [{}, {}] };
                 var result = selfCondition.evaluateCondition({}, pageWithRows, null);
-                expect(result.shouldShow).toBe(true, "$self.length > 0 → pattern renders show");
+                expect(result.shouldShow, "$self.length > 0 → pattern renders show").toBe(true);
             });
 
             it ("should hide when the entityset $self has no rows.", function () {
-                expect(selfCondition).toBeTruthy("cond_self_i8 condition should exist");
+                expect(selfCondition, "cond_self_i8 condition should exist").toBeTruthy();
                 var emptyPage = { length: 0, templateVariables: [] };
                 var result = selfCondition.evaluateCondition({}, emptyPage, null);
-                expect(result.shouldShow).toBe(false, "$self.length === 0 → pattern renders empty");
+                expect(result.shouldShow, "$self.length === 0 → pattern renders empty").toBe(false);
             });
         });
 
@@ -901,24 +880,21 @@ exports.execute = function (options) {
                 // 4 conditioned vis-cols (groups 0-3) + 1 conditioned vis-fk (entity_set_i5) sharing
                 // cond_has_inbound1 with 1 NEW conditioned vis-col = group 4 (the shared column does
                 // NOT add its own group) + entity_set_i8 self-ref vis-fk (group 5) = 6 groups.
-                expect(detailedActiveList.conditionalGroups.length).toBe(6,
-                    "shared condition_key still collapses to one group; total is 6 with the self-ref group");
+                expect(detailedActiveList.conditionalGroups.length, "shared condition_key still collapses to one group; total is 6 with the self-ref group").toBe(6);
             });
 
             it ("should add both items to the same group's conditionedItems list.", function () {
                 var group = detailedActiveList.conditionalGroups[4];
-                expect(group.condition.conditionKey).toBe("cond_has_inbound1",
-                    "group 4 should be the cond_has_inbound1 group");
-                expect(group.conditionedItems.length).toBe(2,
-                    "should hold both the vis-fk and the new column");
+                expect(group.condition.conditionKey, "group 4 should be the cond_has_inbound1 group").toBe("cond_has_inbound1");
+                expect(group.conditionedItems.length, "should hold both the vis-fk and the new column").toBe(2);
 
                 var byType = group.conditionedItems.reduce(function (acc, it) {
                     if (it.related) acc.related = it;
                     if (it.column) acc.column = it;
                     return acc;
                 }, {});
-                expect(byType.related).toBeDefined("vis-fk item should still be present");
-                expect(byType.column).toBeDefined("new column item should be added");
+                expect(byType.related, "vis-fk item should still be present").toBeDefined();
+                expect(byType.column, "new column item should be added").toBeDefined();
             });
 
             it ("should fold the new column's secondary fetch onto the unconditional main request (one read per source).", function () {
@@ -930,19 +906,18 @@ exports.execute = function (options) {
                 var depForNewCol = group.dependentRequests.find(function (r) {
                     return r.column && r.column.name === columnMapping["array_d_entity_i3"] && r.aggregate;
                 });
-                expect(depForNewCol).toBeUndefined("group 4 deps should NOT hold a duplicate array_d_entity_i3");
+                expect(depForNewCol, "group 4 deps should NOT hold a duplicate array_d_entity_i3").toBeUndefined();
 
                 // the main array_d_entity_i3 request now carries the conditioned column (index 35)
                 // as a folded consumer, so it is read once and serves both uses.
                 var mainReq = detailedActiveList.requests.find(function (r) {
                     return r.column && r.column.name === columnMapping["array_d_entity_i3"] && r.aggregate;
                 });
-                expect(mainReq).toBeDefined("array_d_entity_i3 should be in main requests (unconditional wait_for)");
+                expect(mainReq, "array_d_entity_i3 should be in main requests (unconditional wait_for)").toBeDefined();
                 var foldedConditionedCol = mainReq.objects.filter(function (obj) {
                     return obj.column && obj.index === 35;
                 });
-                expect(foldedConditionedCol.length).toBe(1,
-                    "the conditioned column's value should be folded onto the main array_d_entity_i3 request");
+                expect(foldedConditionedCol.length, "the conditioned column's value should be folded onto the main array_d_entity_i3 request").toBe(1);
             });
         });
 
@@ -953,20 +928,20 @@ exports.execute = function (options) {
 
 // ----------------------- helpers
     function testColumnList (list, expected) {
-        expect(list.length).toBe(expected.length, "length missmatch");
+        expect(list.length, "length missmatch").toBe(expected.length);
         expected.forEach(function (col, index) {
             var message = " for `" + col.title + "`.";
-            expect(list[index].waitFor.length).toBe(col.waitFor.length, "waitfor length missmatch" + message);
+            expect(list[index].waitFor.length, "waitfor length missmatch" + message).toBe(col.waitFor.length);
             if (col.waitFor.length > 0) {
                 expect(list[index].waitFor.map(function (wf) {
                     return wf.name;
-                })).toEqual(jasmine.arrayContaining(col.waitFor.map(function (c) {
+                }), "wait_for missmatch" + message).toEqual(expect.strictArrayContaining(col.waitFor.map(function (c) {
                     return columnMapping[c];
-                })), "wait_for missmatch" + message);
+                })));
             }
-            expect(list[index].hasWaitFor).toBe(col.hasWaitFor, "hasWaitFor missmatch" + message);
+            expect(list[index].hasWaitFor, "hasWaitFor missmatch" + message).toBe(col.hasWaitFor);
             if (col.hasCondition !== undefined) {
-                expect(list[index].hasCondition).toBe(col.hasCondition, "hasCondition missmatch" + message);
+                expect(list[index].hasCondition, "hasCondition missmatch" + message).toBe(col.hasCondition);
             }
         });
     }
@@ -974,45 +949,45 @@ exports.execute = function (options) {
     function assertRequestObjects (objects, expectedObjects, message) {
         objects = objects || [];
         expectedObjects = expectedObjects || [];
-        expect(objects.length).toBe(expectedObjects.length, "objects length missmatch" + message);
+        expect(objects.length, "objects length missmatch" + message).toBe(expectedObjects.length);
         objects.forEach(function (obj, objIndex) {
             var expObj = expectedObjects[objIndex] || {};
             var m = message + " obj index=" + objIndex;
-            expect(obj.index).toBe(expObj.index, "index missmatch" + m);
-            expect(obj.isWaitFor).toBe(expObj.isWaitFor, "isWaitFor missmatch" + m);
-            expect(obj.column).toBe(expObj.column, "column missmatch" + m);
-            expect(obj.condition).toBe(expObj.condition, "condition missmatch" + m);
-            expect(obj.inline).toBe(expObj.inline, "obj.inline missmatch" + m);
-            expect(obj.related).toBe(expObj.related, "obj.related missmatch" + m);
-            expect(obj.citation).toBe(expObj.citation, "obj.citation missmatch" + m);
+            expect(obj.index, "index missmatch" + m).toBe(expObj.index);
+            expect(obj.isWaitFor, "isWaitFor missmatch" + m).toBe(expObj.isWaitFor);
+            expect(obj.column, "column missmatch" + m).toBe(expObj.column);
+            expect(obj.condition, "condition missmatch" + m).toBe(expObj.condition);
+            expect(obj.inline, "obj.inline missmatch" + m).toBe(expObj.inline);
+            expect(obj.related, "obj.related missmatch" + m).toBe(expObj.related);
+            expect(obj.citation, "obj.citation missmatch" + m).toBe(expObj.citation);
         });
     }
 
     function testRequestList (requests, expected) {
-        expect(requests.length).toBe(expected.length, "length missmatch.");
+        expect(requests.length, "length missmatch.").toBe(expected.length);
         requests.forEach(function (req, reqIndex) {
             var expReq = expected[reqIndex] || {};
 
             if (req.inline || req.related) {
                 var typeKey = req.inline ? "inline" : "related";
-                expect(req[typeKey]).toBe(expReq[typeKey], typeKey + " missmatch for index=" + reqIndex);
-                expect(req.index).toBe(expReq.index, "display index missmatch for reqIndex=" + reqIndex);
+                expect(req[typeKey], typeKey + " missmatch for index=" + reqIndex).toBe(expReq[typeKey]);
+                expect(req.index, "display index missmatch for reqIndex=" + reqIndex).toBe(expReq.index);
                 // consumers folded onto the display request by the consolidation pass
                 assertRequestObjects(req.objects, expReq.objects, " for display reqIndex=" + reqIndex);
             } else {
                 // entityset/aggregate/firstOutbound
                 var message = " for index= " + reqIndex + "(expected column= `"+ reverseColumnMapping[req.column.name] +"`)";
-                expect(req.column.name).toBe(columnMapping[expReq.column], "column missmatch" + message);
-                expect(req.entityset).toBe(expReq.entityset, "entityset missmatch" + message);
-                expect(req.aggregate).toBe(expReq.aggregate, "aggregate missmatch" + message);
-                expect(req.firstOutbound).toBe(expReq.firstOutbound, "firstOutbound missmatch" + message);
+                expect(req.column.name, "column missmatch" + message).toBe(columnMapping[expReq.column]);
+                expect(req.entityset, "entityset missmatch" + message).toBe(expReq.entityset);
+                expect(req.aggregate, "aggregate missmatch" + message).toBe(expReq.aggregate);
+                expect(req.firstOutbound, "firstOutbound missmatch" + message).toBe(expReq.firstOutbound);
                 assertRequestObjects(req.objects, expReq.objects, message);
             }
         });
     }
 
     function testNameList (list, expected) {
-        expect(list.length).toBe(expected.length, "length missmatch");
+        expect(list.length, "length missmatch").toBe(expected.length);
         var expectedRaw = expected.map(function (e) {
             return columnMapping[e] ? columnMapping[e] : e;
         })
@@ -1021,7 +996,7 @@ exports.execute = function (options) {
             if (reverseColumnMapping[el.name]) {
                 elReverse = reverseColumnMapping[el.name];
             }
-            expect(expectedRaw).toContain(el.name, el.name + " was not in the expected list" + (elReverse ?  " (the mapped value: " + elReverse + ")" : ""));
+            expect(expectedRaw, el.name + " was not in the expected list" + (elReverse ?  " (the mapped value: " + elReverse + ")" : "")).toContain(el.name);
         });
     };
 

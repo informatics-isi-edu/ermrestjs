@@ -1,6 +1,6 @@
-const utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("testing show_saved_query property of display annotation on catalog,", function () {
 
@@ -22,9 +22,9 @@ exports.execute = function (options) {
             options.ermRest.resolve(uri, {cid: "test"}).then(function (response) {
                 reference = response;
 
-                expect(reference).toEqual(jasmine.any(Object));
+                expect(reference).toEqual(expect.anyNonNullObject());
 
-                expect(reference.display.showSavedQuery).toBeTruthy("display annotation not set properly on catalog");
+                expect(reference.display.showSavedQuery, "display annotation not set properly on catalog").toBeTruthy();
 
                 done();
             }, function (err) {

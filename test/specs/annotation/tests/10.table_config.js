@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("testing user_favorites property of table-config annotation,", function () {
 
@@ -21,9 +21,9 @@ exports.execute = function (options) {
         it("reference should have favoritesPath set to the favorites table defined in the table-config annotation on the table", function (done) {
             options.ermRest.resolve(tableUri, {cid: "test"}).then(function (response) {
                 reference = response;
-                expect(reference).toEqual(jasmine.any(Object));
+                expect(reference).toEqual(expect.anyNonNullObject());
 
-                expect(reference.table.favoritesPath).toBe("/ermrest/catalog/1/entity/table_config:my_favorites", "table-config annotation not set properly on table favorites_path");
+                expect(reference.table.favoritesPath, "table-config annotation not set properly on table favorites_path").toBe("/ermrest/catalog/1/entity/table_config:my_favorites");
 
                 done();
             }, function (err) {
@@ -35,9 +35,9 @@ exports.execute = function (options) {
         it("reference should have favoritesPath set to null with no table-config annotation on the table", function (done) {
             options.ermRest.resolve(tableNoAnnotationUri, {cid: "test"}).then(function (response) {
                 referenceNoTableAnnotation = response;
-                expect(referenceNoTableAnnotation).toEqual(jasmine.any(Object));
+                expect(referenceNoTableAnnotation).toEqual(expect.anyNonNullObject());
 
-                expect(referenceNoTableAnnotation.table.favoritesPath).toBe(null, "default value for favoritesPath not set properly");
+                expect(referenceNoTableAnnotation.table.favoritesPath, "default value for favoritesPath not set properly").toBe(null);
 
                 done();
             }, function (err) {
@@ -49,9 +49,9 @@ exports.execute = function (options) {
         it("reference should have favoritesPath set to null when the table-config annotation is improperly defined on the table", function (done) {
             options.ermRest.resolve(tableMisconfiguredAnnotationUri, {cid: "test"}).then(function (response) {
                 referenceMisconfiguredAnnotation = response;
-                expect(referenceMisconfiguredAnnotation).toEqual(jasmine.any(Object));
+                expect(referenceMisconfiguredAnnotation).toEqual(expect.anyNonNullObject());
 
-                expect(referenceMisconfiguredAnnotation.table.favoritesPath).toBe(null, "misconfigured annotation did not set the value to the default");
+                expect(referenceMisconfiguredAnnotation.table.favoritesPath, "misconfigured annotation did not set the value to the default").toBe(null);
 
                 done();
             }, function (err) {

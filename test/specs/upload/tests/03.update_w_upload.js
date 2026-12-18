@@ -1,8 +1,9 @@
-var uploadUtils = require("../utils.js");
-var utils = require("../../../utils/utilities.js");
+import * as uploadUtils from '@isrd-isi-edu/ermrestjs/test/specs/upload/utils.js';
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
+import childProcess from 'child_process';
 
-exports.execute = function (options) {
-    var exec = require('child_process').execSync;
+export const execute = function (options) {
+    var exec = childProcess.execSync;
 
     describe("updating reference objects, ", function () {
         var catalogId = process.env.DEFAULT_CATALOG,
@@ -188,7 +189,7 @@ exports.execute = function (options) {
                     return reference.update(tuples);
                 }).then(function (response) {
                     response = response.successful;
-                    expect(response._data.length).toBe(1, "Update data set that was returned is not the right length");
+                    expect(response._data.length, "Update data set that was returned is not the right length").toBe(1);
 
                     utils.checkPageValues(response._data, tuples, sortBy);
 
@@ -198,30 +199,30 @@ exports.execute = function (options) {
                     var pageData = response._data[0];
 
                     // file 1
-                    expect(pageData.file1_uri).toBe(updateData.file1_uri, "Entity file1 uri does not match new file1 uri");
-                    expect(pageData.file1_uri).not.toBe(tuple._oldData.file1_uri, "Entity file1 uri matches old file1 uri");
+                    expect(pageData.file1_uri, "Entity file1 uri does not match new file1 uri").toBe(updateData.file1_uri);
+                    expect(pageData.file1_uri, "Entity file1 uri matches old file1 uri").not.toBe(tuple._oldData.file1_uri);
 
-                    expect(pageData.file1_bytes).toBe(updateData.file1_bytes, "Entity file1 bytes does not match new file1 bytes");
-                    expect(pageData.file1_bytes).not.toBe(tuple._oldData.file1_bytes, "Entity file1 bytes matches old file1 bytes");
+                    expect(pageData.file1_bytes, "Entity file1 bytes does not match new file1 bytes").toBe(updateData.file1_bytes);
+                    expect(pageData.file1_bytes, "Entity file1 bytes matches old file1 bytes").not.toBe(tuple._oldData.file1_bytes);
 
-                    expect(pageData.file1_MD5).toBe(updateData.file1_MD5, "Entity file1 md5 does not match new file1 md5");
-                    expect(pageData.file1_MD5).not.toBe(tuple._oldData.file1_MD5, "Entity file1 md5 matches old file1 md5");
+                    expect(pageData.file1_MD5, "Entity file1 md5 does not match new file1 md5").toBe(updateData.file1_MD5);
+                    expect(pageData.file1_MD5, "Entity file1 md5 matches old file1 md5").not.toBe(tuple._oldData.file1_MD5);
 
-                    expect(pageData.file1_name).toBe(updateData.file1_name, "Entity file1 name does not match new file1 name");
-                    expect(pageData.file1_name).not.toBe(tuple._oldData.file1_name, "Entity file1 name matches old file1 name");
+                    expect(pageData.file1_name, "Entity file1 name does not match new file1 name").toBe(updateData.file1_name);
+                    expect(pageData.file1_name, "Entity file1 name matches old file1 name").not.toBe(tuple._oldData.file1_name);
 
                     // file 2
-                    expect(pageData.file2_uri).toBe(updateData.file2_uri, "Entity file2 uri does not match new file2 uri");
-                    expect(pageData.file2_uri).not.toBe(tuple._oldData.file2_uri, "Entity file2 uri matches old file2 uri");
+                    expect(pageData.file2_uri, "Entity file2 uri does not match new file2 uri").toBe(updateData.file2_uri);
+                    expect(pageData.file2_uri, "Entity file2 uri matches old file2 uri").not.toBe(tuple._oldData.file2_uri);
 
-                    expect(pageData.file2_bytes).toBe(updateData.file2_bytes, "Entity file2 bytes does not match new file2 bytes");
-                    expect(pageData.file2_bytes).not.toBe(tuple._oldData.file2_bytes, "Entity file2 bytes matches old file2 bytes");
+                    expect(pageData.file2_bytes, "Entity file2 bytes does not match new file2 bytes").toBe(updateData.file2_bytes);
+                    expect(pageData.file2_bytes, "Entity file2 bytes matches old file2 bytes").not.toBe(tuple._oldData.file2_bytes);
 
-                    expect(pageData.file2_MD5).toBe(updateData.file2_MD5, "Entity file2 md5 does not match new file2 md5");
-                    expect(pageData.file2_MD5).not.toBe(tuple._oldData.file2_MD5, "Entity file2 md5 matches old file2 md5");
+                    expect(pageData.file2_MD5, "Entity file2 md5 does not match new file2 md5").toBe(updateData.file2_MD5);
+                    expect(pageData.file2_MD5, "Entity file2 md5 matches old file2 md5").not.toBe(tuple._oldData.file2_MD5);
 
-                    expect(pageData.file2_name).toBe(updateData.file2_name, "Entity file2 name does not match new file2 name");
-                    expect(pageData.file2_name).not.toBe(tuple._oldData.file2_name, "Entity file2 name matches old file2 name");
+                    expect(pageData.file2_name, "Entity file2 name does not match new file2 name").toBe(updateData.file2_name);
+                    expect(pageData.file2_name, "Entity file2 name matches old file2 name").not.toBe(tuple._oldData.file2_name);
 
                     done();
                 }).catch(function (error) {
@@ -250,7 +251,7 @@ exports.execute = function (options) {
                     return reference.update(tuples);
                 }).then(function (response) {
                     response = response.successful;
-                    expect(response._data.length).toBe(1, "Update data set that was returned is not the right length");
+                    expect(response._data.length, "Update data set that was returned is not the right length").toBe(1);
 
                     utils.checkPageValues(response._data, tuples, sortBy);
 
@@ -258,10 +259,10 @@ exports.execute = function (options) {
                     return reference.read(1);
                 }).then(function (response) {
                     var pageData = response._data[0];
-                    expect(pageData.file1_uri).toBe(null, "Entity file1 uri is not null.");
-                    expect(pageData.file1_bytes).toBe(null, "Entity file1 bytes is not null.");
-                    expect(pageData.file1_MD5).toBe(null, "Entity file1 md5 does is not null.");
-                    expect(pageData.file1_name).toBe(null, "Entity file1 name does is not null.");
+                    expect(pageData.file1_uri, "Entity file1 uri is not null.").toBe(null);
+                    expect(pageData.file1_bytes, "Entity file1 bytes is not null.").toBe(null);
+                    expect(pageData.file1_MD5, "Entity file1 md5 does is not null.").toBe(null);
+                    expect(pageData.file1_name, "Entity file1 name does is not null.").toBe(null);
                     done();
                 }).catch(function (error) {
                     console.dir(error);

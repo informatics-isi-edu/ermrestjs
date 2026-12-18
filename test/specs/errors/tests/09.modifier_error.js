@@ -1,4 +1,4 @@
-exports.execute = function(options) {
+export const execute = function(options) {
 
     describe("errors related to modifiers (sort and page) in url, ", function() {
         var catalogId = process.env.DEFAULT_CATALOG,
@@ -62,21 +62,21 @@ exports.execute = function(options) {
             it("should throw an error for invalid facet filter errors with sort() modifier.", function() {
                 try {
                     options.ermRest.parse(baseUri + "/*::facets::invalidblob@sort()", options.catalog);
-                    expect(false).toBe(true, "invalid facet filter didn't throw any errors.");
+                    expect(false, "invalid facet filter didn't throw any errors.").toBe(true);
                 } catch (e) {
-                    expect(e.status).toEqual(invalidFacetFilterErrorObj.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidFacetFilterErrorObj.message, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidFacetFilterErrorObj.errorData, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidFacetFilterErrorObj.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidFacetFilterErrorObj.message);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidFacetFilterErrorObj.errorData);
                 }
             });
             it("should throw an error for invalid facet filter errors without sort() modifier.", function() {
                 try {
                     options.ermRest.parse(baseUri + "/*::facets::invalidblob", options.catalog);
-                    expect(false).toBe(true, "invalid facet filter without sort() didn't throw any errors.");
+                    expect(false, "invalid facet filter without sort() didn't throw any errors.").toBe(true);
                 } catch (e) {
-                    expect(e.status).toEqual(invalidFacetFilterErrorObj.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidFacetFilterErrorObj.message, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidFacetFilterErrorObj.errorDataWithoutSort, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidFacetFilterErrorObj.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidFacetFilterErrorObj.message);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidFacetFilterErrorObj.errorDataWithoutSort);
                 }
             });
         });
@@ -85,22 +85,22 @@ exports.execute = function(options) {
             it("it should throw an error for invalid pageing criteria.", function() {
                 try {
                     options.ermRest.parse(baseUri + "/id=269@after()", options.catalog);
-                    expect(false).toBe(true, "invalid paging Criteria didn't throw any errors.");
+                    expect(false, "invalid paging Criteria didn't throw any errors.").toBe(true);
                 } catch (e) {
-                    expect(e.status).toEqual(invalidPageConditionErrorObjWOSort.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidPageConditionErrorObjWOSort.messageWithCondition, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidPageConditionErrorObjWOSort.errorData, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidPageConditionErrorObjWOSort.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidPageConditionErrorObjWOSort.messageWithCondition);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidPageConditionErrorObjWOSort.errorData);
                 }
             });
 
             it("it should throw an error for invalid pageing criteria with both after() and before().", function() {
                 try {
                     options.ermRest.parse(baseUri + "/id=269@after(3)@before(7)", options.catalog);
-                    expect(false).toBe(true, "invalid paging Criteria didn't throw any errors.");
+                    expect(false, "invalid paging Criteria didn't throw any errors.").toBe(true);
                 } catch (e) {
-                    expect(e.status).toEqual(invalidPageConditionErrorObjWOSort.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidPageConditionErrorObjWOSort.messageWithConditions, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidPageConditionErrorObjWOSort.errorData, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidPageConditionErrorObjWOSort.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidPageConditionErrorObjWOSort.messageWithConditions);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidPageConditionErrorObjWOSort.errorData);
                 }
             });
 
@@ -111,9 +111,9 @@ exports.execute = function(options) {
                     done.fail("expected read to throw error");
                 }).catch(function(e) {
                     console.log(e);
-                    expect(e.status).toEqual(invalidPageConditionErrorObjWSort.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidPageConditionErrorObjWSort.invalidAfterMessage, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidPageConditionErrorObjWSort.errorData, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidPageConditionErrorObjWSort.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidPageConditionErrorObjWSort.invalidAfterMessage);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidPageConditionErrorObjWSort.errorData);
                     done();
                 });
             });
@@ -124,9 +124,9 @@ exports.execute = function(options) {
                 }).then(function () {
                     done.fail("expected read to throw error");
                 }).catch(function(e) {
-                    expect(e.status).toEqual(invalidPageConditionErrorObjWSort.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidPageConditionErrorObjWSort.invalidBeforeMessage, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidPageConditionErrorObjWSort.errorData, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidPageConditionErrorObjWSort.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidPageConditionErrorObjWSort.invalidBeforeMessage);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidPageConditionErrorObjWSort.errorData);
                     done();
                 });
             });
@@ -136,22 +136,22 @@ exports.execute = function(options) {
             it("it should throw an error for invalid filter.", function() {
                 try {
                     options.ermRest.parse(baseUri + "/id::gt:269", options.catalog);
-                    expect(false).toBe(true, "invalid filter didn't throw any errors.");
+                    expect(false, "invalid filter didn't throw any errors.").toBe(true);
                 } catch (e) {
-                    expect(e.status).toEqual(invalidFilterOperatorErrorObj.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidFilterOperatorErrorObj.message, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidFilterOperatorErrorObj.errorData, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidFilterOperatorErrorObj.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidFilterOperatorErrorObj.message);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidFilterOperatorErrorObj.errorData);
                 }
             });
 
             it("it should throw an error for invalid filter with sort() modifier.", function() {
                 try {
                     options.ermRest.parse(baseUri + "/id::gt:269@sort()", options.catalog);
-                    expect(false).toBe(true, "invalid filter with sort() modifier didn't throw any errors.");
+                    expect(false, "invalid filter with sort() modifier didn't throw any errors.").toBe(true);
                 } catch (e) {
-                    expect(e.status).toEqual(invalidFilterOperatorErrorObj.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidFilterOperatorErrorObj.messageWithSort, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidFilterOperatorErrorObj.errorDataWithSort, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidFilterOperatorErrorObj.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidFilterOperatorErrorObj.messageWithSort);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidFilterOperatorErrorObj.errorDataWithSort);
                 }
             });
         });
@@ -164,9 +164,9 @@ exports.execute = function(options) {
                 }).then(function () {
                     done.fail("expected read to throw error");
                 }).catch(function(e) {
-                    expect(e.status).toEqual(invalidSortCriteriaErrorObj.status, "Error status did not match");
-                    expect(e.message).toEqual(invalidSortCriteriaErrorObj.message, "Error message did not match");
-                    expect(e.errorData).toEqual(invalidSortCriteriaErrorObj.errorData, "errorData attribute did not match");
+                    expect(e.status, "Error status did not match").toEqual(invalidSortCriteriaErrorObj.status);
+                    expect(e.message, "Error message did not match").toEqual(invalidSortCriteriaErrorObj.message);
+                    expect(e.errorData, "errorData attribute did not match").toEqual(invalidSortCriteriaErrorObj.errorData);
                     done();
                 });
             });

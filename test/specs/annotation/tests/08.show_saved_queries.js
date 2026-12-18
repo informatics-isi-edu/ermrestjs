@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("testing show_saved_query property of display annotation,", function () {
 
@@ -18,9 +18,9 @@ exports.execute = function (options) {
         it("should have show_saved_query set to true with display annotation on the table (overrides schema annotation set to false)", function (done) {
             options.ermRest.resolve(tableUri, {cid: "test"}).then(function (response) {
                 reference = response;
-                expect(reference).toEqual(jasmine.any(Object));
+                expect(reference).toEqual(expect.anyNonNullObject());
 
-                expect(reference.display.showSavedQuery).toBeTruthy("display annotation not set properly on table hide_queries");
+                expect(reference.display.showSavedQuery, "display annotation not set properly on table hide_queries").toBeTruthy();
 
                 done();
             }, function (err) {
@@ -32,9 +32,9 @@ exports.execute = function (options) {
         it("should have show_saved_query set to false with display annotation on the schema (overrides catalog annotation set to true)", function (done) {
             options.ermRest.resolve(tableNoAnnotationUri, {cid: "test"}).then(function (response) {
                 referenceNoTableAnnotation = response;
-                expect(referenceNoTableAnnotation).toEqual(jasmine.any(Object));
+                expect(referenceNoTableAnnotation).toEqual(expect.anyNonNullObject());
 
-                expect(referenceNoTableAnnotation.display.showSavedQuery).toBeFalsy("display annotation not set properly on schema show_saved_queries");
+                expect(referenceNoTableAnnotation.display.showSavedQuery, "display annotation not set properly on schema show_saved_queries").toBeFalsy();
 
                 done();
             }, function (err) {

@@ -33,6 +33,8 @@ class SpecOrderSequencer extends BaseSequencer {
 }
 
 export default defineConfig({
+  // the same alias as vite.config.mts and tsconfig.json, so tests import with it instead of relative paths
+  resolve: { alias: { '@isrd-isi-edu/ermrestjs': import.meta.dirname } },
   test: {
     globals: true,
     // a watch rerun would import the schemas again into the same catalog

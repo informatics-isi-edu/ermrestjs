@@ -1,8 +1,8 @@
-var utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var floatRegexPrefix;
-exports.execute = function (options) {
+export const execute = function (options) {
 
     var chaiseURL = "https://example.org/chaise";
     var recordURL = chaiseURL + "/record";
@@ -79,17 +79,17 @@ exports.execute = function (options) {
 
             it('search() using a single term. ', function(done) {
                 reference2 = reference1.search("hanks");
-                expect(reference2.location.searchTerm).toBe("hanks", "searchTerm missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("hanks");
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object), "page is not an object");
+                    expect(page, "page is not an object").toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
-                    expect(tuples.length).toBe(2, "tuple length missmatch");
+                    expect(tuples.length, "tuple length missmatch").toBe(2);
                     for(var i = 0; i < tuples.length; i++) {
-                        expect(tuples[i]._data["name x"]).toMatch("Hanks", "name x missmatch for tuple " + i);
+                        expect(tuples[i]._data["name x"], "name x missmatch for tuple " + i).toMatch("Hanks");
                     }
 
                     done();
@@ -101,16 +101,16 @@ exports.execute = function (options) {
 
             it('clear search. ', function(done) {
                 reference2 = reference1.search();
-                expect(reference2.location.searchTerm).toBeNull("searchTerm missmatch.");
-                expect(reference2.location.facets).not.toBeDefined("facets missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBeNull();
+                expect(reference2.location.facets, "facets missmatch.").not.toBeDefined();
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object), "page is not an object.");
+                    expect(page, "page is not an object.").toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
-                    expect(tuples.length).toBe(20, "tuple length missmatch.");
+                    expect(tuples.length, "tuple length missmatch.").toBe(20);
 
                     done();
                 }, function (err) {
@@ -121,23 +121,22 @@ exports.execute = function (options) {
 
             it('search() using conjunction of words. ', function(done) {
                 reference2 = reference1.search("\"hanks\" 111111");
-                expect(reference2.location.searchTerm).toBe("\"hanks\" 111111", "searchTerm missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\"hanks\" 111111");
                 var encodedNumber = options.ermRest.fixedEncodeURIComponent(intRegexPrefix + "111111" + intRegexSuffix);
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    useQuantifiedSyntax ? `${path}*::ciregexp::all(hanks,${encodedNumber})` : `${path}*::ciregexp::hanks&*::ciregexp::${encodedNumber}`,
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    useQuantifiedSyntax ? `${path}*::ciregexp::all(hanks,${encodedNumber})` : `${path}*::ciregexp::hanks&*::ciregexp::${encodedNumber}`
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(1);
                     for(var i = 0; i < tuples.length; i++) {
-                        expect(tuples[i]._data["name x"]).toMatch("Hanks", "name x missmatch for tuple " + i);
-                        expect(tuples[i]._data["id x"]).toMatch("111111", "id x missmatch for tuple " + i);
+                        expect(tuples[i]._data["name x"], "name x missmatch for tuple " + i).toMatch("Hanks");
+                        expect(tuples[i]._data["id x"], "id x missmatch for tuple " + i).toMatch("111111");
                     }
 
                     done();
@@ -153,21 +152,20 @@ exports.execute = function (options) {
                 // rows with `name x` == "int" are notating that the int value is what is being tested for
                 searchTerm = "11111";
                 reference2 = reference1.search(searchTerm);
-                expect(reference2.location.searchTerm).toBe(searchTerm, "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(intRegexPrefix + searchTerm + intRegexSuffix),
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe(searchTerm);
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(intRegexPrefix + searchTerm + intRegexSuffix)
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
-                    expect(tuples.length).toBe(16, "length missmatch");
+                    expect(tuples.length, "length missmatch").toBe(16);
                     for(var i = 0; i < tuples.length; i++) {
-                        expect(matchInAnyColumn(tuples[i], searchTerm)).toBeTruthy("didn't match the columns for tuple " + i);
+                        expect(matchInAnyColumn(tuples[i], searchTerm), "didn't match the columns for tuple " + i).toBeTruthy();
                     }
 
                     done();
@@ -182,17 +180,16 @@ exports.execute = function (options) {
                 // `id x` == 35-38, should all match;  39 and 40 are negative cases
                 searchTerm = "11.1";
                 reference2 = reference1.search(searchTerm);
-                expect(reference2.location.searchTerm).toBe(searchTerm, "searchTerm missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe(searchTerm);
                 // Can't use searchTerm in the encode function because the term has to be regular expression encoded first, '\' is the regex escape character
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(floatRegexPrefix + "11\\.1"),
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(floatRegexPrefix + "11\\.1")
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(4);
@@ -213,17 +210,16 @@ exports.execute = function (options) {
                 // this is similar to the previous case that tests `11.1` and should match those positive cases as well
                 searchTerm = "11.";
                 reference2 = reference1.search(searchTerm);
-                expect(reference2.location.searchTerm).toBe(searchTerm, "searchTerm missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe(searchTerm);
                 // Can't use searchTerm in the encode function because the term has to be regular expression encoded first, '\' is the regex escape character
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(floatRegexPrefix + "11\\."),
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(floatRegexPrefix + "11\\.")
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(8);
@@ -243,17 +239,16 @@ exports.execute = function (options) {
                 // `id x` == 47-50 should all match; 51 and 52 are negative cases
                 searchTerm = ".1";
                 reference2 = reference1.search(searchTerm);
-                expect(reference2.location.searchTerm).toBe(searchTerm, "searchTerm missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe(searchTerm);
                 // Can't use searchTerm in the encode function because the term has to be regular expression encoded first, '\' is the regex escape character
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(floatRegexPrefix + "\\.1"),
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::" + options.ermRest.fixedEncodeURIComponent(floatRegexPrefix + "\\.1")
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(4);
@@ -275,16 +270,15 @@ exports.execute = function (options) {
 
             it("with a full set of quotation marks.", function(done) {
                 reference2 = reference1.search("\"harold\"");
-                expect(reference2.location.searchTerm).toBe("\"harold\"", "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::harold",
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\"harold\"");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::harold"
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(2);
@@ -301,16 +295,15 @@ exports.execute = function (options) {
 
             it("with quoted whitespace around the search term.", function(done) {
                 reference2 = reference1.search("\" william \"");
-                expect(reference2.location.searchTerm).toBe("\" william \"", "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::%20william%20",
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\" william \"");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::%20william%20"
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(1);
@@ -327,16 +320,15 @@ exports.execute = function (options) {
 
             it("with two words in 1 quoted term.", function(done) {
                 reference2 = reference1.search("\"wallace VIIII\"");
-                expect(reference2.location.searchTerm).toBe("\"wallace VIIII\"", "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::wallace%20VIIII",
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\"wallace VIIII\"");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::wallace%20VIIII"
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(1);
@@ -353,16 +345,15 @@ exports.execute = function (options) {
 
             it("with multiple quoted terms split by a space.", function(done) {
                 reference2 = reference1.search("\"wallace\" \"VIIII\"");
-                expect(reference2.location.searchTerm).toBe("\"wallace\" \"VIIII\"", "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    useQuantifiedSyntax ? `${path}*::ciregexp::all(wallace,VIIII)` : `${path}*::ciregexp::wallace&*::ciregexp::VIIII`,
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\"wallace\" \"VIIII\"");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    useQuantifiedSyntax ? `${path}*::ciregexp::all(wallace,VIIII)` : `${path}*::ciregexp::wallace&*::ciregexp::VIIII`
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(1);
@@ -381,21 +372,20 @@ exports.execute = function (options) {
                 // searching for integer values converts them into a regular expressio
                 // also testing that we're ignoring empty search terms
                 reference2 = reference1.search("\"william\" \"\" \"171717\"");
-                expect(reference2.location.searchTerm).toBe("\"william\" \"\" \"171717\"", "searchTerm missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\"william\" \"\" \"171717\"");
                 var encodedNumber = options.ermRest.fixedEncodeURIComponent(intRegexPrefix + "171717" + intRegexSuffix);
-                expect(reference2.location.ermrestCompactPath).toBe(
-                     useQuantifiedSyntax ? `${path}*::ciregexp::all(william,${encodedNumber})` : `${path}*::ciregexp::william&*::ciregexp::${encodedNumber}`,
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                     useQuantifiedSyntax ? `${path}*::ciregexp::all(william,${encodedNumber})` : `${path}*::ciregexp::william&*::ciregexp::${encodedNumber}`
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
-                    expect(tuples.length).toBe(1, "length missmatch.");
-                    expect(tuples[0]._data["name x"]).toEqual("Steven William Jones", "name x missmatch");
+                    expect(tuples.length, "length missmatch.").toBe(1);
+                    expect(tuples[0]._data["name x"], "name x missmatch").toEqual("Steven William Jones");
 
                     done();
                 }, function (err) {
@@ -407,14 +397,13 @@ exports.execute = function (options) {
             it("with multiple quoted terms split by a '|'.", function(done) {
                 reference2 = reference1.search("\"wallace|VIIII\"");
                 expect(reference2.location.searchTerm).toBe("\"wallace|VIIII\"");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::wallace%7CVIIII",
-                    "ermrestCompactPath missmatch.");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::wallace%7CVIIII");
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(2);
@@ -431,16 +420,15 @@ exports.execute = function (options) {
 
             it("without an ending quote.", function(done) {
                 reference2 = reference1.search("\"harold");
-                expect(reference2.location.searchTerm).toBe("\"harold", "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::harold",
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\"harold");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::harold"
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(2);
@@ -457,16 +445,15 @@ exports.execute = function (options) {
 
             it ("without a starting quote", function (done) {
                 reference2 = reference1.search("harold\"");
-                expect(reference2.location.searchTerm).toBe("harold\"", "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe(
-                    path + "*::ciregexp::harold",
-                    "ermrestCompactPath missmatch."
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("harold\"");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    path + "*::ciregexp::harold"
                 );
 
                 reference2.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     tuples = page.tuples;
                     expect(tuples.length).toBe(2);
@@ -483,8 +470,8 @@ exports.execute = function (options) {
 
             it ("with empty quote", function () {
                 reference2 = reference1.search("\"\"");
-                expect(reference2.location.searchTerm).toBe("\"\"", "searchTerm missmatch.");
-                expect(reference2.location.ermrestCompactPath).toBe('M:=search_schema:search%20parser',"ermrestCompactPath missmatch.");
+                expect(reference2.location.searchTerm, "searchTerm missmatch.").toBe("\"\"");
+                expect(reference2.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe('M:=search_schema:search%20parser');
             });
         });
 
@@ -507,11 +494,10 @@ exports.execute = function (options) {
             })
 
             it('location should have correct search parameters ', function() {
-                expect(reference3.location.searchTerm).toBe("hanks 111111", "searchTerm missmatch.");
+                expect(reference3.location.searchTerm, "searchTerm missmatch.").toBe("hanks 111111");
                 var encodedNumber = options.ermRest.fixedEncodeURIComponent(intRegexPrefix + "111111" + intRegexSuffix);
-                expect(reference3.location.ermrestCompactPath).toBe(
-                    useQuantifiedSyntax ? `${path}*::ciregexp::all(hanks,${encodedNumber})` : `${path}*::ciregexp::hanks&*::ciregexp::${encodedNumber}`,
-                    "ermrestCompactPath missmatch."
+                expect(reference3.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                    useQuantifiedSyntax ? `${path}*::ciregexp::all(hanks,${encodedNumber})` : `${path}*::ciregexp::hanks&*::ciregexp::${encodedNumber}`
                 );
             });
 
@@ -519,7 +505,7 @@ exports.execute = function (options) {
                 reference3.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -546,7 +532,7 @@ exports.execute = function (options) {
                 reference4.read(limit).then(function (response) {
                     page = response;
 
-                    expect(page).toEqual(jasmine.any(Object));
+                    expect(page).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -617,37 +603,36 @@ exports.execute = function (options) {
 
         var testCustomSearchAPIs = function (ref, expectedColumnNames, expectedColumnDisplaynames) {
             if (expectedColumnNames === false) {
-                expect(ref.table.searchSourceDefinition).toBe(false, "searchSourceDefinition missmatch.");
+                expect(ref.table.searchSourceDefinition, "searchSourceDefinition missmatch.").toBe(false);
                 if (ref.searchColumns && Array.isArray(ref.searchColumns)) {
                     // to ensure it's producing a proper mesasge in the console
-                    expect(ref.searchColumns.length).toBe(-1, "searchColumns missmatch.");
+                    expect(ref.searchColumns.length, "searchColumns missmatch.").toBe(-1);
                 } else {
-                    expect(ref.searchColumns).toBe(false, "searchColumns missmatch.");
+                    expect(ref.searchColumns, "searchColumns missmatch.").toBe(false);
                 }
             } else {
                 var searchDef = ref.table.searchSourceDefinition.columns;
-                expect(searchDef.length).toBe(expectedColumnNames.length, "def length missmatch");
+                expect(searchDef.length, "def length missmatch").toBe(expectedColumnNames.length);
                 expect(searchDef.map(function (sd) {
                     return sd.column.name;
-                })).toEqual(expectedColumnNames, "name missmatch");
+                }), "name missmatch").toEqual(expectedColumnNames);
 
                 var searchColumns = ref.searchColumns;
-                expect(searchColumns.length).toBe(expectedColumnDisplaynames.length, "columns length missmatch");
+                expect(searchColumns.length, "columns length missmatch").toBe(expectedColumnDisplaynames.length);
                 expect(searchColumns.map(function (sd) {
                     return sd.displayname.value;
-                })).toEqual(expectedColumnDisplaynames, "name missmatch");
+                }), "name missmatch").toEqual(expectedColumnDisplaynames);
             }
         }
 
         var testCustomSearchReference = function (ref, compactPath, result, done) {
-            expect(ref.location.searchTerm).toBe(searchTerm, "searchTerm missmatch.");
-            expect(ref.location.ermrestCompactPath).toBe(
-                compactPath,
-                "ermrestCompactPath missmatch."
+            expect(ref.location.searchTerm, "searchTerm missmatch.").toBe(searchTerm);
+            expect(ref.location.ermrestCompactPath, "ermrestCompactPath missmatch.").toBe(
+                compactPath
             );
 
             ref.read(5).then(function (page) {
-                expect(page.length).toBe(result.length, "length missmatch");
+                expect(page.length, "length missmatch").toBe(result.length);
                 expect(page.tuples.map(function (t) {
                     return t.data['id'];
                 })).toEqual(result)
@@ -845,15 +830,15 @@ exports.execute = function (options) {
                         "name::ciregexp::term;second_name::ciregexp::term/$M",
                         "RID;M:=array_d(M:*),F1:=M_P1:name@sort(RID)"
                     ].join("/")
-                    expect(readPathRef.readPath).toEqual(readPath, "readPath missmatch");
+                    expect(readPathRef.readPath, "readPath missmatch").toEqual(readPath);
 
                     return readPathRef.read(5)
                 }).then(function (page) {
-                    expect(page.length).toBe(2, "page length missmatch");
+                    expect(page.length, "page length missmatch").toBe(2);
 
                     var tuples = page.tuples;
-                    expect(tuples[0].data.id).toBe("02", "id raw value missmatch");
-                    expect(tuples[1].data.id).toBe("03", "id raw value missmatch");
+                    expect(tuples[0].data.id, "id raw value missmatch").toBe("02");
+                    expect(tuples[1].data.id, "id raw value missmatch").toBe("03");
 
                     done();
                 }).catch(function (err) {
@@ -878,17 +863,17 @@ exports.execute = function (options) {
                         "name::ciregexp::term;second_name::ciregexp::term/$M",
                         "$M_P1/name=name%202%20with%20term/$M/RID;M:=array_d(M:*),F1:=M_P1:name@sort(RID)"
                     ].join("/");
-                    expect(readPathRef.readPath).toEqual(readPath, "readPath missmatch");
+                    expect(readPathRef.readPath, "readPath missmatch").toEqual(readPath);
 
                     return readPathRef.read(5)
                 }).then(function (page) {
-                    expect(page.length).toBe(1, "page length missmatch");
+                    expect(page.length, "page length missmatch").toBe(1);
 
                     var tuples = page.tuples;
-                    expect(tuples[0].data.id).toBe("02", "id raw value missmatch");
+                    expect(tuples[0].data.id, "id raw value missmatch").toBe("02");
 
                     var expectedValues = ['02', 'name 2 with term'];
-                    expect(tuples[0].values).toEqual(jasmine.arrayContaining(expectedValues), "values missmatch");
+                    expect(tuples[0].values, "values missmatch").toEqual(expect.strictArrayContaining(expectedValues));
 
                     done();
                 }).catch(function (err) {

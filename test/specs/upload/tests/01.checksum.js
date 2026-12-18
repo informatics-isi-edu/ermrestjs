@@ -1,7 +1,8 @@
-var uploadUtils = require('../utils.js');
+import * as uploadUtils from '@isrd-isi-edu/ermrestjs/test/specs/upload/utils.js';
+import childProcess from 'child_process';
 
-exports.execute = function (options) {
-  var exec = require('child_process').execSync;
+export const execute = function (options) {
+  var exec = childProcess.execSync;
 
   describe('For Checking upload object creation and checksum calculation works, ', function () {
     var schemaName = 'upload',
@@ -168,9 +169,9 @@ exports.execute = function (options) {
           it('should have the checksum properly defined.', function () {
             var checksum = uploadObj.hash;
 
-            expect(checksum.file).toEqual(uploadObj.file, 'file is incorrect');
-            expect(checksum.md5_hex).toBe(file.hash, 'md5 hex is incorrect');
-            expect(checksum.md5_base64).toBe(file.hash_64, 'md5 base64 is incorrect');
+            expect(checksum.file, 'file is incorrect').toEqual(uploadObj.file);
+            expect(checksum.md5_hex, 'md5 hex is incorrect').toBe(file.hash);
+            expect(checksum.md5_base64, 'md5 base64 is incorrect').toBe(file.hash_64);
           });
         });
       })(f);
@@ -294,9 +295,9 @@ exports.execute = function (options) {
     it('should have the checksum properly defined.', function () {
       var checksum = uploadObj.hash;
 
-      expect(checksum.file).toEqual(uploadObj.file, 'file is incorrect');
-      expect(checksum.md5_hex).toBe(file.hash, 'md5 hex is incorrect');
-      expect(checksum.md5_base64).toBe(file.hash_64, 'md5 base64 is incorrect');
+      expect(checksum.file, 'file is incorrect').toEqual(uploadObj.file);
+      expect(checksum.md5_hex, 'md5 hex is incorrect').toBe(file.hash);
+      expect(checksum.md5_base64, 'md5 base64 is incorrect').toBe(file.hash_64);
     });
   });
 

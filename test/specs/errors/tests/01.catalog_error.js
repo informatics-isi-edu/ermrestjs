@@ -1,7 +1,7 @@
-var nock = require('nock');
-var httpError = require('../helpers/http_error.js');
+import nock from 'nock';
+import * as httpError from '@isrd-isi-edu/ermrestjs/test/specs/errors/helpers/http_error.js';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('For determining Catalog exceptions, ', function () {
     var id = '123123123',
       server,
@@ -25,9 +25,9 @@ exports.execute = function (options) {
               done.fail('Success cb reached');
             },
             function (err) {
-              expect(err instanceof ermRest[error.type]).toBeTruthy('Error is type: ' + err.constructor.name + ' , when it should be: ' + error.type);
-              expect(err instanceof ermRest.ERMrestError).toBe(true, 'not an ERMrestError instance');
-              expect(err.status).toBe(error.status, 'status missmatch');
+              expect(err instanceof ermRest[error.type], 'Error is type: ' + err.constructor.name + ' , when it should be: ' + error.type).toBeTruthy();
+              expect(err instanceof ermRest.ERMrestError, 'not an ERMrestError instance').toBe(true);
+              expect(err.status, 'status missmatch').toBe(error.status);
               done();
             },
           )

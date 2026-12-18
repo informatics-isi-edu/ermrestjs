@@ -1,7 +1,7 @@
-var nock = require('nock');
-var httpError = require('../helpers/http_error.js');
+import nock from 'nock';
+import * as httpError from '@isrd-isi-edu/ermrestjs/test/specs/errors/helpers/http_error.js';
 
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe('For determining Schema exceptions, ', function () {
         var ermRest, catalog, id = "3423423", schema;

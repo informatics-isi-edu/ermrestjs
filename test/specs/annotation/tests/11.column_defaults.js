@@ -1,4 +1,4 @@
-const utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * The following is how the annotations are defined and the expected result.
@@ -72,7 +72,7 @@ const utils = require("../../../utils/utilities.js");
  *              with display
  *                result: column-display on schema, display on itself
  */
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('column-defaults annotations,', function () {
 
     const schemaName = 'column_defaults_schema';
@@ -364,10 +364,10 @@ exports.execute = function (options) {
             const columnAnnots = expectedAnnotations[tableName][columnName];
             const message = `table=${tableName}, col=${columnName}`;
 
-            expect(annots.length()).toEqual(Object.keys(columnAnnots).length, `length missmatch. ${message}`);
+            expect(annots.length(), `length missmatch. ${message}`).toEqual(Object.keys(columnAnnots).length);
             annots.names().forEach((k) => {
-              expect(k in columnAnnots).toEqual(true, `annotation missing. ${message}, key='${k}'`);
-              expect(annots.get(k).content).toEqual(columnAnnots[k], `annotation value missmatch. ${message}, key='${k}'`);
+              expect(k in columnAnnots, `annotation missing. ${message}, key='${k}'`).toEqual(true);
+              expect(annots.get(k).content, `annotation value missmatch. ${message}, key='${k}'`).toEqual(columnAnnots[k]);
             });
           });
         });

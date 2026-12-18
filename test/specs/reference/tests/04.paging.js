@@ -1,8 +1,8 @@
-var utils = require('./../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var tuples;
-exports.execute = function (options) {
+export const execute = function (options) {
 
     // Test Cases:
     //   1. Sorting not specified, shortest key used
@@ -45,7 +45,7 @@ exports.execute = function (options) {
                 options.ermRest.resolve(uri, {cid: "test"}).then(function (response) {
                     reference1 = response;
 
-                    expect(reference1).toEqual(jasmine.any(Object));
+                    expect(reference1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -58,7 +58,7 @@ exports.execute = function (options) {
                 reference1.read(limit).then(function (response) {
                     page1 = response;
 
-                    expect(page1).toEqual(jasmine.any(Object));
+                    expect(page1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -87,14 +87,14 @@ exports.execute = function (options) {
 
                 it('next should return a Reference object that is defined.', function() {
                     reference2 = page1.next;
-                    expect(reference2).toEqual(jasmine.any(Object));
+                    expect(reference2).toEqual(expect.anyNonNullObject());
                 });
 
                 it('read should return a Page object that is defined.', function(done) {
                     reference2.read(limit).then(function (response) {
                         page2 = response;
 
-                        expect(page2).toEqual(jasmine.any(Object));
+                        expect(page2).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -134,14 +134,14 @@ exports.execute = function (options) {
 
                 it('previous should return a Reference object that is defined.', function() {
                     reference3 = page2.previous;
-                    expect(reference3).toEqual(jasmine.any(Object));
+                    expect(reference3).toEqual(expect.anyNonNullObject());
                 });
 
                 it('read should return a Page object that is defined.', function(done) {
                     reference3.read(limit).then(function (response) {
                         page3 = response;
 
-                        expect(page3).toEqual(jasmine.any(Object));
+                        expect(page3).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -176,7 +176,7 @@ exports.execute = function (options) {
                     options.ermRest.resolve(uri, {cid: "test"}).then(function (response) {
                         reference5 = response;
 
-                        expect(reference5).toEqual(jasmine.any(Object));
+                        expect(reference5).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -187,7 +187,7 @@ exports.execute = function (options) {
 
                 it("read with an increased limit and dontCorrectPage should return a Page object that is defined and honors the paging.", function(done) {
                     reference5.read(15, {}, false, true).then(function (response) {
-                        expect(response).toEqual(jasmine.any(Object));
+                        expect(response).toEqual(expect.anyNonNullObject());
                         expect(response.tuples.length).toBe(11);
                         done();
                     }, function (err) {
@@ -203,12 +203,12 @@ exports.execute = function (options) {
                     reference5.read(increasedLimit).then(function (response) {
                         increasedLimitPage = response;
 
-                        expect(increasedLimitPage).toEqual(jasmine.any(Object), "invalid page object");
-                        expect(increasedLimitPage.length).toBe(increasedLimit, "length missmatch")
-                        expect(increasedLimitPage.tuples.length).toBe(increasedLimit, "tuples length missmatch");
+                        expect(increasedLimitPage, "invalid page object").toEqual(expect.anyNonNullObject());
+                        expect(increasedLimitPage.length, "length missmatch").toBe(increasedLimit)
+                        expect(increasedLimitPage.tuples.length, "tuples length missmatch").toBe(increasedLimit);
 
                         increasedLimitPreviousReference = increasedLimitPage.previous;
-                        expect(increasedLimitPreviousReference).toBe(null, "previous missmatch");
+                        expect(increasedLimitPreviousReference, "previous missmatch").toBe(null);
 
                         done();
                     }, function (err) {
@@ -224,12 +224,12 @@ exports.execute = function (options) {
                     reference5.read(decreasedLimit).then(function (response) {
                         decreasedLimitPage = response;
 
-                        expect(decreasedLimitPage).toEqual(jasmine.any(Object), "invalid page object");
-                        expect(decreasedLimitPage.length).toBe(decreasedLimit, "length missmatch");
-                        expect(decreasedLimitPage.tuples.length).toBe(decreasedLimit, "tuples length missmatch");
+                        expect(decreasedLimitPage, "invalid page object").toEqual(expect.anyNonNullObject());
+                        expect(decreasedLimitPage.length, "length missmatch").toBe(decreasedLimit);
+                        expect(decreasedLimitPage.tuples.length, "tuples length missmatch").toBe(decreasedLimit);
 
                         decreasedLimitPreviousReference = decreasedLimitPage.previous;
-                        expect(decreasedLimitPreviousReference).toBe(null, "previous missmatch");
+                        expect(decreasedLimitPreviousReference, "previous missmatch").toBe(null);
 
                         done();
                     }, function (err) {
@@ -263,7 +263,7 @@ exports.execute = function (options) {
                 options.ermRest.resolve(uri, {cid: "test"}).then(function (response) {
                     reference1 = response;
 
-                    expect(reference1).toEqual(jasmine.any(Object));
+                    expect(reference1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -276,7 +276,7 @@ exports.execute = function (options) {
                 reference1.read(limit).then(function (response) {
                     page1 = response;
 
-                    expect(page1).toEqual(jasmine.any(Object));
+                    expect(page1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -305,7 +305,7 @@ exports.execute = function (options) {
 
                 it('next should return a Reference object that is defined.', function() {
                     reference2 = page1.next;
-                    expect(reference2).toEqual(jasmine.any(Object));
+                    expect(reference2).toEqual(expect.anyNonNullObject());
 
                 });
 
@@ -313,7 +313,7 @@ exports.execute = function (options) {
                     reference2.read(limit).then(function (response) {
                         page2 = response;
 
-                        expect(page2).toEqual(jasmine.any(Object));
+                        expect(page2).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -353,7 +353,7 @@ exports.execute = function (options) {
 
                 it('previous should return a Reference object that is defined.', function() {
                     reference3 = page2.previous;
-                    expect(reference3).toEqual(jasmine.any(Object));
+                    expect(reference3).toEqual(expect.anyNonNullObject());
 
                 });
 
@@ -361,7 +361,7 @@ exports.execute = function (options) {
                     reference3.read(limit).then(function (response) {
                         page3 = response;
 
-                        expect(page3).toEqual(jasmine.any(Object));
+                        expect(page3).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -410,7 +410,7 @@ exports.execute = function (options) {
                 options.ermRest.resolve(uri, {cid: "test"}).then(function (response) {
                     reference1 = response;
 
-                    expect(reference1).toEqual(jasmine.any(Object));
+                    expect(reference1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -423,7 +423,7 @@ exports.execute = function (options) {
                 reference1.read(limit).then(function (response) {
                     page1 = response;
 
-                    expect(page1).toEqual(jasmine.any(Object));
+                    expect(page1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -452,7 +452,7 @@ exports.execute = function (options) {
 
                 it('next should return a Reference object that is defined.', function() {
                     reference2 = page1.next;
-                    expect(reference2).toEqual(jasmine.any(Object));
+                    expect(reference2).toEqual(expect.anyNonNullObject());
 
                 });
 
@@ -460,7 +460,7 @@ exports.execute = function (options) {
                     reference2.read(limit).then(function (response) {
                         page2 = response;
 
-                        expect(page2).toEqual(jasmine.any(Object));
+                        expect(page2).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -500,7 +500,7 @@ exports.execute = function (options) {
 
                 it('previous should return a Reference object that is defined.', function() {
                     reference3 = page2.previous;
-                    expect(reference3).toEqual(jasmine.any(Object));
+                    expect(reference3).toEqual(expect.anyNonNullObject());
 
                 });
 
@@ -508,7 +508,7 @@ exports.execute = function (options) {
                     reference3.read(limit).then(function (response) {
                         page3 = response;
 
-                        expect(page3).toEqual(jasmine.any(Object));
+                        expect(page3).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -557,7 +557,7 @@ exports.execute = function (options) {
                 options.ermRest.resolve(uri, {cid: "test"}).then(function (response) {
                     reference1 = response;
 
-                    expect(reference1).toEqual(jasmine.any(Object));
+                    expect(reference1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -570,7 +570,7 @@ exports.execute = function (options) {
                 reference1.read(limit).then(function (response) {
                     page1 = response;
 
-                    expect(page1).toEqual(jasmine.any(Object));
+                    expect(page1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -598,14 +598,14 @@ exports.execute = function (options) {
             describe("Next with more data ", function () {
                 it('should return a Reference object that is defined.', function () {
                     reference2 = page1.next;
-                    expect(reference2).toEqual(jasmine.any(Object));
+                    expect(reference2).toEqual(expect.anyNonNullObject());
                 });
 
                 it('read should return a Page object that is defined.', function(done) {
                     reference2.read(limit).then(function (response) {
                         page2 = response;
 
-                        expect(page2).toEqual(jasmine.any(Object));
+                        expect(page2).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -635,7 +635,7 @@ exports.execute = function (options) {
 
                 it('previous should return a Reference object that is defined.', function() {
                     reference3 = page2.previous;
-                    expect(reference3).toEqual(jasmine.any(Object));
+                    expect(reference3).toEqual(expect.anyNonNullObject());
 
                 });
 
@@ -643,7 +643,7 @@ exports.execute = function (options) {
                     reference3.read(limit).then(function (response) {
                         page3 = response;
 
-                        expect(page3).toEqual(jasmine.any(Object));
+                        expect(page3).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -699,9 +699,9 @@ exports.execute = function (options) {
                 it ("tuples should be on the expected order.", function (done) {
                     newRef.read(5).then(function (res) {
                         page = res;
-                        expect(page.length).toBe(5, "length missmatch");
-                        expect(page.tuples.length).toEqual(5, "tuples length missmatch.");
-                        expect(page.tuples[0].data['value x']).toEqual(19,"data missmatch.");
+                        expect(page.length, "length missmatch").toBe(5);
+                        expect(page.tuples.length, "tuples length missmatch.").toEqual(5);
+                        expect(page.tuples[0].data['value x'], "data missmatch.").toEqual(19);
                         done();
                     }).catch(function (err) {
                         console.log(err);
@@ -721,9 +721,9 @@ exports.execute = function (options) {
 
                 it ("tuples should be on the expected order.", function (done) {
                     newRef.read(5).then(function (page) {
-                        expect(page.length).toBe(5, "length missmatch");
-                        expect(page.tuples.length).toEqual(5, "tuples length missmatch.");
-                        expect(page.tuples[0].data['value x']).toEqual(1,"data missmatch.");
+                        expect(page.length, "length missmatch").toBe(5);
+                        expect(page.tuples.length, "tuples length missmatch.").toEqual(5);
+                        expect(page.tuples[0].data['value x'], "data missmatch.").toEqual(1);
                         done();
                     }).catch(function (err) {
                         console.log(err);
@@ -779,7 +779,7 @@ exports.execute = function (options) {
                 options.ermRest.resolve(uri, {cid: "test"}).then(function (response) {
                     reference1 = response;
 
-                    expect(reference1).toEqual(jasmine.any(Object));
+                    expect(reference1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -792,7 +792,7 @@ exports.execute = function (options) {
                 reference1.read(limit).then(function (response) {
                     page1 = response;
 
-                    expect(page1).toEqual(jasmine.any(Object));
+                    expect(page1).toEqual(expect.anyNonNullObject());
 
                     done();
                 }, function (err) {
@@ -817,7 +817,7 @@ exports.execute = function (options) {
 
                 it('next should return a Reference object that is defined.', function() {
                     reference2 = page1.next;
-                    expect(reference2).toEqual(jasmine.any(Object));
+                    expect(reference2).toEqual(expect.anyNonNullObject());
 
                 });
 
@@ -825,7 +825,7 @@ exports.execute = function (options) {
                     reference2.read(limit).then(function (response) {
                         page2 = response;
 
-                        expect(page2).toEqual(jasmine.any(Object));
+                        expect(page2).toEqual(expect.anyNonNullObject());
 
                         done();
                     }, function (err) {
@@ -864,8 +864,8 @@ exports.execute = function (options) {
                     return ref.read(limit);
                 }).then(function (page) {
                     newRef = currRef.setSamePaging(page);
-                    expect(newRef.location.beforeObject).toEqual(beforeObject, "beforeObject missmatch.");
-                    expect(newRef.location.afterObject).toEqual(afterObject, "afterObject missmatch.");
+                    expect(newRef.location.beforeObject, "beforeObject missmatch.").toEqual(beforeObject);
+                    expect(newRef.location.afterObject, "afterObject missmatch.").toEqual(afterObject);
                     done();
                 }).catch(function (err) {
                     done.fail();
@@ -942,9 +942,9 @@ exports.execute = function (options) {
                     return ref.read(85);
                 }).then(function (page) {
                     newRef = currRef.setSamePaging(page);
-                    expect(newRef.location.beforeObject).toEqual(null, "beforeObject missmatch.");
-                    expect(newRef.location.afterObject).toEqual(null, "afterObject missmatch.");
-                    expect(newRef.location.searchTerm).toEqual("9", "searchTerm missmatch.");
+                    expect(newRef.location.beforeObject, "beforeObject missmatch.").toEqual(null);
+                    expect(newRef.location.afterObject, "afterObject missmatch.").toEqual(null);
+                    expect(newRef.location.searchTerm, "searchTerm missmatch.").toEqual("9");
                     done();
                 }).catch(function (err) {
                     done.fail();
@@ -1060,11 +1060,11 @@ exports.execute = function (options) {
             }).then(function (res) {
                 page = res;
 
-                expect(page.length).toBe(expectedIds.length, "length missmatch.");
-                expect(page.tuples.length).toBe(expectedIds.length, "tuples length missmatch.");
+                expect(page.length, "length missmatch.").toBe(expectedIds.length);
+                expect(page.tuples.length, "tuples length missmatch.").toBe(expectedIds.length);
                 expect(page.tuples.map(function (t) {
                     return t.data[idCol];
-                })).toEqual(expectedIds, "data missmatch.");
+                }), "data missmatch.").toEqual(expectedIds);
 
                 done();
             }).catch(function (err) {
@@ -1075,11 +1075,11 @@ exports.execute = function (options) {
 
         it ('next should return the correct reference.', function (done) {
             page.next.read(limit).then(function (p) {
-                expect(page.length).toBe(nextExpectedIds.length, "length missmatch for next.");
-                expect(p.tuples.length).toBe(nextExpectedIds.length, "tuples length missmatch for next.");
+                expect(page.length, "length missmatch for next.").toBe(nextExpectedIds.length);
+                expect(p.tuples.length, "tuples length missmatch for next.").toBe(nextExpectedIds.length);
                 expect(p.tuples.map(function (t) {
                     return t.data[idCol];
-                })).toEqual(nextExpectedIds, "data missmatch for next.");
+                }), "data missmatch for next.").toEqual(nextExpectedIds);
 
                 done();
             }).catch(function (err) {
@@ -1090,11 +1090,11 @@ exports.execute = function (options) {
 
         it ("previous shoudl return the correct reference.", function (done) {
             page.previous.read(limit).then(function (p) {
-                expect(p.length).toBe(prevExpectedIds.length, "length missmatch for previous.");
-                expect(p.tuples.length).toBe(prevExpectedIds.length, "tuples length missmatch for previous.");
+                expect(p.length, "length missmatch for previous.").toBe(prevExpectedIds.length);
+                expect(p.tuples.length, "tuples length missmatch for previous.").toBe(prevExpectedIds.length);
                 expect(p.tuples.map(function (t) {
                     return t.data[idCol];
-                })).toEqual(prevExpectedIds, "data missmatch for previous.");
+                }), "data missmatch for previous.").toEqual(prevExpectedIds);
 
                 done();
             }).catch(function (err) {

@@ -1,6 +1,6 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   var catalogId = process.env.DEFAULT_CATALOG,
     schemaName = 'parse_schema',
     tableName = 'parse_table';
@@ -258,13 +258,13 @@ exports.execute = function (options) {
 
       var testFilterToFacet = function (title, filterString, depth, facetObj) {
         var location = options.ermRest.parse(baseURI + '/' + filterString);
-        expect(location).toBeDefined(title + ': location undefined.');
+        expect(location, title + ': location undefined.').toBeDefined();
 
         var filter = location.filter;
-        expect(filter).toBeDefined(title + ': filter undefined');
-        expect(location.filtersString).toBe(filterString, title + ': filtersString missmatch.');
-        expect(JSON.stringify(filter.facet)).toEqual(JSON.stringify(facetObj), title + ': facet missmatch.');
-        expect(filter.depth).toBe(depth, title + ': depth missmatch');
+        expect(filter, title + ': filter undefined').toBeDefined();
+        expect(location.filtersString, title + ': filtersString missmatch.').toBe(filterString);
+        expect(JSON.stringify(filter.facet), title + ': facet missmatch.').toEqual(JSON.stringify(facetObj));
+        expect(filter.depth, title + ': depth missmatch').toBe(depth);
       };
 
       it('should handle single filters.', function () {
@@ -479,11 +479,11 @@ exports.execute = function (options) {
     });
 
     it('parser should correctly return the url with path', function () {
-      expect(location.uri).toBe(uriWithQuery, 'uri mismatch.');
-      expect(location.path).toBe(path, 'path mismatch.');
-      expect(location.compactPath).toBe(path, 'compactPath mismatch.');
-      expect(location.ermrestPath).toBe('M:=' + path, 'ermrestPath mismatch.');
-      expect(location.ermrestCompactPath).toBe('M:=' + path, 'ermrestCompactPath mismatch.');
+      expect(location.uri, 'uri mismatch.').toBe(uriWithQuery);
+      expect(location.path, 'path mismatch.').toBe(path);
+      expect(location.compactPath, 'compactPath mismatch.').toBe(path);
+      expect(location.ermrestPath, 'ermrestPath mismatch.').toBe('M:=' + path);
+      expect(location.ermrestCompactPath, 'ermrestCompactPath mismatch.').toBe('M:=' + path);
     });
 
     it('parser should reutrn the correct queryParamsString.', function () {
@@ -491,9 +491,9 @@ exports.execute = function (options) {
     });
 
     it('parser should create a dictionary of query params.', function () {
-      expect(location.queryParams).toBeDefined('queryParams is not defined.');
-      expect(location.queryParams.qp).toBe('SOMEVAL', 'qp mismatch.');
-      expect(location.queryParams.limit).toBe('2', 'limit mismatch.');
+      expect(location.queryParams, 'queryParams is not defined.').toBeDefined();
+      expect(location.queryParams.qp, 'qp mismatch.').toBe('SOMEVAL');
+      expect(location.queryParams.limit, 'limit mismatch.').toBe('2');
     });
   });
 
@@ -570,21 +570,21 @@ exports.execute = function (options) {
       it('should throw an error for invalid facet filter errors with sort() modifier.', function () {
         try {
           options.ermRest.parse(baseUri + '/*::facets::invalidblob@sort()');
-          expect(false).toBe(true, "invalid facet filter didn't throw any errors.");
+          expect(false, "invalid facet filter didn't throw any errors.").toBe(true);
         } catch (e) {
-          expect(e.status).toEqual(invalidFacetFilterErrorObj.status, 'Error status did not match');
-          expect(e.message).toEqual(invalidFacetFilterErrorObj.message, 'Error message did not match');
-          expect(e.errorData).toEqual(invalidFacetFilterErrorObj.errorData, 'errorData attribute did not match');
+          expect(e.status, 'Error status did not match').toEqual(invalidFacetFilterErrorObj.status);
+          expect(e.message, 'Error message did not match').toEqual(invalidFacetFilterErrorObj.message);
+          expect(e.errorData, 'errorData attribute did not match').toEqual(invalidFacetFilterErrorObj.errorData);
         }
       });
       it('should throw an error for invalid facet filter errors without sort() modifier.', function () {
         try {
           options.ermRest.parse(baseUri + '/*::facets::invalidblob');
-          expect(false).toBe(true, "invalid facet filter without sort() didn't throw any errors.");
+          expect(false, "invalid facet filter without sort() didn't throw any errors.").toBe(true);
         } catch (e) {
-          expect(e.status).toEqual(invalidFacetFilterErrorObj.status, 'Error status did not match');
-          expect(e.message).toEqual(invalidFacetFilterErrorObj.message, 'Error message did not match');
-          expect(e.errorData).toEqual(invalidFacetFilterErrorObj.errorDataWithoutSort, 'errorData attribute did not match');
+          expect(e.status, 'Error status did not match').toEqual(invalidFacetFilterErrorObj.status);
+          expect(e.message, 'Error message did not match').toEqual(invalidFacetFilterErrorObj.message);
+          expect(e.errorData, 'errorData attribute did not match').toEqual(invalidFacetFilterErrorObj.errorDataWithoutSort);
         }
       });
     });
@@ -593,22 +593,22 @@ exports.execute = function (options) {
       it('it should throw an error for invalid pageing criteria.', function () {
         try {
           options.ermRest.parse(baseUri + '/id=269@after()');
-          expect(false).toBe(true, "invalid paging Criteria didn't throw any errors.");
+          expect(false, "invalid paging Criteria didn't throw any errors.").toBe(true);
         } catch (e) {
-          expect(e.status).toEqual(invalidPageConditionErrorObj.status, 'Error status did not match');
-          expect(e.message).toEqual(invalidPageConditionErrorObj.messageWithCondition, 'Error message did not match');
-          expect(e.errorData).toEqual(invalidPageConditionErrorObj.errorData, 'errorData attribute did not match');
+          expect(e.status, 'Error status did not match').toEqual(invalidPageConditionErrorObj.status);
+          expect(e.message, 'Error message did not match').toEqual(invalidPageConditionErrorObj.messageWithCondition);
+          expect(e.errorData, 'errorData attribute did not match').toEqual(invalidPageConditionErrorObj.errorData);
         }
       });
 
       it('it should throw an error for invalid pageing criteria with both after() and before().', function () {
         try {
           options.ermRest.parse(baseUri + '/id=269@after(3)@before(7)');
-          expect(false).toBe(true, "invalid paging Criteria didn't throw any errors.");
+          expect(false, "invalid paging Criteria didn't throw any errors.").toBe(true);
         } catch (e) {
-          expect(e.status).toEqual(invalidPageConditionErrorObj.status, 'Error status did not match');
-          expect(e.message).toEqual(invalidPageConditionErrorObj.messageWithConditions, 'Error message did not match');
-          expect(e.errorData).toEqual(invalidPageConditionErrorObj.errorData, 'errorData attribute did not match');
+          expect(e.status, 'Error status did not match').toEqual(invalidPageConditionErrorObj.status);
+          expect(e.message, 'Error message did not match').toEqual(invalidPageConditionErrorObj.messageWithConditions);
+          expect(e.errorData, 'errorData attribute did not match').toEqual(invalidPageConditionErrorObj.errorData);
         }
       });
     });
@@ -617,22 +617,22 @@ exports.execute = function (options) {
       it('it should throw an error for invalid filter.', function () {
         try {
           options.ermRest.parse(baseUri + '/id::gt:269');
-          expect(false).toBe(true, "invalid filter didn't throw any errors.");
+          expect(false, "invalid filter didn't throw any errors.").toBe(true);
         } catch (e) {
-          expect(e.status).toEqual(invalidFilterOperatorErrorObj.status, 'Error status did not match');
-          expect(e.message).toEqual(invalidFilterOperatorErrorObj.message, 'Error message did not match');
-          expect(e.errorData).toEqual(invalidFilterOperatorErrorObj.errorData, 'errorData attribute did not match');
+          expect(e.status, 'Error status did not match').toEqual(invalidFilterOperatorErrorObj.status);
+          expect(e.message, 'Error message did not match').toEqual(invalidFilterOperatorErrorObj.message);
+          expect(e.errorData, 'errorData attribute did not match').toEqual(invalidFilterOperatorErrorObj.errorData);
         }
       });
 
       it('it should throw an error for invalid filter with sirt() modifier.', function () {
         try {
           options.ermRest.parse(baseUri + '/id::gt:269@sort()');
-          expect(false).toBe(true, "invalid filter with sort() modifier didn't throw any errors.");
+          expect(false, "invalid filter with sort() modifier didn't throw any errors.").toBe(true);
         } catch (e) {
-          expect(e.status).toEqual(invalidFilterOperatorErrorObj.status, 'Error status did not match');
-          expect(e.message).toEqual(invalidFilterOperatorErrorObj.messageWithSort, 'Error message did not match');
-          expect(e.errorData).toEqual(invalidFilterOperatorErrorObj.errorDataWithSort, 'errorData attribute did not match');
+          expect(e.status, 'Error status did not match').toEqual(invalidFilterOperatorErrorObj.status);
+          expect(e.message, 'Error message did not match').toEqual(invalidFilterOperatorErrorObj.messageWithSort);
+          expect(e.errorData, 'errorData attribute did not match').toEqual(invalidFilterOperatorErrorObj.errorDataWithSort);
         }
       });
     });
@@ -641,11 +641,11 @@ exports.execute = function (options) {
       it('parser should understand the facets pseudo operator', function () {
         uri = baseUri + '/*::facets::' + validBlob;
         location = options.ermRest.parse(uri);
-        expect(location).toBeDefined('location is not defined.');
+        expect(location, 'location is not defined.').toBeDefined();
 
-        expect(location.uri).toBe(uri, 'uri missmatch');
+        expect(location.uri, 'uri missmatch').toBe(uri);
 
-        expect(location.facets).toBeDefined('facets is not defined.');
+        expect(location.facets, 'facets is not defined.').toBeDefined();
       });
 
       it('Location.facets.decoded should return the facets object.', function () {
@@ -662,51 +662,48 @@ exports.execute = function (options) {
       it('parser should handle having facet before join.', function () {
         uri = baseUri + '/*::facets::' + validBlob + '/(id)=(s:otherTable:id)';
         location = options.ermRest.parse(uri);
-        expect(location).toBeDefined('location is not defined');
+        expect(location, 'location is not defined').toBeDefined();
 
-        expect(location.uri).toEqual(uri, 'uri missmatch');
+        expect(location.uri, 'uri missmatch').toEqual(uri);
 
-        expect(location.facets).toBeUndefined('facets is defined.');
+        expect(location.facets, 'facets is defined.').toBeUndefined();
 
-        expect(location.ermrestCompactPath).toEqual(
-          'T:=parse_schema:parse_table/accession=1/$T/some-other-column::ciregexp::test/$T/M:=(id)=(s:otherTable:id)',
-          'ermrestCompactPath missmatch',
+        expect(location.ermrestCompactPath, 'ermrestCompactPath missmatch').toEqual(
+          'T:=parse_schema:parse_table/accession=1/$T/some-other-column::ciregexp::test/$T/M:=(id)=(s:otherTable:id)'
         );
       });
 
       it('parser should handle having facet after join.', function () {
         uri = baseUri + '/(id)=(s:otherTable:id)/*::facets::' + validBlob2;
         location = options.ermRest.parse(uri);
-        expect(location).toBeDefined('location is not defined');
+        expect(location, 'location is not defined').toBeDefined();
 
-        expect(location.uri).toEqual(uri, 'uri missmatch');
+        expect(location.uri, 'uri missmatch').toEqual(uri);
 
-        expect(location.rootFacets).toBeUndefined('rootFacets is defined.');
+        expect(location.rootFacets, 'rootFacets is defined.').toBeUndefined();
 
-        expect(location.facets).toBeDefined('facets is not defined.');
-        expect(location.facets.encoded).toEqual(validBlob2, 'facets encoded missmatch.');
-        expect(JSON.stringify(location.facets.decoded)).toEqual(JSON.stringify(facetObj2), 'facets decoded missmatch.');
+        expect(location.facets, 'facets is not defined.').toBeDefined();
+        expect(location.facets.encoded, 'facets encoded missmatch.').toEqual(validBlob2);
+        expect(JSON.stringify(location.facets.decoded), 'facets decoded missmatch.').toEqual(JSON.stringify(facetObj2));
 
-        expect(location.ermrestCompactPath).toEqual(
-          'T:=parse_schema:parse_table/M:=(id)=(s:otherTable:id)/accession=2/$M/some-other-column::ciregexp::test2/$M',
-          'ermrestCompactPath missmatch',
+        expect(location.ermrestCompactPath, 'ermrestCompactPath missmatch').toEqual(
+          'T:=parse_schema:parse_table/M:=(id)=(s:otherTable:id)/accession=2/$M/some-other-column::ciregexp::test2/$M'
         );
       });
 
       it('parser should handle having facet after and before join.', function () {
         uri = baseUri + '/*::facets::' + validBlob + '/(id)=(s:otherTable:id)' + '/*::facets::' + validBlob2;
         location = options.ermRest.parse(uri);
-        expect(location).toBeDefined('location is not defined');
+        expect(location, 'location is not defined').toBeDefined();
 
-        expect(location.uri).toEqual(uri, 'uri missmatch');
+        expect(location.uri, 'uri missmatch').toEqual(uri);
 
-        expect(location.facets).toBeDefined('facets is not defined.');
-        expect(location.facets.encoded).toEqual(validBlob2, 'facets encoded missmatch.');
-        expect(JSON.stringify(location.facets.decoded)).toEqual(JSON.stringify(facetObj2), 'facets decoded missmatch.');
+        expect(location.facets, 'facets is not defined.').toBeDefined();
+        expect(location.facets.encoded, 'facets encoded missmatch.').toEqual(validBlob2);
+        expect(JSON.stringify(location.facets.decoded), 'facets decoded missmatch.').toEqual(JSON.stringify(facetObj2));
 
-        expect(location.ermrestCompactPath).toEqual(
-          'T:=parse_schema:parse_table/accession=1/$T/some-other-column::ciregexp::test/$T/M:=(id)=(s:otherTable:id)/accession=2/$M/some-other-column::ciregexp::test2/$M',
-          'ermrestCompactPath missmatch',
+        expect(location.ermrestCompactPath, 'ermrestCompactPath missmatch').toEqual(
+          'T:=parse_schema:parse_table/accession=1/$T/some-other-column::ciregexp::test/$T/M:=(id)=(s:otherTable:id)/accession=2/$M/some-other-column::ciregexp::test2/$M'
         );
       });
 
@@ -722,17 +719,16 @@ exports.execute = function (options) {
           '/*::facets::' +
           validBlob3;
         location = options.ermRest.parse(uri);
-        expect(location).toBeDefined('location is not defined');
+        expect(location, 'location is not defined').toBeDefined();
 
-        expect(location.uri).toEqual(uri, 'uri missmatch');
+        expect(location.uri, 'uri missmatch').toEqual(uri);
 
-        expect(location.facets).toBeDefined('facets is not defined.');
-        expect(location.facets.encoded).toEqual(validBlob3, 'facets encoded missmatch.');
-        expect(JSON.stringify(location.facets.decoded)).toEqual(JSON.stringify(facetObj3), 'facets decoded missmatch.');
+        expect(location.facets, 'facets is not defined.').toBeDefined();
+        expect(location.facets.encoded, 'facets encoded missmatch.').toEqual(validBlob3);
+        expect(JSON.stringify(location.facets.decoded), 'facets decoded missmatch.').toEqual(JSON.stringify(facetObj3));
 
-        expect(location.ermrestCompactPath).toEqual(
-          'T:=parse_schema:parse_table/accession=1/$T/some-other-column::ciregexp::test/$T/some_col=v1/(id)=(s:otherTable:id)/T1:=(id2)=(s:otherTable2:id)/accession=2/$T1/some-other-column::ciregexp::test2/$T1/some_col2=v2/M:=(id)=(s:yetAnotherTable:id)/this-column=v1/$M/that-column::ciregexp::str/$M',
-          'ermrestCompactPath missmatch',
+        expect(location.ermrestCompactPath, 'ermrestCompactPath missmatch').toEqual(
+          'T:=parse_schema:parse_table/accession=1/$T/some-other-column::ciregexp::test/$T/some_col=v1/(id)=(s:otherTable:id)/T1:=(id2)=(s:otherTable2:id)/accession=2/$T1/some-other-column::ciregexp::test2/$T1/some_col2=v2/M:=(id)=(s:yetAnotherTable:id)/this-column=v1/$M/that-column::ciregexp::str/$M'
         );
       });
 
@@ -741,11 +737,10 @@ exports.execute = function (options) {
           baseUri +
           `/(id)=(s:table2:id)/!(RID=%3A%3Anull%3A%3A&RCB=%3A%3Anull%3A%3A)/(id3)=(s:table3:id)/*::facets::${validBlob2}/(id4)=(s:table4:id)`;
         location = options.ermRest.parse(uri);
-        expect(location).toBeDefined('location is not defined');
-        expect(location.uri).toEqual(uri, 'uri missmatch');
-        expect(location.ermrestCompactPath).toEqual(
-          'T:=parse_schema:parse_table/T1:=(id)=(s:table2:id)/!(RID=%3A%3Anull%3A%3A&RCB=%3A%3Anull%3A%3A)/T2:=(id3)=(s:table3:id)/accession=2/$T2/some-other-column::ciregexp::test2/$T2/M:=(id4)=(s:table4:id)',
-          'ermrestCompactPath missmatch',
+        expect(location, 'location is not defined').toBeDefined();
+        expect(location.uri, 'uri missmatch').toEqual(uri);
+        expect(location.ermrestCompactPath, 'ermrestCompactPath missmatch').toEqual(
+          'T:=parse_schema:parse_table/T1:=(id)=(s:table2:id)/!(RID=%3A%3Anull%3A%3A&RCB=%3A%3Anull%3A%3A)/T2:=(id3)=(s:table3:id)/accession=2/$T2/some-other-column::ciregexp::test2/$T2/M:=(id4)=(s:table4:id)'
         );
       });
     });
@@ -775,7 +770,7 @@ exports.execute = function (options) {
           '/some_col2=v2/(id)=(s:yetAnotherTable:id)' +
           '/*::facets::' +
           validBlob;
-        expect(location.uri).toBe(uri, 'uri missmatch.');
+        expect(location.uri, 'uri missmatch.').toBe(uri);
       });
     });
 
@@ -804,16 +799,15 @@ exports.execute = function (options) {
         url += '/*::facets::' + blob;
         var loc = options.ermRest.parse(url, options.catalog);
 
-        expect(loc).toBeDefined('location is not defined' + (errMessage ? errMessage : '.'));
+        expect(loc, 'location is not defined' + (errMessage ? errMessage : '.')).toBeDefined();
 
-        expect(loc.uri).toBe(url, 'uri missmatch' + (errMessage ? errMessage : '.'));
+        expect(loc.uri, 'uri missmatch' + (errMessage ? errMessage : '.')).toBe(url);
 
-        expect(JSON.stringify(loc.facets.decoded)).toEqual(JSON.stringify(facetObject), 'facets decoded missmatch' + (errMessage ? errMessage : '.'));
-        expect(loc.facets.encoded).toEqual(blob, 'facets encoded missmatch' + (errMessage ? errMessage : '.'));
+        expect(JSON.stringify(loc.facets.decoded), 'facets decoded missmatch' + (errMessage ? errMessage : '.')).toEqual(JSON.stringify(facetObject));
+        expect(loc.facets.encoded, 'facets encoded missmatch' + (errMessage ? errMessage : '.')).toEqual(blob);
 
-        expect(loc.facets.hasNonSearchBoxVisibleFilters).toBe(
-          hasNonSearchBoxVisibleFilters,
-          'hasNonSearchBoxVisibleFilters missmatch' + (errMessage ? errMessage : '.'),
+        expect(loc.facets.hasNonSearchBoxVisibleFilters, 'hasNonSearchBoxVisibleFilters missmatch' + (errMessage ? errMessage : '.')).toBe(
+          hasNonSearchBoxVisibleFilters
         );
 
         var st = 'M:=parse_schema:parse_table/';
@@ -823,12 +817,11 @@ exports.execute = function (options) {
         if (woPrefix) {
           st = '';
         }
-        expect(loc.ermrestCompactPath).toEqual(st + path, 'ermrestCompactPath missmatch' + (errMessage ? errMessage : '.'));
+        expect(loc.ermrestCompactPath, 'ermrestCompactPath missmatch' + (errMessage ? errMessage : '.')).toEqual(st + path);
 
         if (aliases != null) {
-          expect(JSON.stringify(loc.pathPrefixAliasMapping.aliases)).toEqual(
-            JSON.stringify(aliases),
-            'alias mapping missmatch ' + (errMessage ? errMessage : '.'),
+          expect(JSON.stringify(loc.pathPrefixAliasMapping.aliases), 'alias mapping missmatch ' + (errMessage ? errMessage : '.')).toEqual(
+            JSON.stringify(aliases)
           );
         }
       };
@@ -1627,16 +1620,16 @@ exports.execute = function (options) {
       cfacets;
     var testCustomFacets = function (uri, blob, cfacets, ermrestPath) {
       var loc = options.ermRest.parse(uri);
-      expect(loc.customFacets.decoded).toEqual(cfacets, 'customFacets missmatch');
-      expect(loc.customFacets.encoded).toEqual(blob, 'blob missmatch');
-      expect(loc.uri).toEqual(uri, 'uri missmatch.');
-      expect(loc.ermrestPath).toEqual(ermrestPath, 'ermrestCompactUri missmatch');
+      expect(loc.customFacets.decoded, 'customFacets missmatch').toEqual(cfacets);
+      expect(loc.customFacets.encoded, 'blob missmatch').toEqual(blob);
+      expect(loc.uri, 'uri missmatch.').toEqual(uri);
+      expect(loc.ermrestPath, 'ermrestCompactUri missmatch').toEqual(ermrestPath);
       if (typeof cfacets.displayname === 'string') {
-        expect(loc.customFacets.displayname.value).toEqual(cfacets.displayname, 'displayname missmatch');
-        expect(loc.customFacets.displayname.isHTML).toEqual(false, 'isHTML missmatch');
+        expect(loc.customFacets.displayname.value, 'displayname missmatch').toEqual(cfacets.displayname);
+        expect(loc.customFacets.displayname.isHTML, 'isHTML missmatch').toEqual(false);
       } else {
-        expect(loc.customFacets.displayname.value).toEqual(cfacets.displayname.value, 'displayname missmatch');
-        expect(loc.customFacets.displayname.isHTML).toEqual(cfacets.displayname.isHTML, 'isHTML missmatch');
+        expect(loc.customFacets.displayname.value, 'displayname missmatch').toEqual(cfacets.displayname.value);
+        expect(loc.customFacets.displayname.isHTML, 'isHTML missmatch').toEqual(cfacets.displayname.isHTML);
       }
     };
 
@@ -1721,13 +1714,13 @@ exports.execute = function (options) {
       it('should be able to change it to something else', function () {
         var newCustomFacet = { displayname: 'value', facets: { and: [{ source: 'col', choices: [1] }] } };
         currLoc.customFacets = newCustomFacet;
-        expect(currLoc.customFacets.decoded).toEqual(newCustomFacet, 'custom facets missmatch');
+        expect(currLoc.customFacets.decoded, 'custom facets missmatch').toEqual(newCustomFacet);
         expect(currLoc.ermrestPath).toEqual('M:=parse_schema:parse_table/col=1/$M');
       });
 
       it('should be able to set it to null.', function () {
         currLoc.customFacets = null;
-        expect(currLoc.customFacets).toBeUndefined('custom facets missmatch');
+        expect(currLoc.customFacets, 'custom facets missmatch').toBeUndefined();
         expect(currLoc.ermrestPath).toEqual('M:=parse_schema:parse_table');
       });
     });
@@ -1798,10 +1791,10 @@ exports.execute = function (options) {
 
     it('should accept array of column names', function () {
       path = options.ermRest.createSearchPath('2', 's1', 't1', 'test term', ['col 1']);
-      expect(path).toEqual('#2/s1:t1/col%201::ciregexp::test%20term', 'case 1');
+      expect(path, 'case 1').toEqual('#2/s1:t1/col%201::ciregexp::test%20term');
 
       path = options.ermRest.createSearchPath('2', 's1', 't1', 'another term', ['col1', 'col 2']);
-      expect(path).toEqual('#2/s1:t1/col1::ciregexp::another%20term;col%202::ciregexp::another%20term', 'case 2');
+      expect(path, 'case 2').toEqual('#2/s1:t1/col1::ciregexp::another%20term;col%202::ciregexp::another%20term');
     });
   });
 
@@ -1841,18 +1834,18 @@ exports.execute = function (options) {
   describe('History support, ', function () {
     it('snapshotToDatetimeISO should work properly', () => {
       const decode = options.ermRest.HistoryService.snapshotToDatetimeISO;
-      expect(decode('0')).toBe('1970-01-01T00:00:00.000000+00:00', 'test 01');
-      expect(decode('2')).toBe('1970-01-01T00:00:00.000001+00:00', 'test 02');
-      expect(decode('1-X140')).toBe('1970-01-01T00:00:01.000000+00:00', 'test 03');
-      expect(decode('2R6-QAMZ-AB8W')).toBe('2019-03-05T18:49:24.459150+00:00', 'test 04');
+      expect(decode('0'), 'test 01').toBe('1970-01-01T00:00:00.000000+00:00');
+      expect(decode('2'), 'test 02').toBe('1970-01-01T00:00:00.000001+00:00');
+      expect(decode('1-X140'), 'test 03').toBe('1970-01-01T00:00:01.000000+00:00');
+      expect(decode('2R6-QAMZ-AB8W'), 'test 04').toBe('2019-03-05T18:49:24.459150+00:00');
     });
 
     it('datetimeISOToSnapshot should work properly', () => {
       const encode = options.ermRest.HistoryService.datetimeISOToSnapshot;
-      expect(encode('1970-01-01T00:00:00.000000+00:00')).toBe('0', 'test 01');
-      expect(encode('1970-01-01T00:00:00.000001+00:00')).toBe('2', 'test 02');
-      expect(encode('1970-01-01T00:00:01.000000+00:00')).toBe('1-X140', 'test 03');
-      expect(encode('2019-03-05T18:49:24.459150+00:00')).toBe('2R6-QAMZ-AB8W', 'test 04');
+      expect(encode('1970-01-01T00:00:00.000000+00:00'), 'test 01').toBe('0');
+      expect(encode('1970-01-01T00:00:00.000001+00:00'), 'test 02').toBe('2');
+      expect(encode('1970-01-01T00:00:01.000000+00:00'), 'test 03').toBe('1-X140');
+      expect(encode('2019-03-05T18:49:24.459150+00:00'), 'test 04').toBe('2R6-QAMZ-AB8W');
     });
   });
 

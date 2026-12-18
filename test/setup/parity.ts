@@ -8,7 +8,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, afterEach, type RunnerTask } from 'vitest';
-import { currentHook } from './jasmine-to-vitest';
+import { currentHook } from '@isrd-isi-edu/ermrestjs/test/setup/jasmine-to-vitest';
 
 declare module 'vitest' {
   interface TaskMeta {

@@ -1,8 +1,8 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var decodedID, facetColumns, submission, maxAfter;
-exports.execute = function (options) {
+export const execute = function (options) {
   // Test Cases:
   describe('for testing aggregate functions on tables and columns,', function () {
     function formatTimestampReturn(value) {
@@ -153,7 +153,7 @@ exports.execute = function (options) {
         reference
           .getAggregates(aggregateList)
           .then(function (response) {
-            expect(response[0]).toBe(5, 'Table count is incorrect');
+            expect(response[0], 'Table count is incorrect').toBe(5);
 
             done();
           })
@@ -170,10 +170,10 @@ exports.execute = function (options) {
         reference
           .getAggregates(aggregateList)
           .then(function (response) {
-            expect(response[0]).toBe(5, 'Int count not null is incorrect');
-            expect(response[1]).toBe(4, 'Int unique count is incorrect');
-            expect(response[2]).toBe(2, 'Int min value is incorrect');
-            expect(response[3]).toBe(215, 'Int max value is incorrect');
+            expect(response[0], 'Int count not null is incorrect').toBe(5);
+            expect(response[1], 'Int unique count is incorrect').toBe(4);
+            expect(response[2], 'Int min value is incorrect').toBe(2);
+            expect(response[3], 'Int max value is incorrect').toBe(215);
 
             done();
           })
@@ -190,10 +190,10 @@ exports.execute = function (options) {
         reference
           .getAggregates(aggregateList)
           .then(function (response) {
-            expect(response[0]).toBe(4, 'Float count not null is incorrect');
-            expect(response[1]).toBe(4, 'Float unique count is incorrect');
-            expect(response[2]).toBe(0.4221, 'Float min value is incorrect');
-            expect(response[3]).toBe(36.9201, 'Float max value is incorrect');
+            expect(response[0], 'Float count not null is incorrect').toBe(4);
+            expect(response[1], 'Float unique count is incorrect').toBe(4);
+            expect(response[2], 'Float min value is incorrect').toBe(0.4221);
+            expect(response[3], 'Float max value is incorrect').toBe(36.9201);
 
             done();
           })
@@ -210,10 +210,10 @@ exports.execute = function (options) {
         reference
           .getAggregates(aggregateList)
           .then(function (response) {
-            expect(response[0]).toBe(4, 'Text count not null is incorrect');
-            expect(response[1]).toBe(3, 'Text unique count is incorrect');
-            expect(response[2]).toBe('bread', 'Text min value is incorrect');
-            expect(response[3]).toBe('sandwich', 'Text max value is incorrect');
+            expect(response[0], 'Text count not null is incorrect').toBe(4);
+            expect(response[1], 'Text unique count is incorrect').toBe(3);
+            expect(response[2], 'Text min value is incorrect').toBe('bread');
+            expect(response[3], 'Text max value is incorrect').toBe('sandwich');
 
             done();
           })
@@ -230,10 +230,10 @@ exports.execute = function (options) {
         reference
           .getAggregates(aggregateList)
           .then(function (response) {
-            expect(response[0]).toBe(3, 'Date count not null is incorrect');
-            expect(response[1]).toBe(3, 'Date unique count is incorrect');
-            expect(response[2]).toBe('2015-01-11', 'Date min value is incorrect');
-            expect(response[3]).toBe('2017-07-17', 'Date max value is incorrect');
+            expect(response[0], 'Date count not null is incorrect').toBe(3);
+            expect(response[1], 'Date unique count is incorrect').toBe(3);
+            expect(response[2], 'Date min value is incorrect').toBe('2015-01-11');
+            expect(response[3], 'Date max value is incorrect').toBe('2017-07-17');
 
             done();
           })
@@ -255,10 +255,10 @@ exports.execute = function (options) {
         reference
           .getAggregates(aggregateList)
           .then(function (response) {
-            expect(response[0]).toBe(5, 'Timestamp count not null is incorrect');
-            expect(response[1]).toBe(5, 'Timestamp unique count is incorrect');
-            expect(formatTimestampReturn(response[2])).toBe(formatTimestampReturn('2010-05-22T17:44:00-07:00'), 'Timestamp min value is incorrect');
-            expect(formatTimestampReturn(response[3])).toBe(formatTimestampReturn('2017-04-13T14:10:00-07:00'), 'Timestamp max value is incorrect');
+            expect(response[0], 'Timestamp count not null is incorrect').toBe(5);
+            expect(response[1], 'Timestamp unique count is incorrect').toBe(5);
+            expect(formatTimestampReturn(response[2]), 'Timestamp min value is incorrect').toBe(formatTimestampReturn('2010-05-22T17:44:00-07:00'));
+            expect(formatTimestampReturn(response[3]), 'Timestamp max value is incorrect').toBe(formatTimestampReturn('2017-04-13T14:10:00-07:00'));
 
             done();
           })
@@ -282,15 +282,15 @@ exports.execute = function (options) {
 
       describe('entityCounts, ', function () {
         var expectAttrGroupRef = function (ag_ref, uri, colDisplaynames) {
-          expect(ag_ref).toEqual(jasmine.any(Object), 'attributegroup reference is not an object.');
+          expect(ag_ref, 'attributegroup reference is not an object.').toEqual(expect.anyNonNullObject());
 
-          expect(ag_ref.isAttributeGroup).toBe(true, "It's not an attributegroup reference");
-          expect(ag_ref.uri).toBe(uri, 'invalid URI');
+          expect(ag_ref.isAttributeGroup, "It's not an attributegroup reference").toBe(true);
+          expect(ag_ref.uri, 'invalid URI').toBe(uri);
           expect(
             ag_ref.columns.map(function (c) {
               return c.displayname.value;
-            }),
-          ).toEqual(colDisplaynames, 'column names missmatch.');
+            }), 'column names missmatch.',
+          ).toEqual(colDisplaynames);
         };
 
         it("if there's a join in the path should return an attributegroup reference, using cnt_d(T:shortestKey) for count.", function (done) {
@@ -391,34 +391,34 @@ exports.execute = function (options) {
         function testHistogramRead(graphData, precisionMarginOfError, type) {
           var labels = graphData.labels;
 
-          expect(graphData.x[0]).toBe(min, 'First x axis label is incorrect');
-          expect(graphData.x[graphData.x.length - 1]).toBe(calculatedMax, 'Last x axis label is incorrect');
-          expect(graphData.x).toEqual(graphData.labels.min, "X and label.min arrays don't match");
+          expect(graphData.x[0], 'First x axis label is incorrect').toBe(min);
+          expect(graphData.x[graphData.x.length - 1], 'Last x axis label is incorrect').toBe(calculatedMax);
+          expect(graphData.x, "X and label.min arrays don't match").toEqual(graphData.labels.min);
 
-          expect(graphData.y[0]).toBeGreaterThan(0, 'No values in the bucket representing the min group');
+          expect(graphData.y[0], 'No values in the bucket representing the min group').toBeGreaterThan(0);
           // the max being adjusted to 'calculated max', the actual max value falls into a different bucket than the very last one.
-          expect(graphData.y[maxBucketIndex]).toBeGreaterThan(0, 'No values in the bucket representing the max group');
+          expect(graphData.y[maxBucketIndex], 'No values in the bucket representing the max group').toBeGreaterThan(0);
 
-          expect(labels.min[0]).toBe(min, 'First label is incorrect in labels');
-          expect(labels.min[labels.min.length - 1]).toBe(calculatedMax, 'Last label is incorrect in labels');
-          expect(labels.min).toEqual(graphData.x, 'X axis values and labels array are not the same');
+          expect(labels.min[0], 'First label is incorrect in labels').toBe(min);
+          expect(labels.min[labels.min.length - 1], 'Last label is incorrect in labels').toBe(calculatedMax);
+          expect(labels.min, 'X axis values and labels array are not the same').toEqual(graphData.x);
 
           for (var i = 0; i < labels.min.length; i++) {
             if (i != labels.min.length - 1) {
               // verify that each x value is lessthan the next one
-              expect(graphData.x[i]).toBeLessThan(graphData.x[i + 1], 'X value at index ' + i + ' ');
+              expect(graphData.x[i], 'X value at index ' + i + ' ').toBeLessThan(graphData.x[i + 1]);
 
               // verify each range is within a percentage of the expected width value
               var precisionPercent = calulatePrecision(graphData.x[i], graphData.x[i + 1], type);
               var errorMess = 'Bucket range for indices: (' + i + ',' + (i + 1) + ') is not within the margin of error';
               if (type === 'integer') {
-                expect(precisionPercent).toBe(precisionMarginOfError, errorMess);
+                expect(precisionPercent, errorMess).toBe(precisionMarginOfError);
               } else {
-                expect(precisionPercent).toBeLessThan(precisionMarginOfError, errorMess);
+                expect(precisionPercent, errorMess).toBeLessThan(precisionMarginOfError);
               }
 
               // verify that each max is the next min label
-              expect(labels.max[i]).toBe(labels.min[i + 1], 'max label is not consistent with the next min label');
+              expect(labels.max[i], 'max label is not consistent with the next min label').toBe(labels.min[i + 1]);
             }
           }
         }
@@ -429,17 +429,16 @@ exports.execute = function (options) {
             .then(function (response) {
               facetColumns = response.facetColumns;
               // no_histogram_int column
-              expect(facetColumns[0].barPlot).toBeFalsy('no_histogram_int column shows a histogram');
-              expect(facetColumns[0].histogramBucketCount).toBe(30, 'no_histogram_int column bucket count is not the default');
+              expect(facetColumns[0].barPlot, 'no_histogram_int column shows a histogram').toBeFalsy();
+              expect(facetColumns[0].histogramBucketCount, 'no_histogram_int column bucket count is not the default').toBe(30);
               // dif_num_buckets_float column
-              expect(facetColumns[1].barPlot).toBeTruthy('dif_num_buckets_float column does not show a histogram');
-              expect(facetColumns[1].histogramBucketCount).toBe(
-                50,
-                'dif_num_buckets_float column bucket count is not the same as what is defined in the annotation',
+              expect(facetColumns[1].barPlot, 'dif_num_buckets_float column does not show a histogram').toBeTruthy();
+              expect(facetColumns[1].histogramBucketCount, 'dif_num_buckets_float column bucket count is not the same as what is defined in the annotation').toBe(
+                50
               );
               // default_date column
-              expect(facetColumns[2].barPlot).toBeTruthy('default_date column does not show a histogram');
-              expect(facetColumns[2].histogramBucketCount).toBe(30, 'default_date column bucket count is not the default');
+              expect(facetColumns[2].barPlot, 'default_date column does not show a histogram').toBeTruthy();
+              expect(facetColumns[2].histogramBucketCount, 'default_date column bucket count is not the default').toBe(30);
 
               done();
             })
@@ -461,16 +460,16 @@ exports.execute = function (options) {
           it('the histogram function should return a proper bucket AG reference.', function () {
             bucketAgRef = reference.columns[1].groupAggregate.histogram(bucketCount, min, max);
 
-            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference).toBeTruthy(
-              'Reference returned by histogram is not an instance of BucketAttributeGroupReference',
+            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference, 'Reference returned by histogram is not an instance of BucketAttributeGroupReference').toBeTruthy(
+              
             );
-            expect(bucketAgRef.isAttributeGroup).toBeTruthy('Reference is not of type attribute group');
+            expect(bucketAgRef.isAttributeGroup, 'Reference is not of type attribute group').toBeTruthy();
 
             // verify histoggram required properties
-            expect(bucketAgRef._min).toBe(min, 'Histogram min was not set properly on reference');
-            expect(bucketAgRef._max).toBe(calculatedMax, 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth).toBe(calculatedWidth, 'Histogram bucket width was not set properly on reference');
+            expect(bucketAgRef._min, 'Histogram min was not set properly on reference').toBe(min);
+            expect(bucketAgRef._max, 'Histogram max was not set properly on reference').toBe(calculatedMax);
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth, 'Histogram bucket width was not set properly on reference').toBe(calculatedWidth);
           });
 
           it('should read the histogram data and return it in a proper format for plotly.', function (done) {
@@ -490,10 +489,10 @@ exports.execute = function (options) {
           it('should work even with min and max the same.', function () {
             bucketAgRef = reference.columns[1].groupAggregate.histogram(bucketCount, 1, 1);
 
-            expect(bucketAgRef._min).toBe(1, 'Histogram min was not set properly on reference');
-            expect(bucketAgRef._max).toBe(31, 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth).toBe(1, 'Histogram bucket width was not set properly on reference');
+            expect(bucketAgRef._min, 'Histogram min was not set properly on reference').toBe(1);
+            expect(bucketAgRef._max, 'Histogram max was not set properly on reference').toBe(31);
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth, 'Histogram bucket width was not set properly on reference').toBe(1);
           });
         });
 
@@ -509,16 +508,16 @@ exports.execute = function (options) {
           it('the histogram function should return a proper bucket AG reference.', function () {
             bucketAgRef = reference.columns[2].groupAggregate.histogram(bucketCount, min, max);
 
-            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference).toBeTruthy(
-              'Reference returned by histogram is not an instance of BucketAttributeGroupReference',
+            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference, 'Reference returned by histogram is not an instance of BucketAttributeGroupReference').toBeTruthy(
+              
             );
-            expect(bucketAgRef.isAttributeGroup).toBeTruthy('Reference is not of type attribute group');
+            expect(bucketAgRef.isAttributeGroup, 'Reference is not of type attribute group').toBeTruthy();
 
             // verify histoggram required properties
-            expect(bucketAgRef._min).toBe(min, 'Histogram min was not set properly on reference');
-            expect(bucketAgRef._max).toBe(max, 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth).toBe(calculatedWidth, 'Histogram bucket width was not set properly on reference');
+            expect(bucketAgRef._min, 'Histogram min was not set properly on reference').toBe(min);
+            expect(bucketAgRef._max, 'Histogram max was not set properly on reference').toBe(max);
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth, 'Histogram bucket width was not set properly on reference').toBe(calculatedWidth);
           });
 
           it('should read the histogram data and return it in a proper format for plotly.', function (done) {
@@ -538,10 +537,10 @@ exports.execute = function (options) {
           it('should work even with min and max the same.', function () {
             bucketAgRef = reference.columns[2].groupAggregate.histogram(bucketCount, 1.1, 1.1);
 
-            expect(bucketAgRef._min).toBe(1.1, 'Histogram min was not set properly on reference');
-            expect(bucketAgRef._max).toBe(2.1, 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth.toFixed(4)).toBe('0.0333', 'Histogram bucket width was not set properly on reference');
+            expect(bucketAgRef._min, 'Histogram min was not set properly on reference').toBe(1.1);
+            expect(bucketAgRef._max, 'Histogram max was not set properly on reference').toBe(2.1);
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth.toFixed(4), 'Histogram bucket width was not set properly on reference').toBe('0.0333');
           });
         });
 
@@ -558,16 +557,16 @@ exports.execute = function (options) {
           it('the histogram function should return a proper bucket AG reference.', function () {
             bucketAgRef = reference.columns[4].groupAggregate.histogram(bucketCount, min, max);
 
-            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference).toBeTruthy(
-              'Reference returned by histogram is not an instance of BucketAttributeGroupReference',
+            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference, 'Reference returned by histogram is not an instance of BucketAttributeGroupReference').toBeTruthy(
+              
             );
-            expect(bucketAgRef.isAttributeGroup).toBeTruthy('Reference is not of type attribute group');
+            expect(bucketAgRef.isAttributeGroup, 'Reference is not of type attribute group').toBeTruthy();
 
             // verify histoggram required properties
-            expect(bucketAgRef._min).toBe(min, 'Histogram min was not set properly on reference');
-            expect(bucketAgRef._max).toBe(calculatedMax, 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth).toBe(calculatedWidth, 'Histogram bucket width was not set properly on reference');
+            expect(bucketAgRef._min, 'Histogram min was not set properly on reference').toBe(min);
+            expect(bucketAgRef._max, 'Histogram max was not set properly on reference').toBe(calculatedMax);
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth, 'Histogram bucket width was not set properly on reference').toBe(calculatedWidth);
           });
 
           it('should read the histogram data and return it in a proper format for plotly.', function (done) {
@@ -587,10 +586,10 @@ exports.execute = function (options) {
           it('should work even with min and max the same.', function () {
             bucketAgRef = reference.columns[4].groupAggregate.histogram(bucketCount, '2011-11-11', '2011-11-11');
 
-            expect(bucketAgRef._min).toBe('2011-11-11', 'Histogram min was not set properly on reference');
-            expect(bucketAgRef._max).toBe('2011-12-11', 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth).toBe(1, 'Histogram bucket width was not set properly on reference');
+            expect(bucketAgRef._min, 'Histogram min was not set properly on reference').toBe('2011-11-11');
+            expect(bucketAgRef._max, 'Histogram max was not set properly on reference').toBe('2011-12-11');
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth, 'Histogram bucket width was not set properly on reference').toBe(1);
           });
         });
 
@@ -613,16 +612,16 @@ exports.execute = function (options) {
             // different submission values because they are formatted differently
             bucketAgRef = reference.columns[5].groupAggregate.histogram(bucketCount, submissionMin, submissionMax);
 
-            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference).toBeTruthy(
-              'Reference returned by histogram is not an instance of BucketAttributeGroupReference',
+            expect(bucketAgRef instanceof options.ermRest.BucketAttributeGroupReference, 'Reference returned by histogram is not an instance of BucketAttributeGroupReference').toBeTruthy(
+              
             );
-            expect(bucketAgRef.isAttributeGroup).toBeTruthy('Reference is not of type attribute group');
+            expect(bucketAgRef.isAttributeGroup, 'Reference is not of type attribute group').toBeTruthy();
 
             // verify histoggram required properties
-            expect(formatTimestampSubmission(bucketAgRef._min)).toBe(submissionMin, 'Histogram min was not set properly on reference');
-            expect(formatTimestampSubmission(bucketAgRef._max)).toBe(submissionMax, 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth).toBe(calculatedWidth, 'Histogram bucket width was not set properly on reference');
+            expect(formatTimestampSubmission(bucketAgRef._min), 'Histogram min was not set properly on reference').toBe(submissionMin);
+            expect(formatTimestampSubmission(bucketAgRef._max), 'Histogram max was not set properly on reference').toBe(submissionMax);
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth, 'Histogram bucket width was not set properly on reference').toBe(calculatedWidth);
           });
 
           it('should read the histogram data and return it in a proper format for plotly.', function (done) {
@@ -646,10 +645,10 @@ exports.execute = function (options) {
 
             bucketAgRef = reference.columns[5].groupAggregate.histogram(bucketCount, submission, submission);
 
-            expect(formatTimestampSubmission(bucketAgRef._min)).toBe(submission, 'Histogram min was not set properly on reference');
-            expect(formatTimestampSubmission(bucketAgRef._max)).toBe(maxAfter, 'Histogram max was not set properly on reference');
-            expect(bucketAgRef._numberOfBuckets).toBe(bucketCount, 'Histogram bucket count was not set properly on reference');
-            expect(bucketAgRef._bucketWidth).toBe(10, 'Histogram bucket width was not set properly on reference');
+            expect(formatTimestampSubmission(bucketAgRef._min), 'Histogram min was not set properly on reference').toBe(submission);
+            expect(formatTimestampSubmission(bucketAgRef._max), 'Histogram max was not set properly on reference').toBe(maxAfter);
+            expect(bucketAgRef._numberOfBuckets, 'Histogram bucket count was not set properly on reference').toBe(bucketCount);
+            expect(bucketAgRef._bucketWidth, 'Histogram bucket width was not set properly on reference').toBe(10);
           });
         });
       });
