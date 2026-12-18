@@ -37,7 +37,13 @@ export const MarkdownIt = markdownit({ typographer: true, breaks: true })
   .use(markdownItSup)
   .use(markdownItSpan)
   .use(markdownItEscape)
-  .use(markdownItAttrs, { allowedAttributes: [ALLOWED_MARKDOWN_ATTRIBUTE] });
+  .use(markdownItAttrs, {
+    allowedAttributes: [ALLOWED_MARKDOWN_ATTRIBUTE],
+    // by default the plugin only logs a failed attribute block; throw so renderMarkdown falls back to the raw value
+    errorHandler: (error: Error) => {
+      throw error;
+    },
+  });
 
 _bindCustomMarkdownTags(MarkdownIt);
 
@@ -48,48 +54,8 @@ _bindCustomMarkdownTags(MarkdownIt);
  * @param throwError if true, it will throw the error instead of swalloing it
  */
 export function renderMarkdown(value: string, inline?: boolean, throwError?: boolean) {
-  /*
-   * markdown-it-attrs 5.x catches errors thrown while applying an attribute
-   * block and only reports them via `console.error` (it has no error callback
-   * or opt-out). To preserve the old "if anything fails, show the raw value"
-   * behavior, trap that signal during the render and treat it as a failure so
-   * we fall back to the raw value below instead of returning a partial render.
-   */
-  let attrsError: string | null = null;
-  // message of the failure we just captured; used to recognize its stack-trace follow-up
-  let pendingMessage: string | null = null;
-  const consoleError = console.error;
-  console.error = (...args: any[]) => {
-    if (typeof args[0] === 'string' && args[0].indexOf('markdown-it-attrs:') === 0) {
-      attrsError = args[0];
-      /*
-       * markdown-it-attrs logs the message above and then `console.error(error.stack)`
-       * on the very next call (see its index.js: the two calls are consecutive and
-       * synchronous). error.stack is a string, not an Error, so we match it by content:
-       * the stack embeds the same `error.message` that trails this message.
-       */
-      pendingMessage = args[0].replace(/^markdown-it-attrs: Error in pattern '.*?': /, '');
-      return;
-    }
-    // swallow only that stack-trace follow-up; anything else is unrelated and must pass through
-    if (pendingMessage !== null) {
-      const message = pendingMessage;
-      pendingMessage = null;
-      if (message.length > 0 && typeof args[0] === 'string' && args[0].indexOf(message) !== -1) {
-        return;
-      }
-    }
-    consoleError.apply(console, args);
-  };
-
   try {
-    const rendered = inline ? MarkdownIt.renderInline(value) : MarkdownIt.render(value);
-    pendingMessage = null; // render is done; don't let a dangling flag swallow our own catch logging
-    // markdown-it-attrs only logs (never throws), so re-throw here to fall back to the raw value
-    if (attrsError !== null) {
-      throw new Error(attrsError);
-    }
-    return rendered;
+    return inline ? MarkdownIt.renderInline(value) : MarkdownIt.render(value);
   } catch (e) {
     if (throwError) {
       throw e;
@@ -99,8 +65,6 @@ export function renderMarkdown(value: string, inline?: boolean, throwError?: boo
     $log.error(e);
     // the caller treats the result as HTML, so the raw value must not carry markup (null/undefined pass through)
     return typeof value === 'string' ? escapeHTML(value) : value;
-  } finally {
-    console.error = consoleError;
   }
 }
 

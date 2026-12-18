@@ -91,34 +91,25 @@ export function execute (options) {
         expect(printMarkdown(input, { inline: inline }), error).toBe(expected);
       };
 
-      it("should return the input if it's invalid format.", function () {
-        expect(formatUtils.printMarkdown('[test](test\r.com){.download download}', { inline: true })).toBe('[test](test\r.com){.download download}');
-      });
-
-      it('should trap a markdown-it-attrs failure and fall back to the raw value without leaking its message or stack to the console.', function () {
-        // A link with an empty URL followed by an attribute block makes markdown-it-attrs
-        // throw inside a transform; the library only reports it via console.error (the
-        // message followed by error.stack). renderMarkdown traps that signal to fall back,
-        // and must not let either line leak to the real console.
-        // the `&` makes sure the fallback is escaped (the result is used as HTML)
-        var badInput = 'a & b [link]() {.classname}';
-        var calls = [];
-        var spy = function () { calls.push(Array.prototype.slice.call(arguments)); };
-        var origError = console.error;
-        console.error = spy;
-        var out, restored;
+      it('should fall back to the escaped raw value when markdown-it-attrs fails.', () => {
+        /*
+         * no markdown input makes markdown-it-attrs fail anymore, so make its allowed-attribute
+         * check throw for one attribute name (the plugin's own errorHandler test does the same).
+         * the `&` makes sure the fallback is escaped, since the result is used as HTML.
+         */
+        const failingAttr = 'data-force-failure';
+        const origTest = RegExp.prototype.test;
+        RegExp.prototype.test = function (str) {
+          if (str === failingAttr) throw new Error('forced markdown-it-attrs failure');
+          return origTest.call(this, str);
+        };
+        let out;
         try {
-          out = formatUtils.printMarkdown(badInput, { inline: true });
-          restored = console.error; // renderMarkdown should put our spy back when it is done
+          out = formatUtils.printMarkdown(`a & b {${failingAttr}}`);
         } finally {
-          console.error = origError;
+          RegExp.prototype.test = origTest;
         }
-        expect(out, 'should fall back to the escaped raw value').toBe('a &amp; b [link]() {.classname}');
-        expect(restored, 'renderMarkdown should restore console.error after it finishes').toBe(spy);
-        var leaked = calls.filter(function (args) {
-          return typeof args[0] === 'string' && (args[0].indexOf('markdown-it-attrs:') === 0 || /\n\s+at\s/.test(args[0]));
-        });
-        expect(leaked.length, 'markdown-it-attrs message/stack leaked to console.error: ' + JSON.stringify(leaked)).toBe(0);
+        expect(out, 'should fall back to the escaped raw value').toBe(`a &amp; b {${failingAttr}}`);
       });
 
       describe('should support default markdown tags.', function () {
