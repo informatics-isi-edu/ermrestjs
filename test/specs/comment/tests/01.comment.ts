@@ -1,4 +1,4 @@
-import type { TestOptions } from '../../../utils/run-spec';
+import type { TestOptions } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
 import type { Schema } from '@isrd-isi-edu/ermrestjs/src/models/schema';
 
 const hasOwn = (obj: object, key: string) => Object.prototype.hasOwnProperty.call(obj, key);

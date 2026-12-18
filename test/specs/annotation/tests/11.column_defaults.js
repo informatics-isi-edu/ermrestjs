@@ -1,4 +1,4 @@
-import * as utils from '../../../utils/utilities';
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * The following is how the annotations are defined and the expected result.

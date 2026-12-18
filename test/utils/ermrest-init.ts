@@ -2,7 +2,7 @@
  * Loads a fresh copy of the built dist/ermrest.js and configures it for the tests.
  */
 import { createRequire } from 'node:module';
-import * as importUtils from './ermrest-import';
+import * as importUtils from '@isrd-isi-edu/ermrestjs/test/utils/ermrest-import';
 
 const require = createRequire(import.meta.url);
 

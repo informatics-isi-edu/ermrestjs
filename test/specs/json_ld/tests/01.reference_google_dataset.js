@@ -1,5 +1,5 @@
-import * as utils from '../../../utils/utilities';
-import generatedJsonLd from '../resources/generated_json_ld.json';
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
+import generatedJsonLd from '@isrd-isi-edu/ermrestjs/test/specs/json_ld/resources/generated_json_ld.json';
 
 export const execute = function (options) {
 

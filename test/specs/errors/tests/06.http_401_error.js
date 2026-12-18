@@ -1,5 +1,5 @@
 import nock from 'nock';
-import { DeferredPromise } from '../../../utils/utilities';
+import { DeferredPromise } from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var catalogId;

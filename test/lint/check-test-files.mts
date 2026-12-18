@@ -59,7 +59,8 @@ for (const name of specs) {
   for (const file of readdirSync(testsDir)) {
     const base = file.replace(/\.[cm]?[jt]s$/, '');
     const escaped = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (!new RegExp(`from '\\./tests/${escaped}(\\.js)?'`).test(spec)) unimported.push(`test/specs/${name}/tests/${file}`);
+    const from = `(\\./|@isrd-isi-edu/ermrestjs/test/specs/${name}/)tests/${escaped}(\\.js)?`;
+    if (!new RegExp(`from '${from}'`).test(spec)) unimported.push(`test/specs/${name}/tests/${file}`);
   }
 }
 report('Test cases not imported by their spec.ts (they would never run):', unimported);

@@ -1,4 +1,4 @@
-import * as utils from '../../../utils/utilities';
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * All the test cases related to the reference.columns logic

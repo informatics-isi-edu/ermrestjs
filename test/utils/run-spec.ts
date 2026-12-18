@@ -3,9 +3,9 @@
  * Replaces the jasmine-era starter.spec.js and keeps its behavior.
  */
 import type * as ERMrestAPI from '@isrd-isi-edu/ermrestjs/src/index';
-import { formatForOutput, readableError } from '../setup/errors';
-import { init } from './ermrest-init';
-import type * as ImportUtils from './ermrest-import';
+import { formatForOutput, readableError } from '@isrd-isi-edu/ermrestjs/test/setup/errors';
+import { init } from '@isrd-isi-edu/ermrestjs/test/utils/ermrest-init';
+import type * as ImportUtils from '@isrd-isi-edu/ermrestjs/test/utils/ermrest-import';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type TestOptions = {

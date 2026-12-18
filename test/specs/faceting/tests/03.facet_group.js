@@ -1,4 +1,4 @@
-import { appLinkFn, resolveURL } from '../../../utils/utilities';
+import { appLinkFn, resolveURL } from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * structure:

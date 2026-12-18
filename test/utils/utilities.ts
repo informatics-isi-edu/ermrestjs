@@ -1,8 +1,8 @@
 /**
  * Helpers shared by the test cases.
  */
-import * as ermrestImport from './ermrest-import';
-import type { TestOptions } from './run-spec';
+import * as ermrestImport from '@isrd-isi-edu/ermrestjs/test/utils/ermrest-import';
+import type { TestOptions } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // a jasmine-style done callback, still used by the JavaScript test cases

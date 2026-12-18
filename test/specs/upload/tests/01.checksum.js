@@ -1,4 +1,4 @@
-import * as uploadUtils from '../utils.js';
+import * as uploadUtils from '@isrd-isi-edu/ermrestjs/test/specs/upload/utils.js';
 import childProcess from 'child_process';
 
 export const execute = function (options) {

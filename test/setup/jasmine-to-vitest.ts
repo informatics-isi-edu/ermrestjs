@@ -11,7 +11,7 @@
  * - `xit` maps to `it.skip`.
  */
 import { beforeEach as rawBeforeEach, expect as hardExpect } from 'vitest';
-import { formatForOutput, readableError } from './errors';
+import { formatForOutput, readableError } from '@isrd-isi-edu/ermrestjs/test/setup/errors';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyFn = (...args: any[]) => any;

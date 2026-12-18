@@ -1,5 +1,5 @@
-import { runSpec } from '../../utils/run-spec';
-import * as parser from './tests/01.parser.js';
+import { runSpec } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
+import * as parser from '@isrd-isi-edu/ermrestjs/test/specs/parser/tests/01.parser.js';
 
 runSpec({
   description: 'In parser,',

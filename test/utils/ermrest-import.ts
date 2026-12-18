@@ -11,8 +11,11 @@ const ermrestUtils = require('@isrd-isi-edu/ermrest-data-utils');
 
 const settings = () => ({ url: process.env.ERMREST_URL, authCookie: process.env.AUTH_COOKIE });
 
-// read fresh each time, since ermrest-data-utils changes the config objects it's given
-const readConfig = (filePath: string): any => JSON.parse(readFileSync(`${process.env.PWD}/test/specs${filePath}`, 'utf8'));
+/*
+ * Read fresh each time, since ermrest-data-utils changes the config objects it's given. require.resolve finds the file
+ * like the old require did, so a path without its .json extension still works.
+ */
+const readConfig = (filePath: string): any => JSON.parse(readFileSync(require.resolve(`${process.env.PWD}/test/specs${filePath}`), 'utf8'));
 
 /**
  * Imports all the given schemas with the bulk ermrest API, converting each spec's config file into the settings that

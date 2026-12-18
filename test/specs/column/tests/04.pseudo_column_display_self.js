@@ -1,4 +1,4 @@
-import * as utils from '../../../utils/utilities';
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 export const execute = function (options) {
     var catalog_id = process.env.DEFAULT_CATALOG,

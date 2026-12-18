@@ -7,6 +7,8 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 // test cases (and their helpers) that are still JavaScript: only checked for what would break them under vitest, not for style
 const LEGACY_TEST_JS = ['test/**/*.js'];
 // `expect(x)` without a matcher checks nothing, but still counts as an assertion
+// import with the @isrd-isi-edu/ermrestjs alias (tsconfig.json, vite.config.mts, vitest.config.mts), not relative paths
+const NO_RELATIVE_IMPORTS = { patterns: ['.*'] };
 const NO_BARE_EXPECT = [
   'error',
   { selector: "ExpressionStatement > CallExpression[callee.name='expect']", message: 'expect() needs a matcher, e.g. expect(x).toBe(y).' },
@@ -14,7 +16,8 @@ const NO_BARE_EXPECT = [
 ];
 
 export default defineConfig([
-  { ignores: ['dist', 'docs', 'examples', 'scripts', 'vendor'] },
+  // test/support/single.spec.* are local, gitignored files
+  { ignores: ['dist', 'docs', 'examples', 'scripts', 'vendor', 'test/support/single.spec.*'] },
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
     ignores: LEGACY_TEST_JS,
@@ -50,6 +53,7 @@ export default defineConfig([
       'no-restricted-imports': [
         'error',
         {
+          ...NO_RELATIVE_IMPORTS,
           paths: [
             {
               name: 'vitest',
@@ -62,13 +66,13 @@ export default defineConfig([
     },
   },
   // the setup and parity code wraps vitest's own expect
-  { files: ['test/setup/**', 'test/parity/**'], rules: { 'no-restricted-imports': 'off' } },
+  { files: ['test/setup/**', 'test/parity/**'], rules: { 'no-restricted-imports': ['error', NO_RELATIVE_IMPORTS] } },
   {
     files: LEGACY_TEST_JS,
     languageOptions: {
-      // vitest loads the test cases as strict ES modules
+      // vitest loads the test cases as strict ES modules, so there's no require, module or exports
       sourceType: 'module',
-      globals: { ...globals.node, ...globals.vitest, xit: 'readonly' },
+      globals: { ...globals.nodeBuiltin, ...globals.vitest, xit: 'readonly' },
     },
     rules: {
       // an undeclared variable throws in strict mode
@@ -76,6 +80,7 @@ export default defineConfig([
       // a describe inside a loop runs after the loop has finished, so it would read the loop's last values
       'no-loop-func': 'error',
       'no-restricted-syntax': NO_BARE_EXPECT,
+      'no-restricted-imports': ['error', NO_RELATIVE_IMPORTS],
     },
   },
 ]);

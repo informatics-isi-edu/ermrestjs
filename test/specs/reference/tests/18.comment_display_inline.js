@@ -1,4 +1,4 @@
-import * as utils from '../../../utils/utilities';
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * For testing comment and comment_display using the visible columns annotation, fk annotation, and table annotation.

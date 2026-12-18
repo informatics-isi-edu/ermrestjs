@@ -1,7 +1,7 @@
 import nock from 'nock';
-import type { TestOptions } from '../../../utils/run-spec';
+import type { TestOptions } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
 import type { Reference } from '@isrd-isi-edu/ermrestjs/src/models/reference';
-import { appLinkFn, getRejection } from '../../../utils/utilities';
+import { appLinkFn, getRejection } from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 export const execute = (options: TestOptions) => {
   describe('For determining HTTP 409 response message,', () => {

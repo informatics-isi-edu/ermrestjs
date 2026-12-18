@@ -1,6 +1,6 @@
 import axios from 'axios';
 import nock from 'nock';
-import { createTestFile, removeTestFile, delay, waitFor, trackPromise } from '../utils.js';
+import { createTestFile, removeTestFile, delay, waitFor, trackPromise } from '@isrd-isi-edu/ermrestjs/test/specs/upload/utils.js';
 
 /*
  * hatrac is mocked with nock in these specs, so the chunk requests can be delayed and inspected.

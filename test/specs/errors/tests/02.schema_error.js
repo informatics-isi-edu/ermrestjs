@@ -1,5 +1,5 @@
 import nock from 'nock';
-import * as httpError from '../helpers/http_error.js';
+import * as httpError from '@isrd-isi-edu/ermrestjs/test/specs/errors/helpers/http_error.js';
 
 export const execute = function (options) {
 

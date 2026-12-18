@@ -48,8 +48,8 @@ To run the tests, see [Unit testing](unit-test.md).
 2. List the test cases and schema configurations in `spec.ts`. They run in the order given. Use `schemaConfigurations: []` if the spec needs no data.
 
    ```ts
-   import { runSpec } from '../../utils/run-spec';
-   import * as comment from './tests/01.comment';
+   import { runSpec } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
+   import * as comment from '@isrd-isi-edu/ermrestjs/test/specs/comment/tests/01.comment';
 
    runSpec({
      description: 'In comment spec, ',
@@ -62,10 +62,10 @@ To run the tests, see [Unit testing](unit-test.md).
 
 ### Test cases
 
-A test case file exports `execute`, which `runSpec` calls with the spec's `options`:
+A test case file exports `execute`, which `runSpec` calls with the spec's `options`. Import with the `@isrd-isi-edu/ermrestjs/` alias, which points at the repository root: lint rejects relative imports, like in `src`.
 
 ```ts
-import type { TestOptions } from '../../../utils/run-spec';
+import type { TestOptions } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
 import type { Reference } from '@isrd-isi-edu/ermrestjs/src/models/reference';
 
 export const execute = (options: TestOptions) => {
@@ -95,7 +95,7 @@ export const execute = (options: TestOptions) => {
 - The shared helpers are in `test/utils/utilities.ts`:
 
   ```ts
-  import * as utils from '../../../utils/utilities';
+  import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
   ```
 
 - Keep `describe` and `it` descriptions short: the action or expectation in a few words, not the assertion or the reason.

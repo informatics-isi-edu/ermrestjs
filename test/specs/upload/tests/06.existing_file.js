@@ -1,5 +1,5 @@
 import nock from 'nock';
-import { createTestFile, removeTestFile } from '../utils.js';
+import { createTestFile, removeTestFile } from '@isrd-isi-edu/ermrestjs/test/specs/upload/utils.js';
 
 /*
  * hatrac is mocked with nock in these specs, so we can control how the existing file looks and how the filename update responds.
