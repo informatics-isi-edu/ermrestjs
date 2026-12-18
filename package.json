@@ -75,7 +75,7 @@
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
     "@eslint/js": "^10.0.1",
-    "@isrd-isi-edu/ermrest-data-utils": "0.0.5",
+    "@isrd-isi-edu/ermrest-data-utils": "0.0.8",
     "@types/node": "^26.6.3",
     "eslint": "^10.11.0",
     "eslint-config-prettier": "^10.1.8",

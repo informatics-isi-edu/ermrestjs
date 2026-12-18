@@ -76,5 +76,5 @@ export const importAcls = async (params: any): Promise<void> => {
 };
 
 export const setCatalogAnnotations = async (id: string, annotations: any): Promise<void> => {
-  await ermrestUtils.createOrModifyCatalog({ url: process.env.ERMREST_URL, id }, annotations, null, process.env.AUTH_COOKIE);
+  await ermrestUtils.createOrModifyCatalog({ url: process.env.ERMREST_URL, id }, process.env.AUTH_COOKIE, annotations, null);
 };
