@@ -1,4 +1,4 @@
-exports.execute = (options) => {
+export const execute = (options) => {
   describe('the fast filter source feature,', () => {
     var chaiseURL = 'https://example.org/chaise',
       recordURL = chaiseURL + '/record',

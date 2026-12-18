@@ -1,6 +1,6 @@
-var utils = require(process.env.PWD + '/test/utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
-exports.execute = (options) => {
+export const execute = (options) => {
 
     describe("For permission related annotations, ", () => {
 

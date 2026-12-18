@@ -1,8 +1,8 @@
-var utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var newTuples, leafReference;
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("deleting reference objects, ", function () {
         const restrictedUserId = process.env.RESTRICTED_AUTH_COOKIE_ID;

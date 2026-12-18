@@ -1,6 +1,6 @@
-const utils = require('../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('file_preview property', () => {
     const schemaName = 'file_preview_schema';
     const tableName = 'main';

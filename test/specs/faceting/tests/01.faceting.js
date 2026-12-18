@@ -1,6 +1,6 @@
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var refMainFilterOnFK, refWithMinMaxExc, refWithMinExcMaxExc, uri;
-exports.execute = function (options) {
+export const execute = function (options) {
     /*
      * The tables that are used in this test spec:
      *

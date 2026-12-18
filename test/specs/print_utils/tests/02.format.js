@@ -1,6 +1,6 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   var module = options.includes.ermRest;
   var printf = module.printf;
 

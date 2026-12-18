@@ -1,4 +1,5 @@
-var nock = require('nock');
+import nock from 'nock';
+
 var ops = {allowUnmocked: true};
 
 var errorCodes = {
@@ -12,7 +13,7 @@ var errorCodes = {
 };
 
 
-exports.testForErrors = function(testOptions, method, errorTypes, cb, message, mockUrl) {
+export const testForErrors = function(testOptions, method, errorTypes, cb, message, mockUrl) {
     if (!cb || typeof cb != 'function' || !message) return;
 
     var ermRest = testOptions.ermRest;

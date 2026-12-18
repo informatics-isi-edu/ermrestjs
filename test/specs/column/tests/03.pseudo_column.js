@@ -1,6 +1,5 @@
-const utils = require('./../../../utils/utilities.js');
-
-const moment = require('moment-timezone');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
+import moment from 'moment-timezone';
 
 /**
  * The structure of table and contexts used:
@@ -73,7 +72,7 @@ const moment = require('moment-timezone');
  * 1: inbound_3_outbound_1 (association -> fk)
  */
 
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('PseudoColumn, ', function () {
     var catalog_id = process.env.DEFAULT_CATALOG,
       schemaName = 'pseudo_column_schema',

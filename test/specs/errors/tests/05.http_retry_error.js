@@ -1,8 +1,8 @@
-var nock = require('nock');
+import nock from 'nock';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var catalogId;
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe('For determining http retry behaviour, ', function () {
         var server, ermRest, url, ops = {allowUnmocked: true}, catalog, schema, table, id = "3423423";

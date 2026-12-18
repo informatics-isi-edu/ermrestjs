@@ -1,8 +1,8 @@
-var utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var floatRegexPrefix;
-exports.execute = function (options) {
+export const execute = function (options) {
 
     var chaiseURL = "https://example.org/chaise";
     var recordURL = chaiseURL + "/record";

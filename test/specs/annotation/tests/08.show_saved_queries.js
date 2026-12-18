@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("testing show_saved_query property of display annotation,", function () {
 

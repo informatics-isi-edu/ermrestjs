@@ -1,7 +1,8 @@
-var uploadUtils = require('../utils.js');
+import * as uploadUtils from '@isrd-isi-edu/ermrestjs/test/specs/upload/utils.js';
+import childProcess from 'child_process';
 
-exports.execute = function (options) {
-  var exec = require('child_process').execSync;
+export const execute = function (options) {
+  var exec = childProcess.execSync;
 
   describe('For Checking upload object creation and checksum calculation works, ', function () {
     var schemaName = 'upload',

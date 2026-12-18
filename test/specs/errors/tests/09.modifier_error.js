@@ -1,4 +1,4 @@
-exports.execute = function(options) {
+export const execute = function(options) {
 
     describe("errors related to modifiers (sort and page) in url, ", function() {
         var catalogId = process.env.DEFAULT_CATALOG,

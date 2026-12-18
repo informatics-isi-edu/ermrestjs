@@ -1,4 +1,4 @@
-exports.execute = function(options) {
+export const execute = function(options) {
 
     describe('About foreign keys, ', function() {
         var chaiseURL = "https://example.org/chaise";

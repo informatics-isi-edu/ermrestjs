@@ -1,5 +1,5 @@
-import { runSpec } from '../../utils/run-spec';
-import * as agReference from './tests/01.ag_reference.js';
+import { runSpec } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
+import * as agReference from '@isrd-isi-edu/ermrestjs/test/specs/ag_reference/tests/01.ag_reference.js';
 
 runSpec({
   description: 'In Attributegroup Reference, ',

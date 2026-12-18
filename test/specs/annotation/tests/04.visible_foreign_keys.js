@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe('For determining order of visible foreign key, ', function () {
         var schemaName = "visible_foreign_keys_schema",

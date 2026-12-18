@@ -1,4 +1,4 @@
-const utils = require("../../../utils/utilities.js");
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * For testing comment and comment_display using the visible columns annotation, fk annotation, and table annotation.
@@ -42,7 +42,7 @@ const utils = require("../../../utils/utilities.js");
  * 7. multi_leaf_comment with comment in display annotation on table
  *
  **/
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("comment annotations usage in visible columns,", () => {
 

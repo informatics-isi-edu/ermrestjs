@@ -1,8 +1,8 @@
-var moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var url;
-exports.execute = function (options) {
+export const execute = function (options) {
   describe("For determining 'tag:isrd.isi.edu,2016:column-display' presentation,", function () {
     var catalog_id = process.env.DEFAULT_CATALOG,
       schemaName = 'reference_schema',

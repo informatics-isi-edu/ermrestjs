@@ -1,6 +1,6 @@
-const utils = require('../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
 
   describe('For determining the visible_cell_height display annotation, ', function () {
     var catalogId;

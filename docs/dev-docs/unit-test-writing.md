@@ -48,8 +48,8 @@ To run the tests, see [Unit testing](unit-test.md).
 2. List the test cases and schema configurations in `spec.ts`. They run in the order given. Use `schemaConfigurations: []` if the spec needs no data.
 
    ```ts
-   import { runSpec } from '../../utils/run-spec';
-   import * as comment from './tests/01.comment';
+   import { runSpec } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
+   import * as comment from '@isrd-isi-edu/ermrestjs/test/specs/comment/tests/01.comment';
 
    runSpec({
      description: 'In comment spec, ',
@@ -62,10 +62,10 @@ To run the tests, see [Unit testing](unit-test.md).
 
 ### Test cases
 
-A test case file exports `execute`, which `runSpec` calls with the spec's `options`:
+A test case file exports `execute`, which `runSpec` calls with the spec's `options`. Import with the `@isrd-isi-edu/ermrestjs/` alias, which points at the repository root: lint rejects relative imports, like in `src`.
 
 ```ts
-import type { TestOptions } from '../../../utils/run-spec';
+import type { TestOptions } from '@isrd-isi-edu/ermrestjs/test/utils/run-spec';
 import type { Reference } from '@isrd-isi-edu/ermrestjs/src/models/reference';
 
 export const execute = (options: TestOptions) => {
@@ -92,13 +92,10 @@ export const execute = (options: TestOptions) => {
 
 - `options` (`TestOptions` in `test/utils/run-spec.ts`) has `ermRest`, `url`, `authCookie` and `importUtils` right away, and `server`, `catalogId`, `catalog`, `entities` and `session` once the spec's `beforeAll` has run. Read the latter inside hooks and tests, not in the `describe` body.
 - `options.ermRest` is the built `dist/ermrest.js`, typed with the `src` types.
-- The shared helpers in `test/utils` are still JavaScript. Load them with `require`, so every test file shares one instance:
+- The shared helpers are in `test/utils/utilities.ts`:
 
   ```ts
-  import { createRequire } from 'node:module';
-
-  const require = createRequire(import.meta.url);
-  const utils = require('../../../utils/utilities.js');
+  import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
   ```
 
 - Keep `describe` and `it` descriptions short: the action or expectation in a few words, not the assertion or the reason.
@@ -204,14 +201,13 @@ This section describes the compatibility layer for the test cases that were writ
 
 - `done` and `done.fail` callbacks on `it` and the hooks. Calling `done` twice, or taking `done` and also returning a promise, fails the run.
 - `xit`, which maps to `it.skip`.
-- `jasmine.any`, `jasmine.objectContaining` and `jasmine.arrayContaining`, which map to the strict helpers under [Assertions](#assertions).
 - Inside these tests a failed `expect` records the failure and the test keeps going, and in hooks it throws. This applies to the TypeScript tests too while the layer exists.
 
 ### Converting a file
 
 New test files must be TypeScript: `make lint` fails on a JavaScript file under `test/` that isn't in `test/lint/legacy-js-files.txt`. When you change a JavaScript test case, convert it in the same PR:
 
-1. Rename it to `.ts`, turn `exports.execute = function (options)` into `export const execute = (options: TestOptions) =>`, and load helpers with `require` as shown in [Test cases](#test-cases).
+1. Rename it to `.ts` and type `execute`: `export const execute = (options: TestOptions) => {`.
 2. Replace every `done` callback with `async`/`await`:
 
    ```js
@@ -234,9 +230,25 @@ New test files must be TypeScript: `make lint` fails on a JavaScript file under 
    });
    ```
 
-3. Replace `jasmine.any(Object)` with `expect.anyNonNullObject()`, and `jasmine.objectContaining`/`jasmine.arrayContaining` with `expect.strictObjectContaining`/`expect.strictArrayContaining`. Move a matcher message argument to `expect`: `toBe(x, 'msg')` becomes `expect(value, 'msg').toBe(x)`.
-4. Update the import in `spec.ts` and remove the file from `test/lint/legacy-js-files.txt`.
+3. Update the import in `spec.ts` (drop the `.js`) and remove the file from `test/lint/legacy-js-files.txt`.
+4. Keep every `describe` and `it` name exactly as it was, since the parity check matches tests by name.
 5. Push with `[parity]` in the commit message. The [parity check](unit-test.md#ci) must show the same results and assertion counts as before.
+
+### Gotchas
+
+These came up converting `comment/tests/01.comment.ts` and `errors/tests/07.http_409_error.ts`, which are good examples to copy.
+
+- `promise.then(null, function (err) { ...; done(); })` only runs its checks when the call fails, and times out when it succeeds. Use `getRejection` from `test/utils/utilities.ts`, which fails right away if the promise resolves:
+
+  ```ts
+  const err = await getRejection(reference.delete());
+  expect(err.status).toBe('Conflict');
+  ```
+
+- A `beforeAll` that chains several `.then` calls becomes a list of `await`s.
+- Some `src` types don't match what the tests see at runtime. For example `comment` is typed `false | {...}` but is `null` when missing, so read it as `comment && comment.unformatted`. Prefer narrowing like this over casts or `as any`.
+- `obj.hasOwnProperty('x')` fails lint (`no-prototype-builtins`). Use `Object.prototype.hasOwnProperty.call(obj, 'x')`.
+- TypeScript doesn't know `xit`. Use `it.skip`.
 
 ### Common issues/errors
 

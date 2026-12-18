@@ -18,7 +18,6 @@ test/specs/column/tests/04.pseudo_column_display_self.js
 test/specs/column/tests/05.active_list.js
 test/specs/column/tests/06.iframe_input.js
 test/specs/column/tests/07.file_preview.js
-test/specs/comment/tests/01.comment.js
 test/specs/common/tests/01.foreignkey.js
 test/specs/common/tests/02.column.js
 test/specs/common/tests/03.table.js
@@ -30,7 +29,6 @@ test/specs/errors/tests/02.schema_error.js
 test/specs/errors/tests/03.table_error.js
 test/specs/errors/tests/05.http_retry_error.js
 test/specs/errors/tests/06.http_401_error.js
-test/specs/errors/tests/07.http_409_error.js
 test/specs/errors/tests/08.http_content_error.js
 test/specs/errors/tests/09.modifier_error.js
 test/specs/errors/tests/10.http_400_error.js
@@ -71,7 +69,3 @@ test/specs/upload/tests/04.create_w_upload.js
 test/specs/upload/tests/05.pause_cancel.js
 test/specs/upload/tests/06.existing_file.js
 test/specs/upload/utils.js
-test/utils/ermrest-import.js
-test/utils/ermrest-init.js
-test/utils/require-reload.js
-test/utils/utilities.js

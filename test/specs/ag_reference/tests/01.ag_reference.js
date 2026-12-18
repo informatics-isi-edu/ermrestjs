@@ -1,6 +1,6 @@
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var decodedID;
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("Regarding Attributegroup Reference APIs, ", function () {
         var catID = process.env.DEFAULT_CATALOG,

@@ -42,7 +42,7 @@
  * 7. multi_leaf_comment with comment in display annotation on table
  *
  */
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("comment annotations usage in related references,", function () {
 

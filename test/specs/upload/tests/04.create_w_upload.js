@@ -1,8 +1,9 @@
-var uploadUtils = require("../utils.js");
-var utils = require("../../../utils/utilities.js");
+import * as uploadUtils from '@isrd-isi-edu/ermrestjs/test/specs/upload/utils.js';
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
+import childProcess from 'child_process';
 
-exports.execute = function (options) {
-    var exec = require('child_process').execSync;
+export const execute = function (options) {
+    var exec = childProcess.execSync;
 
     describe("creating reference objects, ", function () {
         var catalogId = process.env.DEFAULT_CATALOG,

@@ -1,4 +1,4 @@
-const utils = require('./../../../utils/utilities.js');
+import * as utils from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var mainEntityUri;
@@ -6,7 +6,7 @@ var mainEntityUri;
 /**
  * All the test cases related to the ReferenceColumn object.
  */
-exports.execute = function (options) {
+export const execute = function (options) {
     describe('ReferenceColumn, ', function () {
 
         var catalog_id = process.env.DEFAULT_CATALOG,

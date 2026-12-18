@@ -1,4 +1,4 @@
-const { appLinkFn, resolveURL } = require('./../../../utils/utilities');
+import { appLinkFn, resolveURL } from '@isrd-isi-edu/ermrestjs/test/utils/utilities';
 
 /**
  * structure:
@@ -13,7 +13,7 @@ const { appLinkFn, resolveURL } = require('./../../../utils/utilities');
  *
  */
 
-exports.execute = (options) => {
+export const execute = (options) => {
   const SCHEMA_NAME = 'facet_group_schema';
 
   let mainRef, mainRefWPreFacets, mainStructure, mainRefWAddedFacets;
