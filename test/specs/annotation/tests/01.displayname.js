@@ -1,6 +1,6 @@
-const utils = require("../../../utils/utilities.js");
+import * as utils from '../../../utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe('For determining display name, ', function () {
         var schemaName = "schema_with_underlinespace_without_titlecase",

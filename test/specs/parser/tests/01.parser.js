@@ -1,6 +1,6 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   var catalogId = process.env.DEFAULT_CATALOG,
     schemaName = 'parse_schema',
     tableName = 'parse_table';

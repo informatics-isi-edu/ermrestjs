@@ -68,7 +68,7 @@ export default defineConfig([
     languageOptions: {
       // vitest loads the test cases as strict ES modules
       sourceType: 'module',
-      globals: { ...globals.node, ...globals.vitest, xit: 'readonly', require: 'readonly', module: 'readonly', exports: 'writable' },
+      globals: { ...globals.node, ...globals.vitest, xit: 'readonly' },
     },
     rules: {
       // an undeclared variable throws in strict mode

@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("For determining system columns in reference objects, ", function () {
         var catalog_id = process.env.DEFAULT_CATALOG,

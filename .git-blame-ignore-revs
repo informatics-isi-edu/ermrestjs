@@ -1,0 +1,5 @@
+# Mechanical changes that git blame should skip (GitHub reads this file too).
+# Locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# test: move jasmine-style matcher messages into expect (#1209)
+8cbde792956017196267f27742607fe2431e29cb

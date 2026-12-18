@@ -1,7 +1,7 @@
-const { template } = require("handlebars");
-const utils = require("../../../utils/utilities.js");
+import { template } from 'handlebars';
+import * as utils from '../../../utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
     //add the catalog level annotations
     beforeAll((done) => {
         utils.setCatalogAnnotations(options, {

@@ -1,12 +1,12 @@
-const axios = require('axios');
-const nock = require('nock');
-const { createTestFile, removeTestFile, delay, waitFor, trackPromise } = require('../utils.js');
+import axios from 'axios';
+import nock from 'nock';
+import { createTestFile, removeTestFile, delay, waitFor, trackPromise } from '../utils.js';
 
 /*
  * hatrac is mocked with nock in these specs, so the chunk requests can be delayed and inspected.
  * only ermrest is used for getting the reference and the asset column.
  */
-exports.execute = (options) => {
+export const execute = (options) => {
   describe('For pausing and canceling an upload, ', () => {
     const chunkSize = 1000;
     const chunkCount = 8;

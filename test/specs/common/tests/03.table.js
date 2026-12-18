@@ -1,4 +1,4 @@
-exports.execute = function(options) {
+export const execute = function(options) {
 
     describe('Table class, ', function() {
         var schemaName = 'common_schema_2';

@@ -1,8 +1,9 @@
-var uploadUtils = require("../utils.js");
-var utils = require("../../../utils/utilities.js");
+import * as uploadUtils from '../utils.js';
+import * as utils from '../../../utils/utilities';
+import childProcess from 'child_process';
 
-exports.execute = function (options) {
-    var exec = require('child_process').execSync;
+export const execute = function (options) {
+    var exec = childProcess.execSync;
 
     describe("updating reference objects, ", function () {
         var catalogId = process.env.DEFAULT_CATALOG,

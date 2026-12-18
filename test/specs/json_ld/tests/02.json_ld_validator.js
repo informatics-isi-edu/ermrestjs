@@ -1,5 +1,4 @@
-
-exports.execute = function (options) {
+export const execute = function (options) {
     var module = options.includes.ermRest;
     describe("validation of structured data", function () {
         it("should ignore attributes that are not part of the vocabulary", function (done) {

@@ -1,6 +1,6 @@
-var nock = require('nock');
+import nock from 'nock';
 
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("For determining HTTP response objects with content type including HTML,", function () {
         var server, url, catalog,

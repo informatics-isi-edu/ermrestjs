@@ -1,8 +1,8 @@
-var utils = require("../../../utils/utilities.js");
+import * as utils from '../../../utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var p;
-exports.execute = (options) => {
+export const execute = (options) => {
 
     var setCatalogAcls = function (done, uri, catalogId, acls, cb, userCookie) {
         utils.setCatalogAcls(options.ermRest, done, uri, catalogId, acls, cb, userCookie);

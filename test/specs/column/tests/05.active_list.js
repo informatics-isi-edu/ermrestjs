@@ -1,6 +1,6 @@
-var utils = require('./../../../utils/utilities.js');
+import * as utils from '../../../utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
     var catalog_id = process.env.DEFAULT_CATALOG,
         schemaName = "active_list_schema",
         tableName = "main", // the main table that this test is based on

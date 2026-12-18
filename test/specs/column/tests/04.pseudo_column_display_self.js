@@ -1,6 +1,6 @@
-var utils = require('./../../../utils/utilities.js');
+import * as utils from '../../../utils/utilities';
 
-exports.execute = function (options) {
+export const execute = function (options) {
     var catalog_id = process.env.DEFAULT_CATALOG,
         schemaName = "pseudo_column_display_self_schema",
         tableName = "main";

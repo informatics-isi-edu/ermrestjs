@@ -1,7 +1,7 @@
-var utils = require('./../../../utils/utilities.js');
-const moment = require('moment-timezone');
+import * as utils from '../../../utils/utilities';
+import moment from 'moment-timezone';
 
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('For determining citation annotation, ', function () {
     var catalog_id = process.env.DEFAULT_CATALOG,
       schemaName = 'citation_schema',

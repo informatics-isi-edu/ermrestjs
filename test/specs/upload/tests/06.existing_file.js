@@ -1,11 +1,11 @@
-const nock = require('nock');
-const { createTestFile, removeTestFile } = require('../utils.js');
+import nock from 'nock';
+import { createTestFile, removeTestFile } from '../utils.js';
 
 /*
  * hatrac is mocked with nock in these specs, so we can control how the existing file looks and how the filename update responds.
  * only ermrest is used for getting the reference and the asset column.
  */
-exports.execute = (options) => {
+export const execute = (options) => {
   describe('For uploading a file that already exists, ', () => {
     const fileName = 'testfile_existing.png';
     let testFile;

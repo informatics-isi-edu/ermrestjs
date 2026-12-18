@@ -1,8 +1,8 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var formattedValue;
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('About the Column class, ', function () {
     var schemaName2 = 'common_schema_2',
       columnName = 'table_1_text',

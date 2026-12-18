@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("testing user_favorites property of table-config annotation,", function () {
 

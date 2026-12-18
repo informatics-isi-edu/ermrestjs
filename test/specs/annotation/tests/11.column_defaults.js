@@ -1,4 +1,4 @@
-const utils = require("../../../utils/utilities.js");
+import * as utils from '../../../utils/utilities';
 
 /**
  * The following is how the annotations are defined and the expected result.
@@ -72,7 +72,7 @@ const utils = require("../../../utils/utilities.js");
  *              with display
  *                result: column-display on schema, display on itself
  */
-exports.execute = function (options) {
+export const execute = function (options) {
   describe('column-defaults annotations,', function () {
 
     const schemaName = 'column_defaults_schema';

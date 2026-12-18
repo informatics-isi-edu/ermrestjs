@@ -1,5 +1,5 @@
 import { runSpec } from '../../utils/run-spec';
-import * as comment from './tests/01.comment.js';
+import * as comment from './tests/01.comment';
 
 runSpec({
   description: 'In comment spec, ',

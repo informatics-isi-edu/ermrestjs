@@ -1,8 +1,8 @@
-var utils = require('./../../../utils/utilities.js');
+import * as utils from '../../../utils/utilities';
 
 // implicit globals before the vitest migration, declared so this file also runs in strict mode
 var content;
-exports.execute = function(options) {
+export const execute = function(options) {
     describe('.related, ', function() {
         var catalog_id = process.env.DEFAULT_CATALOG,
             schemaName = "reference_schema",

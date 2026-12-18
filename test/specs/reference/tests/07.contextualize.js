@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
     describe("For determining references are contextualized properly, ", function () {
         var catalogId = process.env.DEFAULT_CATALOG,

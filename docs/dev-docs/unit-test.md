@@ -92,9 +92,9 @@ test/
 |   `-- matcher-parity.test.ts
 |-- utils                               # helpers imported by specs and test cases
 |   |-- run-spec.ts
-|   |-- ermrest-init.js
-|   |-- ermrest-import.js
-|   `-- utilities.js
+|   |-- ermrest-init.ts                 # loads a fresh dist/ermrest.js for each spec
+|   |-- ermrest-import.ts               # imports schemas, ACLs and annotations
+|   `-- utilities.ts
 |-- support
 |   `-- single.spec.ts.sample
 |-- parity                              # the parity check scripts

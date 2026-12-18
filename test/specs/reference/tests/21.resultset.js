@@ -1,4 +1,4 @@
-const utils = require('../../../utils/utilities.js');
+import * as utils from '../../../utils/utilities';
 
 /**
  * The result of create and update (the resultset shown in recordedit):
@@ -6,7 +6,7 @@ const utils = require('../../../utils/utilities.js');
  * - table_wo_resultset doesn't, and has different entry/create and entry/edit lists
  * - table_w_redirect_cycle has visible-columns contexts that redirect to each other
  */
-exports.execute = (options) => {
+export const execute = (options) => {
   describe('the result of create and update,', () => {
     const catalogId = process.env.DEFAULT_CATALOG;
     const schemaName = 'resultset_schema';

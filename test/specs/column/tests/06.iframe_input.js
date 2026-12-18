@@ -1,4 +1,4 @@
-exports.execute = function (options) {
+export const execute = function (options) {
 
   describe('input_iframe property', () => {
     const expectedColumns = [
